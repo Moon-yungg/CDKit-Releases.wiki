@@ -5,7 +5,8 @@
 Everything you can place – buildings, rocks, barrels, carts, furniture, trees – is a **prefab**. There are two ways to
 browse them in the **World** area (**Ctrl+2**):
 
-- **Prefab Browser** (navigator) – a tab with large pictures, categories and details:
+- **Prefab Browser** (navigator) – a tab with large pictures and categories; the chosen prefab's details (picture,
+  name, category, game path) and its buttons stand on the right side of the same tab:
 
   ![The prefab browser](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/prefab-browser.png)
 
@@ -59,7 +60,7 @@ Blueprints are files in the `blueprints` folder of your project – copy them to
 
 ## Building your own prefabs
 
-Right-click a prefab > **Edit this prefab** opens its **Structure** tab: its parts as a tree beside a 3D view. You can
+Right-click a prefab > **Edit (Item)** (or the same button in the details) opens its **Structure** tab: its parts as a tree beside a 3D view. You can
 remove parts, duplicate a branch, add a child prefab (drag one in from the Prefabs section), add a `.pam` or `.pac` model
 as a part, and combine several prefabs into a new **assembled prefab**. Every change is saved into the project at once.
 **Generate collision** builds what makes an object solid – see [Game files](Game-Files#models-collision-and-the-model-editor).
