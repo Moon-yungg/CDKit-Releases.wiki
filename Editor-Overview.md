@@ -107,7 +107,7 @@ CDKit never writes into your project behind your back:
 - **The quest designer** keeps one set of pending edits for all quests (they can touch several quests at once); saving
   any quest tab saves them all.
 
-There is **no auto save** any more – the crash recovery below protects you instead.
+There is no auto save: the crash recovery below protects your unsaved work instead.
 
 ## Undo
 

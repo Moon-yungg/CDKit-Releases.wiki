@@ -1,4 +1,4 @@
-**[Home](Home)** · [What's new](Whats-New)
+**[Home](Home)**
 
 **Start**
 - [Installation and updates](Installation-and-Updates)

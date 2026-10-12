@@ -24,8 +24,6 @@ This works through **MCP** (Model Context Protocol), a standard way for AI apps 
 
 CDKit must be running while you use it.
 
-> The old editor used port **8766**. If you set up an assistant before October 2026, change the address to **8767**.
-
 ## What it can do
 
 - **Read and edit content:** search files, read tables and rows and change values, read and change texts, read quests

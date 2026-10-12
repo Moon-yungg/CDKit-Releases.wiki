@@ -7,10 +7,6 @@ mod can always be removed again.
 
 ![The CDKit start page](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/start-page.png)
 
-> **New editor (October 2026).** CDKit has a completely new interface: seven task areas instead of seventeen workspaces,
-> every item, quest and NPC in its own tab, a command palette, crash recovery and a light theme. If you used CDKit before,
-> start with [What's new](Whats-New).
-
 ## New here? Start with these
 
 1. [Installation and updates](Installation-and-Updates) – download CDKit and keep it up to date
@@ -36,7 +32,6 @@ mod can always be removed again.
 - [AI assistants (MCP)](AI-Assistants-MCP) – let an AI assistant operate CDKit for you
 - [Command line](Command-Line) – `cdkit-cli` for scripts and batch jobs
 - [Troubleshooting and FAQ](Troubleshooting) – common problems and how to solve them
-- [What's new](Whats-New) – the new editor compared with the old one
 
 > **Tip:** press **F1** anywhere in CDKit to open the page of this wiki that belongs to what you are working on.
 

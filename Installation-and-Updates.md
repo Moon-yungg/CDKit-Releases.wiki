@@ -63,9 +63,6 @@ If something goes wrong while the files are replaced, CDKit puts the old files b
 | Crash reports | `%LOCALAPPDATA%\CDKit\crashes` |
 | Your mods | the project folders you create |
 
-Coming from an older CDKit: the data folder `%LOCALAPPDATA%\CDKit` is moved next to `CDkit.exe` once, and the old
-editor's settings are taken over on the first start – see [What's new](Whats-New#updating-from-the-old-editor).
-
 ## Uninstall CDKit
 
 1. If you want the game back to its original state, uninstall your mods first: **Project** area > **Build** >
