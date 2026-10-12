@@ -1,45 +1,84 @@
 # Characters and NPCs
 
-CDKit has two workspaces for characters:
+The **Characters** area (**Ctrl+5**) holds everything about people and creatures. Its navigator has two tools at the
+top – **Character import** and **New character** – and the sections **NPCs**, **Characters**, **Clothing** and
+**Action charts**.
 
-- **Characters** – every character of the game, to look at and to change their model,
 - **NPCs** – the characters **you** created, with all their settings.
+- **Characters** – every character of the game, to look at and to give a new model.
+- **Clothing** – equipment and NPC clothing and what they are made of.
+- **Action charts** – which animations a character plays for which action.
+
+## NPCs
+
+![A new NPC](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/npc.png)
+
+Start with **New character…** – the [New character assistant](New-Characters) walks you through model, role, animations
+and place – or **New NPC** for an NPC from a character model your project already has (import one with **Character
+import** first). Every NPC opens in its own tab; several can be open side by side.
+
+| Page | What you set |
+| --- | --- |
+| **General** | Name (for every language), description, internal name, model and scale, and the game character it **behaves like** – its AI, action charts, reactions and interactions come from that character, its stats are the starting point |
+| **Stats** | Health, damage and other values |
+| **Reactions** | How it notices and reacts to the player – also the whole reaction table |
+| **Faction** | Its faction, whom it is hostile to, and which groups it belongs to |
+| **Loot** | What it drops (item, chance, minimum, maximum) and which weapons it carries – rows open in the inspector's **Loot** part |
+| **AI** | Its behaviour tree (to look at) |
+
+**Ctrl+S** saves the NPC into the project. **Delete NPC…** removes it together with its texts and loot.
+
+> An NPC the player should **talk to in a quest** must behave like a character who talks to the player (a merchant, a
+> quest giver): CDKit takes the *unique* setting from that character, and the game only offers quest conversations
+> with unique characters. See [Your first quest](Your-First-Quest).
 
 ## Characters
 
-Open **Characters** in the workspace bar (**Ctrl+Alt+5**).
+![A game character](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/characters.png)
 
-![The Characters workspace](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/characters.png)
+Every character row of the game with its in-game name, key and a picture of its outfit; search also by appearance file,
+star favourites. The chips **Project** and **Appearance** filter. A character's tab shows its appearance, skeleton,
+variation, scale, faction, AI chart, groups and drop sets, and:
 
-- Search by name and browse the pictures.
-- **Preview appearance** shows the character in 3D with its outfit.
-- In the 3D preview you can pick an **animation** from the list and play it, **Export rigged model...** as `.glb`
-  (for Blender), and **Import edited model...** to bring your edited version back.
-- **Import and replace model...** gives the character a completely new model.
-- **Edit character info** opens the character's raw data row (for experts, see [Data tables](Data-Tables)).
+- **Edit character info** – its raw data row ([Data tables](Data-Tables)),
+- **Preview appearance** – the whole outfit in 3D, with every prefab, mesh and texture it is made of,
+- **Show model** – the body in the Model view, where you can play its animations, **Export rigged model...** as `.glb`
+  for Blender and **Import edited animation...** back,
+- **Import and replace model...** – gives this game character a completely new model (the character import, set up for
+  its body type, skeleton and variation).
 
-## NPC manager
+## Clothing
 
-Open **NPCs** in the workspace bar (**Ctrl+Alt+4**). It lists the characters of your project.
+![Clothing](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/clothing.png)
 
-![The NPC manager](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/npc-manager.png)
+Equipment items and NPC clothing prefabs, with pictures (chips **Equipment** and **NPC clothing**). A clothing tab has:
 
-Start with **New character...** – the [New character assistant](New-Characters) walks you through model, role,
-animations and place. Then fine-tune the character on these tabs:
+- **Prefab** – the picture, **Edit item** (the item's tab), **Open iteminfo row**, the linked prefabs with **Show model**,
+  **Import prefab…** (replace it from a `.prefab` file) and **Export prefab…**,
+- **Structure & Edit** – the prefab's parts: remove, duplicate, add a model part or a child prefab,
+- **3D Models** – the meshes it uses.
 
-| Tab | What you set |
-| --- | --- |
-| **General** | Name, model and scale, and which game character it **behaves like** |
-| **Stats** | Health, damage and other values |
-| **Reactions and senses** | How it notices and reacts to the player |
-| **Faction** | Whom it is friendly or hostile to, and which groups it belongs to |
-| **Loot and weapons** | What it drops (item, chance, minimum, maximum) and which weapons it carries |
-| **AI** | Its behaviour (view only for now) |
+Prefab changes are written into the project at once.
 
-Click **Save NPC into the project** when you are done. **Delete NPC** removes the character from your project, together
-with its texts and loot.
+## Action charts
+
+![An action chart](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/action-charts.png)
+
+Every action chart package (`.paac`) of the game and your project, by folder. A package shows the packages it includes and
+its **clips**: the animation, the reference animation and the duration. With a project you can:
+
+- double-click a clip to change its animation path or duration (or edit it in the inspector's **Clip** part),
+- **Global speed** – make every action of the package faster or slower,
+- **Replace path prefix…** – point many clips to another folder at once,
+- **Export clip table…** / **Import clip table…** – edit the clips in a spreadsheet (TSV),
+- **Find package references** – every package that plays the selected clip.
+
+Edits are pending until **Ctrl+S** writes the package into your project; **Ctrl+Z** / **Ctrl+Y** undo and redo.
+
+To give **one** character its own animations without touching the others, use step 3 of the
+[New character assistant](New-Characters#step-3--animations).
 
 ## Where characters appear
 
-Characters and creatures that appear in an area are set in [Spawns](Spawns). To put your character where a game
-character stands, use step 4 of the [New character assistant](New-Characters#step-4--name-and-place).
+Who appears where is set in [Spawns](Spawns). To put your character where a game character stands, use step 4 of the
+[New character assistant](New-Characters#step-4--name-and-place) or **Put another character here…** on a placed NPC.

@@ -1,55 +1,74 @@
 # Placing objects and blueprints
 
-## The prefab browser
+## Finding something to place
 
-Everything you can place – buildings, rocks, barrels, furniture, trees – is a **prefab**. In the **World** workspace,
-the **Prefab Browser** panel shows them as pictures.
+Everything you can place – buildings, rocks, barrels, carts, furniture, trees – is a **prefab**. There are two ways to
+browse them in the **World** area (**Ctrl+2**):
 
-![The prefab browser](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/prefab-browser.png)
+- **Prefab Browser** (navigator) – a tab with large pictures, categories and details:
 
-- **Categories** on the left: Favourites, Recently used, All prefabs and trees, Prefabs, Trees, your own imports
-  (**Project imports**) and **CDKit blueprints**.
-- **Search** with words of the name or folder, e.g. `cliff her` or `barrel`.
-- The **Preview size** slider makes the pictures bigger or smaller.
+  ![The prefab browser](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/prefab-browser.png)
+
+- **Prefabs** section of the navigator – the same prefabs as a compact list next to the 3D view, with the chips *All*,
+  *Favorites* and *Recently used*.
+
+In both:
+
+- **Search** with any words of the in-game name, file name, folder or path – e.g. `wagon`, `cliff her`. The best hits
+  come first.
+- **Categories** on the left: Favorites, Recently used, all prefabs and trees by folder, native trees, your own imports
+  and **CDKit blueprints**.
+- The slider changes the picture size. **Ctrl/Shift+click** or a box dragged over the grid selects several.
+- **Right-click** a picture: place, favourite, 3D preview, edit the prefab, generate collision, open the file, copy the
+  game path.
 
 ## Placing
 
-1. Open the [World editor](World-Editor) (**Ctrl+M**) and fly to the spot.
-2. Find the object in the prefab browser.
-3. **Drag** the picture into the 3D view. A preview follows the ground; release the mouse to place it.
-   Or select it and click **Place at the camera** – it lands where the view is looking.
-4. Adjust it with **1** (move), **2** (rotate), **3** (scale). **G** sets it onto the ground.
-5. **Save to project** (**Ctrl+S**).
+1. Fly to the spot in the World tab.
+2. **Drag** the picture into the 3D view – a preview follows the ground; release to place it. Or select it and click
+   **Place at the camera**: it lands on the ground in the middle of the view.
+3. Adjust it with the gizmo (**1** move, **2** rotate, **3** scale). **G** sets it onto the ground.
+4. **Ctrl+S**.
 
-The bar at the top of the World tab tells you which place a new object belongs to (*New objects go into …*).
+The line at the top of the World tab says which level new objects go into (*New objects go into …*). Use **Focus** to
+keep everything in one level, or open a level in its own tab – whatever you place there lands in that level.
 
-**Right-click a picture** for more: add it to your favourites, open a 3D preview, edit the prefab, copy its game path.
-**Double-click** opens the 3D preview.
-
-You can also drop a model file (`.fbx`, `.obj`, …) straight from Windows Explorer onto the 3D view – CDKit then
-[imports it](Importing-Models) and places it there.
+You can also drop a model file (`.fbx`, `.obj`, …) from Windows Explorer onto the view – CDKit
+[imports it](Importing-Models) and places it.
 
 ## Replacing objects
 
-Select one or more objects and click **Replace prefab** in the World tab. Each is replaced by the prefab you choose,
-keeping its position, rotation and size.
+Select one or more objects and choose **Edit > Replace with another item** (also in the right-click menu). Each one is
+replaced by the prefab you pick, keeping position, rotation and size.
+
+## Groups, locks and notes
+
+In the inspector's **Object Properties**: **Group** selected objects (select the whole group with one click later),
+**Lock** objects so clicks pass through them, and write a **note** on an object. These are stored in your project's
+`editor` folder and saved at once.
 
 ## Blueprints: reusable groups of objects
 
-A blueprint is a saved group of objects – for example a furnished camp – that you can place again anywhere.
+A blueprint is a saved group of objects – a furnished camp, a market stall – that you can place again anywhere.
 
-- **Save:** select the objects, then **Project > Save selection as CDKit blueprint...**
-- **Place:** **Project > Place CDKit blueprint...**, or drag it from **Prefab Browser > CDKit blueprints** into the
-  view (double-click places it too).
+- **Save:** select the objects, then **Project > Save selection as CDKit blueprint...** (also in the right-click menu).
+- **Place:** **Project > Place CDKit blueprint...**, or drag it from **Prefab Browser > CDKit blueprints** into the view
+  (double-click places it too). Each object goes into the level that owns its spot.
 
-Blueprints are stored in the `blueprints` folder of your project, so you can copy them to other projects or share them.
+Blueprints are files in the `blueprints` folder of your project – copy them to other projects or share them.
+
+## Building your own prefabs
+
+Right-click a prefab > **Edit this prefab** opens its **Structure** tab: its parts as a tree beside a 3D view. You can
+remove parts, duplicate a branch, add a child prefab (drag one in from the Prefabs section), add a `.pam` or `.pac` model
+as a part, and combine several prefabs into a new **assembled prefab**. Every change is saved into the project at once.
+**Generate collision** builds what makes an object solid – see [Game files](Game-Files#models-collision-and-the-model-editor).
 
 ## Importing from the World Builder
 
-If you built something with the in-game **World Builder** plugin, bring it into CDKit with
-**Project > Import from World Builder...**:
+Built something with the in-game **World Builder** plugin? **Project > Import from World Builder...**:
 
 - **`.cdproj`** (World Builder projects): the objects are placed where you built them.
-- **`.cdgroup`** (World Builder blueprints): become CDKit blueprints in the prefab browser.
+- **`.cdgroup`** (World Builder blueprints): become CDKit blueprints.
 
-Not taken over: NPCs, terrain changes, notes and group names. A report after the import lists what was skipped.
+Not taken over: NPCs and terrain changes. A report lists what was skipped.

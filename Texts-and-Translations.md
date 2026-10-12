@@ -1,29 +1,39 @@
 # Texts and translations
 
-Every text of the game – item names, dialogue, menus, tutorials – is stored in text tables, one set per language.
+Every text of the game – item names, dialogue, menus, tutorials – is stored in **string files**, one set per language
+(15 game languages, 39 files each).
+
+![A string file with a second language beside it](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/strings.png)
 
 ## Changing texts
 
-1. Open **Texts** in the workspace bar (**Ctrl+8**).
-2. The list shows the text tables grouped by language; your language comes first.
-3. Double-click a table. It opens with the columns **Category**, **Key** and **Text**.
-4. Use **Filter keys and texts...** to find what you want to change, e.g. a word from the game.
-5. Double-click a text and change it.
-6. **Save to project** (**Ctrl+S**).
+1. **Ctrl+3** (**Story**) > **String files**. The files are grouped by language; your language comes first, favourites
+   on top.
+2. Double-click a file, e.g. `item`. It opens as a tab with the columns **Category**, **Key** and **Text**.
+3. **Compare with** another language: a second text column appears beside it (here: German).
+4. **Search** finds keys and texts in both languages – type a word you saw in the game.
+5. Click a row; edit the text in the box below and save it with **Save text** (**Ctrl+Enter**). It is written into your
+   project at once; **Ctrl+Z** in the tab undoes it.
 
-![A text table](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/text-table.png)
+More in the tab's toolbar:
 
-**Add entry** adds a new text. Use a key the game actually asks for, otherwise the text is never shown.
+- **Add** a new entry – use a key the game actually asks for, otherwise the text is never shown. (New entries can change
+  their key and category; the game's own entries cannot.)
+- **Replace all** – in every text of the file, with or without *Match case*.
+- **Import TSV** / **Export TSV** – work on texts in a spreadsheet: columns `category`, `key`, `text`. Export takes the
+  selected rows (**Ctrl/Shift+click**) or, without a selection, what the search shows. Import changes known keys and adds
+  new ones – all or nothing; a wrong row is named with the reason.
 
 ## Translating a mod
 
-- Each language is a separate table. To change a text in German and French, change it in both tables.
-- In the [Quest designer](Quest-Designer#translations-%E6%96%87a) and the item editor this is easier: the **文A** button
-  or the *every language* option edits all languages at once.
-- If a text exists only in one language, players with another game language see nothing there – fill in every
+- Each language is its own file. In a string file tab you change one language at a time.
+- In the [quest designer](Quest-Designer#translations-文a), the item editor and the letter editor it is easier: **文A**
+  shows a text in all languages side by side, and *All languages* / *Use the current language's values for every
+  language* writes one text into every language.
+- A text that exists only in one language shows **nothing** for players with another game language – fill in every
   language, or copy your text into all of them.
 
 ## Which language do I see?
 
-The texts of the game are shown in the game's language. The language of the **editor** itself (menus, buttons) is set
-under **Appearance > Language**.
+The editor's own language (menus, buttons) is set in **Settings > Appearance > User interface**. Game texts (item names,
+quests …) follow it where the game has that language, so you see your mod the way players of that language will.

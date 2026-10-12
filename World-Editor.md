@@ -1,106 +1,133 @@
 # World editor
 
-The world editor shows the open world in 3D – as the game shows it – and lets you edit it right where things are.
+The world editor shows the open world in 3D – streamed as the game shows it – and lets you edit it right where things
+are.
 
-![The world editor](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/world-view.png)
+![The world editor in Hernand](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/world-view.png)
 
 ## Opening the world
 
-- **View > World map** (**Ctrl+M**) opens the 3D world in a tab called **World**.
-- Or: **World** workspace (**Ctrl+1**) > **Maps** panel > **Open world**.
-- The **Maps** panel also lists every place (level) of the game. Double-click one to open just that place in its own
-  tab. **World Map** in the same list opens the game's 2D map.
+Press **Ctrl+2** for the **World** area. The navigator has:
 
-![The Maps panel](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/maps-panel.png)
+- **World** – the 3D world in a tab called *World* (always one).
+- **World map** – the game's 2D map (**Ctrl+M**).
+- **Prefab Browser** – large pictures of everything you can place ([Placing objects](Placing-Objects)).
+- **Play** – [play mode and live preview](Play-Mode-and-Live-Preview).
+- Sections **Game levels**, **Outliner**, **Prefabs** and **Spawns**.
+
+**Game levels** lists every place of the game, grouped (areas and places, gameplay layers, terrain / caves / dungeons,
+roads, triggers / regions / sea, world sectors, levels nothing else loads). **Double-click** a level to open just that
+level in its own tab – with its sub-levels, its terrain and nothing else. Double-click a name plate of a neighbouring
+level in that tab to open it too.
 
 ## Finding a place
 
-- Type a place name or coordinates (`x, z`) into **Go to place or x, z** at the top of the World tab.
-- **Camera bookmarks** > **Save current camera...** remembers a view; pick it from the same menu later.
-- The line at the top always tells you where you are: the place, its region and the coordinates.
+- Type a place or coordinates (`x, z`) into **Go to place or x, z** at the top of the World tab, or use the quick search
+  with `@`: **Ctrl+P**, `@hernand`.
+- **Camera bookmarks** (the star) remember a view; pick one from the same menu later.
+- The line at the top of the World tab always says where you look, where new objects go, which level the selection is
+  in and how many levels are shown and changed.
+- On the **World map** right-click > **Show in the world** to jump the 3D view there.
 
 ![The 2D world map](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/world-map.png)
-
-On the **2D world map**, right-click **Open** to jump the 3D view to that spot. Tick **World region information** to see
-the regions.
 
 ## Moving the camera
 
 | Action | How |
 | --- | --- |
 | Look around | Hold the **right mouse button** and move the mouse |
-| Fly | **W A S D**, **E** up, **Q** down (Shift = faster, Ctrl = slower) |
-| Fly speed | Mouse wheel **while holding the right mouse button** |
-| Zoom | Mouse wheel (zooms towards the mouse pointer) |
-| Orbit | **Alt** + left mouse button drag |
+| Fly | **W A S D** while holding the right button, **E** up, **Q** down (**Shift** faster, **Ctrl** slower) |
+| Fly speed | Mouse wheel **while holding the right button** |
+| Zoom | Mouse wheel (towards the point under the mouse) |
+| Orbit | **Alt** + left drag |
 | Pan | Middle mouse button drag |
-| Frame the selection | **F** (without selection: everything) |
-| Walk on foot | Right-click an empty spot > **Walk from here** (Space jumps, Esc leaves) |
+| Frame the selection | **F** |
+| Walk on foot | Right-click an empty spot > **Walk from here** (Space jumps, Esc leaves; *Ignore collision* in the same menu lets you walk through walls) |
+| Only the view | **F11** focus mode |
 
-The **mini map** (**M**) shows where you are; click it to move there.
+## Selecting
 
-## Selecting objects
-
-- **Click** an object to select it. **Ctrl+click** adds or removes objects from the selection.
-- **Esc** clears the selection.
-- The **Outliner** panel (right) lists the objects; you can filter, select and delete there as well.
-- **Locked** objects cannot be selected by clicking – right-click them and choose **Unlock**.
+- **Click** an object to select it; **Ctrl+click** adds or removes. **Drag** in empty space for a selection rectangle.
+- **Esc** clears the selection, **Ctrl+A** selects everything visible.
+- The **Outliner** (navigator) lists the objects of the selection's level with pictures – click to select, double-click
+  to fly there. The globe button switches it to every level the world view shows. Star objects as favourites.
+- **Locked** objects let clicks through – unlock them in the Outliner's context menu.
 
 ## Moving, rotating, scaling
 
-| Key | Tool |
+Selected objects get a **gizmo**: arrows move along an axis, rings rotate, the cubes scale, the yellow square moves over
+the ground. **1**, **2**, **3** show only arrows, rings or cubes; **Shift** while dragging moves vertically.
+
+| Key | Action |
 | --- | --- |
-| **1** | Move – drag an arrow; drag the centre (or hold Shift) to move along the ground |
-| **2** | Rotate – drag a ring |
-| **3** | Scale – drag to make it bigger or smaller |
 | **Ctrl+D** | Duplicate |
 | **Delete** | Delete |
-| **G** | Snap to the ground |
+| **G** | Put onto the terrain |
+| **Ctrl+C** / **Ctrl+V** | Copy / paste |
 
-**Snapping:** in the **Properties** panel under *Gizmo and snapping*, tick **Snap** and set the **Position step** (default
-1 m) and **Angle step** (default 30°). You can also switch single axes off there.
+**Exact values:** the inspector's **Properties** shows position, rotation and scale as numbers – type new values there.
+**Object Properties** moves, rotates and scales a whole selection around its centre, groups objects, locks them and
+keeps notes.
 
-**Exact values:** the **Properties** panel shows position, rotation and scale of the selected object as numbers.
-**View > Object Properties** opens a window to move, rotate or scale a whole selection around its centre, group objects,
-lock them and write notes.
+**Tools > Gizmo** (button in the World tab) switches single axes off and sets **Snap** with a grid (m) and angle (°).
 
-**Right-click** in the 3D view for the most common actions: frame, move/rotate/scale, duplicate, snap to ground, delete,
-lock.
+More in the **Edit** menu and the **right-click menu** of the view:
 
-## Other tools in the World tab
+- **Array copy…** / **Mirror copy…** – copies in a row, a grid, a circle or mirrored, as one undo step.
+- **Replace with another item** – every selected object becomes another prefab, same place and size.
+- **Snap to surface** – onto the first surface below (other objects or terrain); **Align to terrain** – tilts objects to
+  the slope.
+
+Moving an object far out of its level moves it into the level that owns the new spot, as one undo step.
+
+## The World tab's toolbar
 
 | Button | What it does |
 | --- | --- |
-| **Focus** | Edit only the area of the selection (or under the camera). Everything else stays visible but cannot be selected. |
-| **Replace prefab** | Replaces every selected object with another object, keeping position, rotation and size |
-| **Phase** | Shows places in another state of the story (e.g. before or after a quest) |
-| **Terrain** | The [terrain brushes](Terrain) |
-| **Routes** | Shows and edits the paths characters walk |
-| **Road graph** | Shows and edits roads |
-| **Live** | [Live preview in the running game](Play-Mode-and-Live-Preview#live-preview) |
-| **Save to project** | Saves your edits (**Ctrl+S**) |
+| **Go to place or x, z** | Search places or jump to coordinates |
+| **Camera bookmarks** | Save and recall views |
+| **Phase** | Shows places in another state of the story (e.g. before or after a quest); *Back to the default everywhere* |
+| **Focus** | Only the level of the selection can be clicked; everything around it is shown as grey ghosts |
+| **Live preview** | Mirrors your new objects into the running game – [Live preview](Play-Mode-and-Live-Preview#live-preview) |
+| **Tools** | Gizmo, [Terraforming, Texture painting, Vegetation](Terrain), NPC routes, Roads |
+| **Layers** | What the view draws (below) |
+| **Focus mode** | The view alone (**F11**) |
 
-## Display options
+## Layers
 
-The small list at the top right of the 3D view switches layers on and off. Each also has a key:
+**Layers** switches what is drawn; most layers also have a key:
 
-| Key | Layer |
-| --- | --- |
-| T | Terrain |
-| L | Surroundings |
-| X | Textures |
-| V | Ground cover (grass) |
-| K | Collision |
-| N | Navigation (where characters can walk) |
-| B | Borders of the places |
-| M | Mini map |
+| Layer | Key | Shows |
+| --- | --- | --- |
+| Terrain | T | the ground |
+| Objects / Distant objects / Sky / Shadows / Parallax | | the world itself |
+| Spawns | | spawn markers coloured by kind, placed NPCs, faction nodes, patrols – see [Spawns](Spawns) |
+| Roads | | the road graph |
+| Collision | K | what is solid |
+| Nav voxels | N | where characters can walk |
+| Level bounds | B | the boxes and name plates of the levels |
+| Textures | X | off: every part in its material's plain colour |
+| Ground cover | V | grass and small objects near the camera |
+| Show NPC routes | | the routes characters walk |
+| Mini map | M | an overview in the corner of the view |
+| Show compass, FPS | | overlays |
 
-**View > Rendering** has the quality settings (anti-aliasing, visual quality, shadows, time of day, FPS display …) –
-lower them if the view is slow on your PC.
+**View > Rendering** has the quality settings: anti-aliasing, visual quality and *Game tone*, texture detail, shadows,
+local lights, time of day, brightness and the graphics card. Lower them if the view is slow – or when the game is running
+at the same time; CDKit also steps down by itself when graphics memory runs low (the status bar says *Graphics memory
+low*).
+
+## NPC routes and roads
+
+- **Tools > NPC routes**: the paths characters walk, within 2 km. Drag a point to move it, **Ctrl+click** inserts one,
+  **Alt+click** deletes one. **Edit > Routes** saves a route's layout as a template and applies it to another route.
+- **Tools > Roads**: **Draw road** sets connected nodes with each click (**Shift+click** starts a new road), **Add
+  isolated node** a single one; drag a node to move it.
 
 ## Saving
 
-Edits show up as `World *` in the tab and **Changed areas: N** in the bar. Click **Save to project** (**Ctrl+S**), then
-[build and install](Building-and-Installing). **Editor > Auto save to project** saves automatically.
+World edits are collected until you save: the World tab shows `World *`. Press **Ctrl+S** (or **File > Save**), then
+[build and install](Building-and-Installing). **Ctrl+Z** / **Ctrl+Y** undo and redo; the **History** tab lists every
+step and jumps back to one.
 
-**Undo:** **Ctrl+Z**, **Redo:** **Ctrl+Y**, or click a step in the **History** panel.
+> Objects you delete stay hidden in the level until the build, so undo always works.

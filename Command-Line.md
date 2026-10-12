@@ -1,49 +1,85 @@
 # Command line (`cdkit-cli`)
 
-`cdkit-cli.exe` lies next to `CDkit.exe`. It can do most of what the editor does, without a window – useful for
-scripts, batch jobs and quick lookups. Open a terminal (PowerShell or Command Prompt) in the CDKit folder.
+`cdkit-cli.exe` lies next to `CDkit.exe`. It does most of what the editor does, without a window – for scripts, batch
+jobs, quick lookups, and a few expert tasks the editor does not offer yet. Open a terminal (PowerShell or Command Prompt)
+in the CDKit folder.
 
-The game is found through Steam. Otherwise add `--game "<game folder>"`.
+The game is found through Steam; otherwise add `--game "<game folder>"` or set the environment variable `CDKIT_GAME`.
+Commands that change something take `--project <dir>` and write into that project only.
 
 `cdkit-cli help` lists every command with its options.
 
 ## Looking things up
 
 ```
-cdkit-cli info                          the game's packages and installed mods
-cdkit-cli ls horse -l                   search game files
-cdkit-cli extract ui/texture out\       export files
-cdkit-cli table iteminfo --limit 20     show a data table
-cdkit-cli quest 10001                   a quest: objectives, dialogue, rewards
-cdkit-cli verify                        read-only self test against your game
+cdkit-cli info                            the game's packages and installed mods
+cdkit-cli ls horse -l                     search game files (with package, sizes, flags)
+cdkit-cli extract ui/texture out\         export files (--plain: textures as ordinary DDS)
+cdkit-cli dump <path> -o x.json           a game file as JSON (.paloc as TSV)
+cdkit-cli table iteminfo --limit 20       a data table; --row <key> one row
+cdkit-cli quest 1000127                   a quest: chain, objectives, dialogue, rewards
+cdkit-cli skill                           skill trees, levels, costs
+cdkit-cli levels --at -10637,-3849        the place there and the level new objects go into
+cdkit-cli spawns --at -10637,-3849        who spawns there
+cdkit-cli verify                          read-only self test against your game
 ```
 
 ## Projects
 
 ```
-cdkit-cli project new MyMod "My Mod" mymod     create a project
-cdkit-cli project status MyMod                 what it changes
-cdkit-cli project build MyMod                  build it
-cdkit-cli project install MyMod                install it (game closed)
-cdkit-cli project uninstall MyMod              remove it from the game
+cdkit-cli project new D:\Mods\EmberHollow "Ember Hollow" ember_hollow    create a project
+cdkit-cli project status D:\Mods\EmberHollow                            what it changes
+cdkit-cli project build D:\Mods\EmberHollow                             build it
+cdkit-cli project install D:\Mods\EmberHollow                           install it (game closed)
+cdkit-cli project uninstall D:\Mods\EmberHollow                         remove it from the game
 ```
 
 ## Changing content
 
 ```
-cdkit-cli table iteminfo --csv items.csv                   export a table
-cdkit-cli table-import iteminfo items.csv --project MyMod  import your changes
-cdkit-cli row iteminfo 2200 _maxStackCount 5000 --project MyMod
-cdkit-cli import-model chair.fbx --name Chair --project MyMod
-cdkit-cli import-character knight.fbx --name Knight --project MyMod
-cdkit-cli letter-new Letter_MyMod_Hello --title "Hello" --text letter.txt --all-langs --project MyMod
+cdkit-cli table iteminfo --csv items.csv                            export a table
+cdkit-cli table-import iteminfo items.csv --project <dir>           import your changes
+cdkit-cli row iteminfo 2200 _maxStackCount 5000 --project <dir>     set one value
+cdkit-cli row-add iteminfo --from 2200 --project <dir>              a new row as a copy
+cdkit-cli text-add item <key> "Text" --lang all --project <dir>     a text in every language
+cdkit-cli import-model chair.fbx --name Chair --project <dir>
+cdkit-cli import-character knight.fbx --name Knight --project <dir>
+cdkit-cli letter-new Letter_Ember_Hello --title "Hello" --text letter.txt --all-langs --project <dir>
+cdkit-cli npc --internal CdkitBrann --name "Brann" --behaves-like 441 --appearance <app_xml> --project <dir>
+cdkit-cli place <level> <prefab> <x> <y> <z> --project <dir>        place a prefab
 ```
+
+## Quests
+
+The same edits as the [quest designer](Quest-Designer), each saved into the project at once:
+
+```
+cdkit-cli quest-edit <quest> show --project <dir>
+cdkit-cli quest-new <template quest> --name Quest_Ember_Road --title "The Ember Road" --empty --project <dir>
+cdkit-cli quest-edit <quest> objective-new "Talk to Brann" 16 --project <dir>
+cdkit-cli quest-edit <quest> reward-add <objective> item 1 50 100 --chance 50 --project <dir>
+cdkit-cli quest-edit <quest> line-add <first line key> "A new line." --project <dir>
+```
+
+See [Your first quest](Your-First-Quest).
 
 ## Play mode
 
 ```
-cdkit-cli play --sectors -29,-3 --project MyMod     start the game with just this area (needs the World Builder plugin)
-cdkit-cli play --stop                               leave play mode
+cdkit-cli play --sectors -42,-16 --project <dir>     start the game with only this area (World Builder plugin)
+cdkit-cli play --stop                                leave play mode
 ```
 
 See also [Play mode](Play-Mode-and-Live-Preview).
+
+## The editor's own command line
+
+`CDkit.exe --help` lists the options of the editor itself, for example:
+
+```
+CDkit.exe --project D:\Mods\EmberHollow       open this project (without remembering it)
+CDkit.exe --game "D:\Games\Crimson Desert"    use this game folder for this session
+CDkit.exe --open <game path>                  open a file as a tab
+CDkit.exe --workspace story                   start in an area
+CDkit.exe --theme light                       this session in the light theme
+```

@@ -1,36 +1,49 @@
 # Data tables
 
 Behind every item, character, skill, quest and shop are **data tables** – long lists of values. The comfortable editors
-(items, shops, quests …) change these tables for you. The **Data** workspace gives you direct access to all of them.
+(items, shops, quests …) change these tables for you. **Data** area (**Ctrl+4**) > **Tables** gives you direct access to
+all 134 of them.
 
 > This is the expert view. If there is an editor for what you want to change, use that one.
 
+![The iteminfo table](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/data-table.png)
+
 ## Browsing a table
 
-1. Open **Data** in the workspace bar (**Ctrl+7**).
-2. Filter the tables by name and double-click one, for example `iteminfo` (items).
-3. The table opens: rows on the left (number, internal name, in-game name), the fields of the selected row on the right.
+1. **Tables** in the navigator (under **⌄** if it does not fit). The tables are grouped (*Items & economy*, …); the search
+   finds them by name, e.g. `iteminfo`.
+2. Double-click one. It opens as a tab: every row with its key, in-game name, internal name and all fields as columns.
+   `iteminfo` has 6,818 rows and 115 fields – they load as you scroll.
+3. **Search rows** filters by key, name or any value. Click a column header to sort (numbers as numbers), drag a border
+   to resize.
 
-![A data table](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/data-table.png)
+Other editors jump straight to a row with **Advanced row** or **Table row**.
 
 ## Editing
 
-- **Double-click a value** in the field list to change it.
-- **Add new row**, **Copy selected row** (a new row as a copy), **Remove selected rows**.
-- **Edit same field on selected rows** sets one field on many rows at once.
-- **Paste values into selected rows** pastes a column of values, e.g. from Excel.
-- **Save to project** (**Ctrl+S**).
+**Table edits are saved automatically** – the tab's toolbar says so. Each change is checked (the whole row must still
+decode the way the game reads it; a key, for example, cannot be changed) and written into your project as a small
+patch. Changed rows get an orange bar.
 
-Tables marked **(read-only)** can be viewed but not edited.
+- Double-click a cell, type, **Enter**.
+- **Ctrl+Z** in the tab takes the last change back.
+- Toolbar: **new row** (a typical row of the table, key suggested from your project's own range), **copy row**, **remove
+  rows**, **set the same field in all selected rows**, **paste a column** of values (e.g. from Excel) into the selected
+  rows, and **field presets** to save and apply a set of values. **Ctrl+click** / **Shift+click** selects several rows.
+- **Lists** inside a row (for example the objectives of a quest) can grow and shrink: append a copy of an element, or
+  remove one.
+
+Every action is one undo step; if one value fails, nothing of the action is kept.
 
 ## CSV
 
 Work on a table in Excel, LibreOffice or Google Sheets:
 
-1. **Project > Export table as CSV...** – choose the table and save the file. If your project already changes the table,
-   your version is exported.
-2. Edit the file in your spreadsheet program. Keep the first column (the key) and the column headers as they are.
-3. **Project > Import CSV into table...** – CDKit writes the differences into your project and reports how many rows
-   were changed, added or unchanged, and which values could not be applied.
+1. **Project > Export table as CSV...** (or the button in the Tables section). If your project already changes the
+   table, your version is exported.
+2. Edit the file. Keep the first column (the key) and the column headers as they are.
+3. **Project > Import CSV into table...** – CDKit writes the differences into your project and shows what changed, what
+   was added and what could not be taken over.
 
-The Items workspace has its own **Import items CSV…** button for the same purpose.
+The Items section has its own **Import items CSV…** for the same purpose. On the command line: `cdkit-cli table <name>
+--csv` and `cdkit-cli table-import`.

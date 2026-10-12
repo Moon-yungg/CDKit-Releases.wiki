@@ -1,69 +1,96 @@
 # Getting started
 
-This page walks you through your first mod: create a project, change something, and see it in the game.
+This page takes you from the first start to your first change in the game: the setup, a project, a change, the build
+and the install. It takes about ten minutes.
 
-## 1. Start CDKit and create a project
+## 1. The first-start setup
 
-When CDKit starts for the first time it asks for a **project**. A project is a folder that collects everything you
-change. CDKit never changes the game's own files; instead, it builds your project into an extra package that the game
-loads on top of its own data.
+On its first start CDKit opens the **Setup** tab with three short steps. Everything can be changed later in
+**Settings** (**Ctrl+,**), and **Help > Run setup again…** brings the setup back.
 
-In the **Choose a project** window:
+![Step 1 of the setup: language and appearance](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/setup.png)
 
-1. Click **New project...**
-2. Pick an **empty folder** (or create a new one) for the project, for example `Documents\CDKit\MyFirstMod`.
-3. Enter a **mod name** – any name you like, e.g. `My First Mod`.
-4. Enter a **pack group name**. This is the technical name of your mod inside the game folder:
-   - only lowercase letters `a-z`, digits `0-9` and `_`, at most 32 characters,
-   - not only digits, and not a name the game itself uses.
-   - Example: `myfirstmod`
+1. **Language and appearance** – the language of the editor (11 languages), the theme (System, Dark, Light), the accent
+   colour and the density (*Compact*, or *Comfortable* for more room). Every choice applies at once.
+2. **Game folder** – CDKit shows the folder it found through Steam. Click **Apply** or choose another one with
+   **Browse…**. No game installed yet? Click **Later**: projects, their files and texts, the build and this wiki work
+   without it.
+3. **First project** – see the next step.
 
-Next time, CDKit reopens your last project automatically. Other projects are listed under **Recent projects**.
+## 2. Create a project
 
-> Without a project CDKit cannot save anything, so it always asks for one. **Quit** closes CDKit instead.
+A **project** is a folder that collects everything you change. CDKit never changes the game's own files; it builds your
+project into an extra package the game loads on top of its data ([How mods work](How-Mods-Work)).
 
-## 2. The start page
+![Step 3 of the setup: the first project](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/setup-project.png)
 
-After the game data has loaded (a few seconds) you land on the **start page**:
+You have three choices:
+
+- **New project…** – an empty project. Enter a **mod name** (any name, e.g. `Ember Hollow`) and a **pack group** – the
+  technical name of your mod in the game folder:
+  - only lowercase letters `a-z`, digits `0-9` and `_`, at most 32 characters, not only digits,
+  - not a name the game itself uses. Example: `ember_hollow`.
+
+  Then choose an **empty folder** for it, for example `Documents\CDKit\Ember Hollow`.
+- **Open project…** – a project folder you already have.
+- **Create sample project…** – a small project made from the game data, with one item, one text and one quest, to look
+  around. Nothing in the game changes until you install it. When it is ready, the setup lists what is inside with an
+  **Open** button for each.
+
+Next time, CDKit reopens your last project automatically, together with the tabs you had open.
+
+## 3. The start page
+
+**Start** (**Ctrl+1**) is your home base:
 
 ![The start page](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/start-page.png)
 
-| Area | What it shows |
+| Card | What it shows |
 | --- | --- |
-| **Project** | Your open project: name, how many game files it changes, whether it is installed. Buttons to **Install into game...**, **Build**, open its folder, edit its details or switch to another project. |
-| **Continue** | **Resume last session** reopens what you were working on last time. Below it: your recent projects. |
-| **Wizards and tools** | One click to the most common tasks: new character, new letter, quest designer, NPC manager, imports and more. |
-| **Learn and community** | This wiki, video tutorials and our Discord. |
-| **Environment** | Whether the game folder was found, the game data is loaded, the World Builder plugin is installed (needed for play mode), and the AI interface port. |
-| **Top right** | Your CDKit version and update status. |
+| **Project** | Your open project: mod group, version, author, how many game files it changes, whether it is installed – and **the next sensible step** as a button: *Save all* when something is unsaved, *Build…* when the project changed since the last build, *Install into game…* when it is built, *Start the game* when it is installed. Below: **Mod & start screens…**, **Switch project…** and more under **…** |
+| **Continue** | Reopens the tabs of your last session for this project |
+| **Recent projects** | One click to switch; projects that no longer exist are grey and can be removed from the list |
+| **Wizards and tools** | New character, new letter, quest designer, NPC manager, skill manager, world map, model and character import, Unreal import … |
+| **Getting ready** | Game folder, game data, project, the runtime plugin for play mode, the MCP server – each with the fix next to it when something is missing |
+| **Sample project** | Create the sample project at any time |
+| **Learn** | This wiki (one page per area), video tutorials and our Discord |
 
-You can always come back with **Help > Start page** or the **Start** tab.
+Untick *Show the start page when CDKit starts* in **Settings > Startup** to start in the world view instead.
 
-## 3. Make a first change
+## 4. Make a first change
 
-A simple first change: rename an item.
+**Rename an item:**
 
-1. Click **Items** in the workspace bar at the top (or press **Ctrl+Alt+2**).
-2. Type a name into the search box, e.g. `bread`, and select the item.
-3. Click **Visual editor…**, go to **Name and text** and change the name.
-4. Click **Save item changes**. The change is now stored in your project.
+1. Press **Ctrl+4** (the **Data** area). The navigator shows **Items**.
+2. Type a name into the search box, e.g. `bread`, and **double-click** the item. It opens in its own tab.
+3. On **Name and text**, change the **Name**.
+4. Press **Ctrl+S**. The `*` after the tab name disappears – the change is in your project.
 
-Or move something in the world: open the [World editor](World-Editor) with **Ctrl+M**, click an object, press **1**
-for the move tool, drag one of the arrows, then click **Save to project** (**Ctrl+S**).
+**Or move something in the world:**
 
-## 4. Put it into the game
+1. Press **Ctrl+2** (the **World** area) and type a place into **Go to place or x, z** at the top of the World tab, e.g.
+   `Hernand`.
+2. Click a building, drag one of the coloured arrows of the gizmo.
+3. Press **Ctrl+S**.
+
+More: [Items, shops and loot](Items-Shops-and-Loot), [World editor](World-Editor).
+
+## 5. Put it into the game
 
 1. **Close the game** if it is running.
-2. On the start page (or in the Project panel) click **Install into game...** and confirm.
+2. On the start page click **Build…**, check the list of files and click **Build**. Then click **Install into game…**
+   and confirm. (Or: **Project** area > **Build**, or **Ctrl+Shift+B**.)
 3. Start Crimson Desert – your change is there.
 
-To remove your mod again, click **Uninstall** in the [Project panel](Building-and-Installing). Details, and what to do
-after a game update: [Building and installing](Building-and-Installing).
+To remove the mod again: **Project > Uninstall from the game...**. Details, sharing and what to do after a game update:
+[Building and installing](Building-and-Installing).
+
+> Want to test without starting the whole game? **Game > Play here** (**F5**) starts the game with only the place you are
+> editing – see [Play mode](Play-Mode-and-Live-Preview).
 
 ## What next?
 
-- Learn your way around: [The editor at a glance](Editor-Overview)
+- Learn your way around: [Editor overview](Editor-Overview) and [Keyboard shortcuts](Keyboard-Shortcuts)
 - Build something in the world: [World editor](World-Editor), [Placing objects](Placing-Objects), [Terrain](Terrain)
-- Test without restarting the whole game: [Play mode and live preview](Play-Mode-and-Live-Preview)
 - Add a character of your own: [New characters](New-Characters)
-- Write a quest: [Quest designer](Quest-Designer)
+- Write a quest with your own NPC: [Your first quest](Your-First-Quest)

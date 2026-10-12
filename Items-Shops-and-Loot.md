@@ -1,58 +1,65 @@
 # Items, shops and loot
 
+All three live in the **Data** area (**Ctrl+4**). The navigator's sections are **Items**, **Shops**, **Drops**,
+**Skills**, **Knowledge** and **Tables** (the ones that do not fit are under **⌄**). Every item, shop and drop set opens
+as its own tab, so you can have an item, the shop that sells it and the loot that drops it side by side.
+
 ## Items
 
-Open **Items** in the workspace bar (**Ctrl+Alt+2**).
+![An item in its tab](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/items.png)
 
-![The Items workspace](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/items.png)
+Search by name, internal name or number, with pictures; the **Changed** chip shows only the items your project changes.
+Double-click an item to open it. The tab has:
 
-Search by name, internal name or number. Select an item to see its picture and details.
-
-**Visual editor…** opens the item editor:
-
-| Tab | What you change |
+| Page | What you change |
 | --- | --- |
-| **Name and text** | Name and description, one tab per language |
-| **Properties** | Maximum stack, required level, type, category, tier |
-| **Tags** | Tags of the item |
+| **Name and text** | Name, description and secondary description – per **Language**, or tick *Use the current language's values for every language* |
+| **Properties** | Maximum stack, required level, type, category, tier and the switches of the item |
+| **Tags** | The item's tags |
+| **Attributes and effects** | Passive abilities and bonuses (**Add ability…**, **Choose ability…**, **Remove ability**) |
 | **Prices** | Price, currency and price modifiers |
-| **Attributes and effects** | Passive abilities and bonuses (**Add ability…**, **Remove ability**) |
+| **Cover** | The inventory picture: **Replace cover…** (with cropping), **Crop cover…**, **Export as PNG…** |
 
-Tick **Use the current language's values for every language** to apply your text to all languages. Click **Save item
-changes** – the change is in your project.
+On the right: the cover, the internal name and the **linked assets** (the 3D model and icons) with **Open asset** and
+**Replace asset…**.
 
-> Equipment bonuses come from abilities linked to the item. There is no single "attack power" value.
+**Ctrl+S** saves the item into your project. Toolbar: **Duplicate as new item** and **Advanced row** (the raw data row,
+see [Data tables](Data-Tables)). In the navigator: **New item** (+) and **Import items CSV…** to change many items at
+once from a spreadsheet.
 
-More buttons:
-
-- **New item…** / **Duplicate as new item…** – a new item based on an existing one,
-- **Replace cover…**, **Crop cover…**, **Export PNG…** – the item's picture,
-- **Open asset** / **Replace asset…** – the item's 3D model,
-- **Import items CSV…** – change many items at once from a spreadsheet (see [Data tables](Data-Tables#csv)).
+> Equipment bonuses come from the abilities linked to an item – there is no single "attack power" value. Use
+> **Attributes and effects** to change what an item does.
 
 ## Shops
 
-Open **Shops** (**Ctrl+Alt+3**).
+![A merchant's stock](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/shops.png)
 
-![The Shops workspace](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/shops.png)
+The **Shops** section lists every merchant (the NPC and its store); search by merchant, or by an **item** to find everyone
+who sells it. A shop tab shows the stock with icons, item key, base price, stock per purchase and the buy and sell
+factors.
 
-- Search a merchant – or search an **item** to find every merchant who sells it.
-- The stock table shows each item with its base price, stock, and buy and sell factors.
-- **Add stock item…** adds an item, **Remove stock row** removes one, **Save selected stock row** saves a changed row.
-- **Edit linked item…** jumps to the item.
+- **Add stock item…** / **Remove stock row** – written into your project at once.
+- Select a row to edit it on the right (**Stock row**): the linked item, stock per purchase, buy and sell factor – then
+  **Ctrl+S**. **Choose linked item…** swaps the item, **Edit linked item…** opens it in its own tab.
+- **Advanced store row** and **Open NPC row** open the raw rows.
 
-Changes are saved to your project immediately. **Base prices** are set on the item itself (Items workspace), not here.
+**Base prices** belong to the item (Items > Prices), not to the shop.
 
 ## Loot (drops)
 
-Open **Drops** (**Ctrl+Alt+7**).
+![A drop set](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/drops.png)
 
-![The Drops workspace](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/drops.png)
+A **drop set** is what something hands out: a chest, an enemy, a quest reward, a gathering spot. Each row has a **reward
+type** (item, knowledge, reputation, affinity), the **target** (with a search picker), a **chance %** and a
+**minimum** / **maximum** amount. **Add drop row**, **Remove drop row**, **Ctrl+S**.
 
-Choose what to look at: **Drop sets**, **Characters**, **Breakable objects** or **Quests**, and select an entry.
+On the right the tab shows **who hands it out**: linked characters and NPCs, and quests that use it as a reward – each
+with a button to open it.
 
-**Visual drop-set editor…** shows what a drop set gives: each row has a **reward type** (item, knowledge, reputation,
-affinity), the **target**, a **chance in %** and a **minimum** and **maximum** amount.
-**Add drop row**, **Remove drop row**, **Choose target…** and **Save drop set**.
+> A drop set is often shared by many characters or chests. Changing it changes the loot of all of them. The quest
+> designer copies a shared drop set before you change a quest's reward, so other quests keep theirs.
 
-> A drop set is often shared by many characters or chests. Changing it changes the loot of all of them.
+## Spreadsheets
+
+Items and every other table can be exported to CSV, edited in Excel, LibreOffice or Google Sheets and imported again –
+see [Data tables](Data-Tables#csv).

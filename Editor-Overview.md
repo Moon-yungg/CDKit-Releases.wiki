@@ -1,74 +1,155 @@
-# The editor at a glance
+# Editor overview
 
 ![The CDKit window](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/world-view.png)
 
-The CDKit window has five parts:
+The CDKit window has six parts, from left to right and top to bottom:
 
-1. **Menu bar** – File, Project, Game, Edit, Editor, View, Appearance, Screenshot, Help, MCP.
-2. **Workspace bar** – the row of buttons below the menu. Each workspace shows the panels for one kind of task.
-3. **Side panels** – lists and browsers of the current workspace (left), details and properties (right).
-4. **Documents** – the large area in the middle. Everything you open (the world, a quest, a table, a model) gets a tab
-   here. The first tab is always the **Start** page.
-5. **Output** – messages and progress at the bottom; the **status bar** below it shows the game folder and, when there
-   is one, an available update.
+1. **Menu bar** – File, Edit, View, Project, Game, Help. It is also the title bar: drag it to move the window.
+2. **Activity bar** – the column of icons on the far left. Each icon is an **area**; at its foot are Crash reports,
+   MCP server and Settings.
+3. **Navigator** – the lists of the chosen area: game levels, quests, items, NPCs, files … with search and favourites.
+4. **Editor area** – the large middle. Everything you open becomes a **tab** here: the World, a quest, an item, a file.
+5. **Inspector** – on the right; shows and edits what you selected (a world object, a quest objective, a file).
+6. **Bottom panel** – Problems, Output, History and Search; below it the **status bar**.
 
-## Workspaces
+## The seven areas
 
-| Workspace | Shortcut | For |
-| --- | --- | --- |
-| World | Ctrl+1 | [Editing the world](World-Editor): maps, prefab browser, outliner, properties |
-| Project | Ctrl+2 | [Your project's files, build and install](Building-and-Installing) |
-| Files | Ctrl+3 | [Browsing all game files](Game-Files) |
-| Prefabs | Ctrl+4 | [Prefabs (objects) and their parts](More-Editors#prefabs-and-clothing) |
-| Bodies | Ctrl+5 | [Body models](More-Editors#bodies) |
-| Action Charts | Ctrl+6 | [Animation sets of characters](More-Editors#action-charts) |
-| Data | Ctrl+7 | [The game's data tables](Data-Tables) and the skill manager |
-| Texts | Ctrl+8 | [Texts and translations](Texts-and-Translations) |
-| Quests | Ctrl+9 | [Quest designer](Quest-Designer) |
-| Knowledge | Ctrl+Alt+1 | [Knowledge entries](More-Editors#knowledge) |
-| Items | Ctrl+Alt+2 | [Items](Items-Shops-and-Loot#items) |
-| Shops | Ctrl+Alt+3 | [Merchants](Items-Shops-and-Loot#shops) |
-| NPCs | Ctrl+Alt+4 | [Your own characters](Characters-and-NPCs#npc-manager) |
-| Characters | Ctrl+Alt+5 | [All characters of the game](Characters-and-NPCs#characters) |
-| Clothing | Ctrl+Alt+6 | [Clothing and equipment](More-Editors#prefabs-and-clothing) |
-| Drops | Ctrl+Alt+7 | [Loot](Items-Shops-and-Loot#loot-drops) |
-| Spawns | Ctrl+Alt+8 | [Spawns](Spawns) |
+| Area | Shortcut | Navigator | Opens as tabs |
+| --- | --- | --- | --- |
+| **Start** | Ctrl+1 | start page, new / open project, sample project, wiki | the [start page](Getting-Started#3-the-start-page) |
+| **World** | Ctrl+2 | Game levels, Outliner, Prefabs, Spawns; World, World map, Prefab Browser, Play | the [World](World-Editor), single levels, the world map, spawn rules |
+| **Story** | Ctrl+3 | Quests, Letters, String files | [quests](Quest-Designer), [letters](Letters), [string files](Texts-and-Translations) |
+| **Data** | Ctrl+4 | Items, Shops, Drops, Skills, Knowledge, Tables | [items, shops, drop sets](Items-Shops-and-Loot), [tables](Data-Tables), [skill trees, knowledge](More-Editors) |
+| **Characters** | Ctrl+5 | NPCs, Characters, Clothing, Action charts; Character import, New character | [NPCs, characters, clothing, action charts](Characters-and-NPCs) |
+| **Assets** | Ctrl+6 | Game files, 3D Models; Audio, Model, Hex | [any game file](Game-Files) as a document |
+| **Project** | Ctrl+7 | Project files, Changes, Build | [Mod & start screens, diffs](Projects-and-Version-Control) |
 
-## Panels
+Clicking the area that is already shown hides the navigator (or press **Ctrl+B**). When an area has more sections than
+fit, the rest are in the **⌄** menu next to the section tabs.
 
-- Panels can be dragged to another place, docked as tabs, or floated as separate windows.
-- **View** lists every panel; tick one to show it again.
-- **View > Reset panel layout** puts everything back to the original arrangement.
-- CDKit remembers the window layout and the last workspace.
+## Tabs
 
-## How saving works
+- **Single click = preview.** A single click in a navigator list opens the entry in a *preview tab* (title in italics).
+  The next single click replaces it – handy for browsing.
+- **Double click = keep.** Double-click the entry (or the tab), edit something in it, or choose *Keep open*, and the tab
+  stays.
+- **Several side by side.** Drag a tab to the edge of the editor area to split it, e.g. two quests or an item next to
+  its shop.
+- **Per project.** CDKit remembers the open tabs of each project and opens them again with the project.
+- **Ctrl+Tab** / **Ctrl+Shift+Tab** switch tabs, **Ctrl+W** closes one.
 
-Nothing you do changes the game directly. Every change goes into your **project**:
+## Command palette and quick search
 
-- **Documents** (the world, tables, texts, files) collect your edits until you click **Save to project** (**Ctrl+S**).
-  A tab with unsaved changes shows a `*` after its name.
-- The **Quest designer** has its own **Undo**, **Discard** and **Save to project** buttons.
-- **Editor windows** for items, shops, loot, knowledge, NPCs and letters save when you click their save button.
-  **Spawns** saves every change immediately.
-- **Editor > Auto save to project** saves document edits automatically about a second after each change.
+![The command palette](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/command-palette.png)
 
-When you are happy, [build and install](Building-and-Installing) the project to see it in the game.
+- **Command palette** – **Ctrl+K** (or **Ctrl+Shift+P**): every menu command, area, panel and settings section, with its
+  shortcut. Type a few letters, press **Enter**. The commands you used last come first.
+- **Quick search** – **Ctrl+P**: one search box for game files, project files, quests, items, NPCs, prefabs, levels and
+  places. Narrow it down with a prefix:
 
-> If two editors would write the same file (for example a table that is open in a tab with unsaved changes), CDKit asks
-> you to save or close the tab first, so no change is lost.
+| Prefix | Searches |
+| --- | --- |
+| `q:` | quests – `q: ember` |
+| `i:` | items – `i: sword` |
+| `n:` | NPCs |
+| `@` | places – `@hernand` flies the world camera there |
+| `>` | commands (the command palette) |
+
+You can also paste a game path (with quotes or backslashes) – Enter opens the file.
+
+![Quick search](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quick-search.png)
+
+- **Search** – **Ctrl+Shift+F** searches the same things and keeps the results in the bottom panel.
+
+## The inspector
+
+The inspector shows parts that belong to your current selection, and each part can be folded:
+
+| Part | Appears when you … |
+| --- | --- |
+| **Properties**, **Object Properties** | select an object in a 3D view or the Outliner – position, rotation, scale, groups, lock, notes |
+| **File info** | select a file in Game files or Project files – size, package, compression, *Open*, *Add to project*, *Export…* |
+| **Objective** | select an objective in a quest |
+| **Letter placement** | work on a letter – place it at the camera, see where it lies |
+| **Spawn**, **Route**, **Road node** | pick a spawn marker, an NPC route or a road node |
+| **Loot**, **Clip**, **Bone** | edit an NPC's loot, an action-chart clip, a character bone |
+
+**Play** sits as a tab beside the inspector – see [Play mode](Play-Mode-and-Live-Preview). **View > Inspector** shows or
+hides it.
+
+## The bottom panel and the status bar
+
+**Ctrl+J** shows or hides the bottom panel:
+
+- **Problems** – warnings and errors from builds, conditions, imports and crash recovery. Click one to jump to its cause.
+- **Output** – the log: what CDKit did, with times.
+- **History** – the undo steps of the tab in front. Click a step to go back to it.
+- **Search** – the results of **Ctrl+Shift+F**.
+
+The **status bar** shows the game state, your project with the number of unsaved tabs (click it: a list with *Save* per
+entry and *Save all*), running tasks with a progress bar and **Cancel**, and the number of problems.
+
+## Saving
+
+CDKit never writes into your project behind your back:
+
+- **Edits are pending until you save.** A tab with unsaved edits shows a `*` after its name. **Ctrl+S** saves the tab in
+  front, **Ctrl+Shift+S** saves everything. The tab toolbars have **Save** and **Discard** in the same place everywhere.
+- **Nothing is thrown away without asking.** Closing a tab, switching to another entry, switching or closing the project,
+  a Git command that changes files, and closing CDKit all ask: **Save** / **Discard** / **Cancel**.
+
+  ![The question when closing an unsaved tab](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/unsaved-question.png)
+
+- **Some actions are written at once**, because they are steps you take deliberately: creating or importing files,
+  adding a table row or editing a [data table](Data-Tables) cell, adding or removing shop rows, changing spawn rules,
+  placing a letter, creating knowledge, terrain tiles on the world map, Git staging and commits. A small message
+  ("Saved") appears, usually with **Undo**.
+- **The quest designer** keeps one set of pending edits for all quests (they can touch several quests at once); saving
+  any quest tab saves them all.
+
+There is **no auto save** any more – the crash recovery below protects you instead.
 
 ## Undo
 
-**Editor > Undo** (**Ctrl+Z**) and **Redo** (**Ctrl+Y**). In the world editor the **History** panel lists every step.
+**Ctrl+Z** / **Ctrl+Y** undo and redo **in the tab in front**: every tab has its own history (the world, a quest, a
+table, a model …). The **History** tab of the bottom panel lists the steps. Text fields keep their own undo while you
+type in them.
 
-## Appearance and language
+## Crash recovery
 
-- **Appearance**: **System**, **Dark** or **Light** theme, an **Accent color**, and the **Language** of the editor
-  (11 languages).
-- The language of game texts (item names, quests …) follows the game's language setting.
-- **File > Application settings...** (**Ctrl+,**) has further options, for example auto save.
+CDKit takes a snapshot of everything unsaved every 30 seconds – outside your project and outside the game folder. If
+CDKit crashed or was killed, it says so the next time you open the project:
 
-## Screenshots of your work
+- **Restore** brings the checked entries back as **unsaved** edits (`*`) – nothing is written into the project until you
+  save. If a file changed in the meantime (for example by a Git checkout), that part is skipped, never overwritten.
+- **Discard** drops them, **Later** keeps the offer for the next start.
 
-**Screenshot > Capture screenshot** (**F12**) captures the open 3D view. In the same menu you choose whether it is saved
-to a file or copied to the clipboard, and the resolution (window size up to 8K).
+## Appearance and settings
+
+**Settings** (**Ctrl+,**, or the gear at the foot of the activity bar) is one page of cards:
+
+| Card | Contains |
+| --- | --- |
+| **Appearance** | Language of the editor (11 languages), theme (System / Dark / Light), density (Compact / Comfortable), accent colour, window material (Mica, Mica Alt, Acrylic or off – Windows 11) |
+| **Editor** | Word wrap, line numbers and syntax highlighting of text documents |
+| **Game folder** | Where Crimson Desert is; **Apply now** reloads the game without a restart |
+| **Startup** | Show the start page when CDKit starts |
+| **Updates** | Version, **Check now**, automatic checks |
+| **MCP server** | The interface for [AI assistants](AI-Assistants-MCP) |
+
+![Settings](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/settings.png)
+
+The language of **game texts** (item names, quests …) follows the editor language where the game has it.
+
+The light theme:
+
+![CDKit in the light theme](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/world-light.png)
+
+## More useful things
+
+- **F1** opens the page of this wiki that belongs to what you are doing.
+- **F11** – focus mode: the 3D view alone; F11 again brings everything back.
+- **F12** – a screenshot of the 3D view. **View > Screenshot** chooses file or clipboard and the size (window, 1080p up to
+  8K).
+- **View > Reset layout** puts the navigator, inspector and bottom panel back to their places; your tabs stay open.
+- **View > Show differences** marks what your project changed in tables, texts and the world.

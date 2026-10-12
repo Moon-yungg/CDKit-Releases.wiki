@@ -1,34 +1,44 @@
-**[Home](Home)**
+**[Home](Home)** · [What's new](Whats-New)
 
 **Start**
 - [Installation and updates](Installation-and-Updates)
 - [Getting started](Getting-Started)
-- [The editor at a glance](Editor-Overview)
-- [Building and installing](Building-and-Installing)
+- [Editor overview](Editor-Overview)
+- [Keyboard shortcuts](Keyboard-Shortcuts)
+- [How mods work](How-Mods-Work)
 
 **World**
 - [World editor](World-Editor)
 - [Placing objects](Placing-Objects)
 - [Terrain](Terrain)
+- [Spawns](Spawns)
 - [Play mode and live preview](Play-Mode-and-Live-Preview)
 
-**Characters**
-- [New characters](New-Characters)
-- [Importing models](Importing-Models)
-- [Characters and NPCs](Characters-and-NPCs)
-- [Spawns](Spawns)
-
-**Content**
+**Story**
 - [Quest designer](Quest-Designer)
-- [Items, shops and loot](Items-Shops-and-Loot)
-- [Texts and translations](Texts-and-Translations)
+- [Your first quest](Your-First-Quest)
 - [Letters](Letters)
+- [Texts and translations](Texts-and-Translations)
+
+**Data**
+- [Items, shops and loot](Items-Shops-and-Loot)
 - [Data tables](Data-Tables)
 - [More editors](More-Editors)
 
-**Tools**
+**Characters**
+- [Characters and NPCs](Characters-and-NPCs)
+- [New characters](New-Characters)
+- [Importing models](Importing-Models)
+
+**Assets**
 - [Game files](Game-Files)
 - [Virtual drive](Virtual-Drive)
+
+**Project**
+- [Projects and version control](Projects-and-Version-Control)
+- [Building and installing](Building-and-Installing)
+
+**Tools**
 - [AI assistants (MCP)](AI-Assistants-MCP)
 - [Command line](Command-Line)
 - [Troubleshooting and FAQ](Troubleshooting)

@@ -1,79 +1,74 @@
 # Importing models
 
-CDKit turns your own 3D models into objects and characters the game can use. All imports are in the **Project** menu.
+CDKit turns your own 3D models into objects and characters the game can use. All imports are in the **Project** menu
+(and in the command palette, **Ctrl+K**, type `import`).
 
-## Static objects
+## Static objects and trees
 
 **Project > Import model...** – for anything that does not move by itself: buildings, props, rocks, trees.
 
-Supported formats: `.obj .fbx .gltf .glb .stl .ply .dae .3ds .blend .3mf .x3d`
+Formats: `.obj .fbx .gltf .glb .dae .stl .ply .3ds .blend .3mf .x3d` (everything the importer can read).
 
-The import window shows a preview and lets you choose:
+The import window shows a live preview of every level of detail and lets you choose:
 
 | Option | Meaning |
 | --- | --- |
-| **Asset type** | **Static object** for normal objects, **Native tree** for trees that sway in the wind |
-| **Up axis** | Turn this if your model lies on its side |
-| **Smooth normals** | Smooth shading for models without their own normals |
-| **Reduce polygon count** | Makes very detailed models lighter |
-| **Import … textures / normal maps / surface maps / height maps** | Which of the model's textures to take over |
-| **Material** | The game material used for each material of your model, and how transparency is handled |
-| **Texture quality** | Fast / Balanced / High |
-| **Collision** | Makes the object solid, so players cannot walk through it |
-| **Generate reduced LODs** | Simpler versions for far distances (better performance) |
+| **Behavior** | **Static object** (`.pam` / `.prefab`) for normal objects, **Native tree** (`.pat`) for trees that sway in the wind – with **Simulate wind** in the preview |
+| **Up axis** | X, Y or Z is up – turn it if your model lies on its side |
+| **Engine material**, **Alpha handling** | The game material per material of your model, and how transparency is handled (opaque, alpha test, translucent) |
+| **Textures** | Which of the model's maps are taken over, and the texture quality (Fast / Balanced / High) |
+| **Static model LODs** | Simpler versions for far distances, with their triangle counts |
+| **Collision** | Makes the object solid so players cannot walk through it |
 
-After the import the object appears in the prefab browser under **Project imports**, ready to be
-[placed](Placing-Objects).
+After the import a report lists what was converted and what was missing. The object appears in the Prefab Browser under
+**Project imports**, ready to be [placed](Placing-Objects).
 
-**Project > Import model folder...** imports every supported model of a folder (and its subfolders) in one go.
+- **Project > Import model folder...** imports every model of a folder and its subfolders in one go.
+- Drop a model file from Windows Explorer onto the 3D view to import it and place it there.
 
-> Tip: you can also drag a model file from Windows Explorer straight into the 3D view.
-
-A model **with a skeleton** is automatically handled as a character (below).
+A model **with a skeleton** belongs into the character import below.
 
 ## Rigged characters
 
-**Project > Import character...** – for models with a skeleton (and optionally animations).
-Formats: `.fbx .gltf .glb .dae .blend`
+**Characters** area > **Character import** (or **Project > Character import**) – for models with a skeleton and
+optionally animations. Formats: FBX, glTF / GLB, Collada.
 
 | Option | Meaning |
 | --- | --- |
 | **Name** | Name of the character in your project |
-| **Body type** | Human man, human woman, or troll (big) – which game skeleton it uses |
-| **Fit** | **Keep the model's proportions**, or **Stretch onto the game skeleton** |
-| **Character scale** | Size correction |
-| **Equipment** | For models made of several parts: which part goes into which slot (head, torso, hands …) |
-| **Texture size**, **Materials** | Texture resolution and material choice |
-| **Bone mapping** | Which of your bones matches which game bone (filled in automatically) |
+| **Body type** | Human man, human woman, troll … – which game skeleton it uses (suggested from the skeleton) |
+| **Fit** | **Keep the model's proportions**, or stretch it onto the game skeleton |
+| **Character scale** | Size correction, with the resulting height |
+| **Equipment** | For models made of several pieces: which piece goes into which slot (head, torso, hands, legs, feet) |
+| **Bone mapping** | Which of your bones matches which game bone – filled in automatically, editable |
+| **Textures, materials** | Texture size and the material for each part |
 | **Convert the model's animations** | Takes your animations along |
 | **Use it for the game's …** | Replaces the look of an existing game character with your model |
 
-The preview can show the model **on the game skeleton** or **on the model's skeleton** (right-drag to orbit, wheel to
-zoom). After the import CDKit shows a report of what it did.
+The preview plays the model's own clips (retargeted) or the game's motions for its type; right-drag to orbit, wheel to
+zoom.
 
-To make a full character that appears in the world, use the [New character](New-Characters) assistant – it includes
-this import as its first step.
+For a character that also appears in the world, use the [New character assistant](New-Characters) – it includes this
+import as its first step.
 
 ## Unreal Engine packages
 
 **Project > Import from Unreal Engine...** imports **MetaHuman** and **Fab** packages (`.mhpkg`, `.zip`, `.uproject`).
 
 - You need **Unreal Engine** installed through the Epic Games Launcher, at least as new as the package. CDKit uses it in
-  the background to export the package.
-- The first import of a package can take several minutes (Unreal prepares shaders). Later imports of the same package
-  are fast.
-- The file dialog opens in your Fab library folder if you have one.
+  the background to export the package; progress shows in the status bar.
+- The first import of a package can take several minutes (Unreal prepares shaders). Later imports are fast.
+- The body becomes the character, the other meshes become outfit pieces in their slots.
 
-## Replacing a character's model
+## Replacing a game character's model
 
-In the **Characters** workspace, select a character and choose **Import and replace model...** to give an existing game
-character your model.
+**Characters** area > **Characters** > a character > **Import and replace model...** gives that character your model.
 
 ## Exporting models
 
-**Project > Export model...** saves the open or selected model:
-
-- characters as **rigged glTF** (`.glb`, with skeleton) or OBJ,
-- objects and trees as **OBJ**.
+- **Project > Export model...** (with a model file open): OBJ; a character `.pac` also as a **rigged glTF** (`.glb`) on its
+  game skeleton; a tree at a chosen level of detail.
+- In the Model view of a character: **Export rigged model...** (mesh, skeleton, textures and the playing motion),
+  **Export skeleton animation...** and **Import edited animation...** – edit an animation in Blender and bring it back.
 
 Use it to edit a game model in Blender and import it again.

@@ -1,70 +1,79 @@
 # Building and installing your mod
 
-![The Project workspace](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/project.png)
-
 ## How a mod gets into the game
 
-The game reads its data from packages listed in a small index file. Your mod becomes **one more package** that is put
-at the top of that list, so the game uses your version of a file instead of its own. The original packages are never
-changed. Removing the mod just takes the entry out of the list again.
+The game reads its data from packages listed in a small index file (`meta\0.papgt`). Your mod becomes **one more
+package** that is put at the top of that list, so the game uses your version of a file instead of its own. The original
+packages are never changed; uninstalling just takes the entry out of the list again. More: [How mods work](How-Mods-Work).
 
-## The Project workspace
+## The Build section
 
-Open it with **Project** in the workspace bar (**Ctrl+2**). It shows:
+**Project** area (**Ctrl+7**) > **Build**:
 
-- a status line: how many files the project contains, changes and adds, whether it is built and whether it is installed,
-- the **files** of your project as a folder tree (double-click opens one),
-- the buttons below.
+![The Build section](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/build.png)
+
+Three lines tell you where you are – *Everything is saved into the project*, *The project was not built yet* / *is up to
+date*, *Not installed in the game* / *Installed* – and the buttons below do the next step:
 
 | Button | What it does |
 | --- | --- |
-| **New...** / **Open...** / **Close project** | Create, open or close a project |
-| **Build** (**Ctrl+B**) | Packs the project into a mod package inside the project folder. Shows a preview of what is added, replaced and generated first. |
-| **Install** | Builds and installs the mod into the game |
-| **Uninstall** | Removes the mod from the game |
-| **Project settings...** | Name, author, version and description of your mod |
-| **Show folder** | Opens the project folder in Explorer |
-| **New file...** / **Add external files...** / **New folder...** | Manage files of the project by hand |
+| **Build...** (**Ctrl+Shift+B**) | Packs the project into a mod package in the project's `build` folder |
+| **Install into the game...** | Builds if needed and installs the package into the game |
+| **Uninstall from the game...** | Removes it from the game again |
+| **Mod & start screens...** | Your mod's details and start screens ([more](Projects-and-Version-Control#mod--start-screens)) |
 
-The same actions are in the **Project** menu (**Install into game...**, **Uninstall from game...**).
+The same commands are in the **Project** menu, and the start page always shows the next one as its main button. Running
+builds and installs show their progress in the status bar, with **Cancel**.
+
+## Build
+
+**Build...** first shows a preview:
+
+![The build preview](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/build-dialog.png)
+
+- the **pack group** and the **output directory**,
+- what the build **adds** (new files) and **replaces** (game files your project changes) – untick a file to leave it out
+  of this build,
+- whether the project is installed.
+
+Besides your files, the build creates what the game needs to see them: it updates the **world map** and the
+**navigation** for changed terrain and levels, adds your new prefabs to the **prefab index**, the action charts of your
+characters' own animations, and your start screens. The first build after terrain or level changes can take up to a
+minute; later builds reuse that work.
+
+Warnings – a texture of the wrong size, a dialogue line without its string entry, a row whose key the game now uses –
+appear in **Problems** (**Ctrl+J**) with a link to the cause.
 
 ## Install
 
 1. **Close Crimson Desert.** The game locks its packages while it runs; CDKit refuses to install instead of leaving a
    half-installed mod.
-2. Click **Install** (or **Install into game...** on the start page) and confirm.
+2. **Install into the game...** – CDKit lists what it will write into the game folder and asks. Confirm.
 3. Start the game.
 
 CDKit keeps a backup of the game's package list in `%LOCALAPPDATA%\CDKit\backups` every time.
 
-**Building can take a while the first time** you change terrain or levels: CDKit then also regenerates the navigation
-data for characters and updates the world map. Later builds reuse that work.
-
 ## Uninstall
 
-Click **Uninstall** in the Project panel (game closed). The game is exactly as before.
-
-Steam's **Verify integrity of game files** also removes all mods at once and restores the original state.
+**Uninstall from the game...** (game closed). The game is exactly as before. Steam's **Verify integrity of game files**
+also removes all mods at once.
 
 ## After a game update
 
 Steam replaces the game's package list during an update, so your mod is no longer active afterwards. Open your project,
-**Build** and **Install** again. Your changes are stored as *changes* where possible (not as copies of whole files), so
-they usually carry over to the new game version without any work.
+**Build** and **Install** again. Your changes are stored as *changes* where possible, not as copies of whole files, so
+they carry over to the new game version in almost all cases. If the update took a key one of your new rows used, the
+build leaves that row out and warns you.
 
 ## Sharing your mod
 
-Your project folder is your mod. To share it:
-
-- **Share the project folder** (without the `build` subfolder). Others open it in CDKit and click **Install**. This is
-  the best way: CDKit rebuilds it for the player's game version.
-- Or share the built package from `build\<group name>\` for players who install mods by hand.
+- **Best: share the project.** **Project > Export .cdpkg…** writes one file with your project's sources. Others open it
+  with **Project > Open .cdpkg…**, then click **Build** and **Install** – CDKit rebuilds it for *their* game version.
+  (Sharing the project folder without its `build` folder works the same way.)
+- **For players without CDKit:** share the built package from `build\<group>\` (`0.pamt` and `0.paz`); they need a way to
+  register it in the game's package list, e.g. `cdkit-cli install <group>`.
 
 ## Several mods at once
 
-You can install several projects. The one installed last has the highest priority when two mods change the same file.
-
-## Removing files from your project
-
-Right-click a file in the project tree: **Remove file** (or **Remove N selected files**). For an imported character,
-**Remove character …** removes all of its files at once.
+You can install several projects. The one installed **last** has the highest priority when two mods change the same
+file.

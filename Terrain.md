@@ -1,47 +1,66 @@
 # Terrain
 
-CDKit can reshape and repaint the ground of the open world, and paint or erase vegetation.
+CDKit reshapes and repaints the ground of the open world, paints vegetation, and creates whole new pieces of land.
 
-## Brushes
+## The terrain tools
 
-1. Open the [World editor](World-Editor) (**Ctrl+M**) and fly to the area.
-2. Click **Terrain** in the bar at the top of the World tab. A second row with the brush settings appears.
-3. Choose a mode:
+1. Open the World tab (**Ctrl+2**) and fly to the area – close enough that the ground is loaded in detail.
+2. Click **Tools** in the World tab's toolbar. A panel opens over the view with the tabs **Gizmo**, **Terraforming**,
+   **Texture painting**, **Vegetation**, **NPC routes** and **Roads**.
+3. Pick a mode, hold the **left mouse button** over the ground and paint. The brush outline lies on the ground under the
+   mouse.
 
-| Mode | Effect |
+Every stroke is one undo step (**Ctrl+Z**). Choose **Select objects** (Terraforming) or close the panel to go back to
+selecting.
+
+### Terraforming
+
+![Terraforming](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/terrain.png)
+
+| Setting | Meaning |
 | --- | --- |
-| **Raise** | Lifts the ground |
-| **Lower** | Lowers the ground |
-| **Flatten** | Levels the ground to the height where you start |
-| **Paint selected material** | Paints the chosen ground material (grass, sand, rock …) |
-| **Paint vegetation** | Plants the chosen vegetation set (trees, bushes …) |
-| **Erase vegetation** | Removes vegetation |
+| **Raise** / **Lower** | Lift or lower the ground |
+| **Flatten** | Level the ground to the height where the stroke starts |
+| **Adjust objects to terrain** | Objects standing on the painted ground move with it |
+| **Radius**, **Strength** | Size (metres) and strength of the brush |
+| **Shape** | Circle, square or triangle (pointing north) |
 
-4. Set the **radius** (1–128 m), the **strength** (0.05–1) and the **shape** (circle, square, triangle).
-5. Hold the **left mouse button** and paint.
+### Texture painting
 
-**Materials:** pick one from the list, or use **Pick material** and click the ground to take the material from there.
-Mark materials you use often with ★.
+![Texture painting](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/texture-painting.png)
 
-**Vegetation:** choose a **Vegetation set**, or click **Pick vegetation** and then an existing tree to use its kind.
-**Save set...** stores your own mix.
+Pick a ground material (grass, sand, rock …) from the grid of pictures and paint it. **Pick material** takes the material
+from the spot you click. The star marks favourites; favourites and the last eight materials are listed first.
 
-The same modes are in **Edit > Terrain**, together with **Brush radius...** and **Brush strength...**.
+### Vegetation
 
-## Good to know
+![Vegetation](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/vegetation.png)
 
-- Terrain is **saved to your project with every stroke** – there is no separate save step.
-- When you build the project, CDKit also updates the **world map** and the **navigation** for characters in the changed
-  area. The first build after terrain changes can take up to a minute.
-- If the brushes do nothing, zoom in: terrain can only be edited close up. The message *Open a terrain level or sector
-  detail to edit terrain* means the area under the camera is not loaded in detail yet.
+- **Paint vegetation** plants trees of a **vegetation set** along the stroke (green posts preview where they go), each on
+  the ground with a random turn. **Erase vegetation** removes trees.
+- **Pick vegetation** takes the tree you click; **Save set...** stores your own mix of trees under a name (with
+  pictures). Starred sets come first.
 
-## New land
+The same modes are in **Edit > Terrain**, with **Brush radius...** and **Brush strength...**.
 
-On the **2D world map** (Maps panel > **World Map**), right-click:
+## Saving and building
 
-- **Create island here...** – new land in the sea,
-- **Create terrain tile here...** – a new piece of ground,
-- **Edit playable world bounds...** – where the player is allowed to go.
+- Terrain strokes are **world edits**: the World tab shows `World *` until you press **Ctrl+S**.
+- When you build, CDKit also updates the **world map** and the **navigation** characters walk on for the changed area.
+  The first build after terrain changes can take up to a minute; later builds reuse that work.
+- If the brushes do nothing, zoom in: the ground can only be edited when it is loaded in detail (the status line says
+  *zoom in to edit* above 1,500 m).
 
-These need an open project.
+## New land on the world map
+
+Open the **World map** (**Ctrl+M**) and right-click:
+
+- **Create island here…** – new land on an existing tile,
+- **Create terrain tile here…** – a new flat 1,024 m tile (tiles -20 … 19),
+- **Import 16-bit heightmap here…** – a grey PNG into an empty tile (black = lowest, white = highest, top row = north);
+  **Export 16-bit heightmap here…** saves a tile the same way,
+- **Copy, rotate or replace terrain tile…**,
+- **Edit playable world bounds…** – where the player may go.
+
+These are written into the project at once (they need an open project); the bounds can be undone from the message that
+appears.
