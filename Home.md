@@ -29,6 +29,7 @@ mod can always be removed again.
 
 - [How mods work](How-Mods-Work) – what CDKit writes, what survives a game update, what is confirmed in the game
 - [Keyboard shortcuts](Keyboard-Shortcuts) – every shortcut on one page
+- [Automatic translation](Translation) – translate visible file names and table text
 - [AI assistants (MCP)](AI-Assistants-MCP) – let an AI assistant operate CDKit for you
 - [Command line](Command-Line) – `cdkit-cli` for scripts and batch jobs
 - [Troubleshooting and FAQ](Troubleshooting) – common problems and how to solve them

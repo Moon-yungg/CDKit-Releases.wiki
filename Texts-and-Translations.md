@@ -37,3 +37,11 @@ More in the tab's toolbar:
 
 The editor's own language (menus, buttons) is set in **Settings > Appearance > User interface**. Game texts (item names,
 quests …) follow it where the game has that language, so you see your mod the way players of that language will.
+
+## Translating displayed text
+
+**Translation > Enable translation** adds an optional, display-only translation for eligible filenames and text values.
+Choose Google Translate or Bing Translator and a target language. Before the first request to each service, CDKit asks
+to send the text to be translated to its named domain; an approval is remembered for that service. The Wiki and update
+checks each ask before contacting GitHub. You can revoke any of these approvals in **Settings > External access**.
+These features change only what the editor displays; they do not write into game or project files.

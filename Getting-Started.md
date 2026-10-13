@@ -6,7 +6,7 @@ and the install. It takes about ten minutes.
 ## 1. The first-start setup
 
 On its first start CDKit opens the **Setup** tab with three short steps. Everything can be changed later in
-**Settings** (**Ctrl+,**), and **Help > Run setup again…** brings the setup back.
+**Settings** (**Ctrl+,**), and **Help > Run setup wizard again…** brings the setup back.
 
 ![Step 1 of the setup: language and appearance](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/setup.png)
 

@@ -81,7 +81,7 @@ Untick **Show the start page when CDKit starts** in **Settings > Startup**.
 
 ## I want to run the setup again
 
-**Help > Run setup again…**
+**Help > Run setup wizard again…**
 
 ## Where are my settings?
 
