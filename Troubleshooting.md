@@ -29,6 +29,13 @@ Another mod is installed that changes the same levels (for example an older test
 **Getting ready** on the start page and `cdkit-cli info`: every group above `0000` is a mod. Uninstall the ones you do not
 want – CDKit shows the world as the game would load it, including other installed mods.
 
+## Doors and other gimmicks in one area stop working
+
+Your project contains a sector level (`sector_X_Z.palevel`): the game loads it twice, and every door, lever and other
+gimmick in that sector breaks – a door shows a second, rigid leaf, or any key opens it. Look in **Problems** under
+*Sector levels* (or run `cdkit-cli project status <dir>`), remove that file from the project and place its objects
+again – CDKit puts them into the sector's sub cells now ([World editor](World-Editor#sector-levels-stay-the-games)).
+
 ## The game crashes or behaves strangely after installing my mod
 
 1. Uninstall the mod (**Project** area > **Build** > **Uninstall from the game...**) and check that the game works again.

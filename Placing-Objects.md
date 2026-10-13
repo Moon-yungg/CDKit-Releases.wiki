@@ -32,7 +32,9 @@ In both:
 4. **Ctrl+S**.
 
 The line at the top of the World tab says which level new objects go into (*New objects go into …*). Use **Focus** to
-keep everything in one level, or open a level in its own tab – whatever you place there lands in that level.
+keep everything in one level, or open a level in its own tab – whatever you place there lands in that level. Out in the
+open country that is a small sub cell of the sector, never the sector level itself – see
+[Sector levels stay the game's](World-Editor#sector-levels-stay-the-games).
 
 You can also drop a model file (`.fbx`, `.obj`, …) from Windows Explorer onto the view – CDKit
 [imports it](Importing-Models) and places it.
