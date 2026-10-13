@@ -16,6 +16,7 @@ cdkit-cli info                            the game's packages and installed mods
 cdkit-cli ls horse -l                     search game files (with package, sizes, flags)
 cdkit-cli extract ui/texture out\         export files (--plain: textures as ordinary DDS)
 cdkit-cli dump <path> -o x.json           a game file as JSON (.paloc as TSV)
+cdkit-cli thumb <prefab> -o x.png         the preview picture the editor shows for a prefab, tree or model
 cdkit-cli table iteminfo --limit 20       a data table; --row <key> one row
 cdkit-cli quest 1000127                   a quest: chain, objectives, dialogue, rewards
 cdkit-cli skill                           skill trees, levels, costs
@@ -34,6 +35,9 @@ cdkit-cli project install D:\Mods\EmberHollow                           install 
 cdkit-cli project uninstall D:\Mods\EmberHollow                         remove it from the game
 ```
 
+A line `navigation = 0` in the project's `project.cdkit` skips the NPC navigation step of the build (for projects that
+empty whole regions, where it would take hours).
+
 ## Changing content
 
 ```
@@ -47,6 +51,10 @@ cdkit-cli import-character knight.fbx --name Knight --project <dir>
 cdkit-cli letter-new Letter_Ember_Hello --title "Hello" --text letter.txt --all-langs --project <dir>
 cdkit-cli npc --internal CdkitBrann --name "Brann" --behaves-like 441 --appearance <app_xml> --project <dir>
 cdkit-cli place <level> <prefab> <x> <y> <z> --project <dir>        place a prefab
+cdkit-cli place <level> tree/<name>.pat <x> <y> <z> --project <dir>  place a tree (the game's own kind)
+cdkit-cli level-flags <level> --min-range 1 -o <file>               a level's streaming switches: --proxy 0 (no far
+                                                                     shell), --min-range 1 (load only within 10 m),
+                                                                     --loadable 0 (never, unless a phase switches it on)
 ```
 
 ## Quests
