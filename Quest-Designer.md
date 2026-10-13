@@ -148,7 +148,7 @@ out again (a key stays in the project, it may already be a reward).
 - **Place** – type x, y, z or **Pick on the world map**; **Turn (degrees)**; **Put it on the walkable ground** sets the
   height to the ground characters walk on there (in towns the paving lies above the terrain).
 - **Opens**
-  - **When a step of this quest is reached** – choose the step;
+  - **When a step of this quest is complete** – choose the step; the door opens when that step is done;
   - **With a new key the quest hands out** – the key's name and description (in every language), **Reward of** which
     objective, and whether it is **Used up when the door opens**;
   - **With an item** – any item of the game or your project.
@@ -159,8 +159,8 @@ out again (a key stays in the project, it may already be a reward).
 main file: a mod that changes that file breaks every door in the sector).
 
 > A door stands on its own, without a wall: put it in a doorway or an archway. Like the game's own doors it opens from
-> one side without a key - lock it from the side the player comes from. Whether a door opened by a step opens when the
-> step **starts** or when it is **complete** is not confirmed in the game yet.
+> one side without a key - lock it from the side the player comes from. A door opened by a step opens when that step is
+> **complete**, not when it starts.
 
 On the command line: `cdkit-cli quest-door` (see [Command line](Command-Line)).
 
