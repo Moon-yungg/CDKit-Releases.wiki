@@ -18,7 +18,7 @@ installed. Then the files as a tree with filter; a single click previews a file,
 
 The buttons above the tree and the right-click menu:
 
-- **New project…** (**Ctrl+N**), **Open project…** (**Ctrl+O**), **Open project folder in File Explorer**,
+- **New project…** (**Ctrl+N**), **Open project…** (**Ctrl+O**), **Open project folder**,
 - create a file or folder, import external files,
 - per file: info, export, export a model, compare with the game's model, **remove** (with a question), and for an
   imported character **Remove character …** with all its files,
