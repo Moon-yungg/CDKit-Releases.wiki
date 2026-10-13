@@ -59,7 +59,13 @@ cdkit-cli quest-new <template quest> --name Quest_Ember_Road --title "The Ember 
 cdkit-cli quest-edit <quest> objective-new "Talk to Brann" 16 --project <dir>
 cdkit-cli quest-edit <quest> reward-add <objective> item 1 50 100 --chance 50 --project <dir>
 cdkit-cli quest-edit <quest> line-add <first line key> "A new line." --project <dir>
+cdkit-cli quest-giver quest.json --project <dir>        a complete quest with its quest giver (the assistant's JSON)
+cdkit-cli quest-check                                   the designer's checks on every quest
 ```
+
+`quest-edit` also has `faction`, `start-at-once`, `talk-add`, `marker`, `step-add`, `step-remove`, `trigger`, `picture`,
+`faction-new`, `stage-remove` and `check`; `cdkit-cli help` lists them with their options. NPCs with a game character's
+look: `cdkit-cli npc … --looks-like <character key>`.
 
 See [Your first quest](Your-First-Quest).
 

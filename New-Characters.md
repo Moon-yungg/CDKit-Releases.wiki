@@ -18,7 +18,9 @@ animations.
 - **Open an Unreal Engine package…** – a MetaHuman or Unreal character package (`.mhpkg`, `.zip`, `.uproject`); see
   [Importing models](Importing-Models#unreal-engine-packages),
 - drop a model file anywhere on the page,
-- or pick a character your project already has.
+- or pick a character your project already has,
+- or **Or look like a game character:** – **Look like a game character…**: no model is imported, the character wears the
+  look of a game character and moves with the game's animations; step 3 (Animations) is then skipped.
 
 The import settings appear right away (body type, how the model is fitted, scale, textures, equipment pieces, bone
 mapping) with a live preview – see [Importing models](Importing-Models#rigged-characters). **Choose another model** goes

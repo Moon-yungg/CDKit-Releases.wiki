@@ -48,11 +48,32 @@ reads, when it starts, for each step *done when …* and the stages it plays, th
 
 **Every underlined word can be changed.** Click it and the **Objective** part of the inspector opens at exactly that
 setting: the texts, the goal (with pickers for the common kinds of goal, or any game event), the links to the next
-objectives (*once done* or *together*, a condition, a delay), the rewards (quantity, chance), the options (optional, time
-limit, repeatable).
+objectives (*once done* or *together*, a condition, a delay), the rewards (quantity, chance – reputation and affinity
+can be negative; a set that picks one entry shows "one of these").
 
-Warnings tell you when something cannot work: an objective that nothing leads to (it never starts), one with no goal, or
-a quest whose branches never come together (it would stay open).
+### Steps, map marker and trigger area
+
+An objective is done through its **steps** (the inspector lists them under **Done when**):
+
+- **+ Step** adds a step (e.g. talk, then hand over an item), **Step name** renames it, **Remove this step** removes it.
+- The **time limit** belongs to the step; optional and the repeat condition show with **Technical details**.
+- **Map marker** – where the map and the compass point while the step runs: **none**, **at a place…** (picked on the world
+  map), **where a character stands…**, or as the game data sets it. A step copied from a game objective still points at
+  its template's place – the designer warns about that.
+- **Trigger area** – for "Reach the objective's area": **Pick on the world map** with a size, or **Copy from an
+  objective…**.
+- A "Finish a conversation" goal offers the quest's **Conversation** keys or a new one, and **New conversation…** creates
+  the conversation itself (see Dialogue below).
+
+### Checks
+
+The designer checks the quest all the time and says what would keep it from working in the game: an objective nothing
+leads to, a step without a goal or without its conversation, a conversation partner that is not unique or placed
+nowhere, a "reach the area" goal without a trigger area, own lines without their string entry, a full faction row, a
+quest that nothing starts. They appear on the story cards, as **n problem(s)** in the toolbar and at the top of the
+**Changes** tab under **Checks**, each with **Show**.
+
+![The checks on the Changes tab](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quest-checks.png)
 
 **…** on an objective (or right-click): make it the first objective, change its type, lead to another, add a stage, move,
 remove. Where several objectives lead into one, **wait for all of them** / **stop waiting for all** switches whether the
@@ -78,19 +99,33 @@ handle of one box onto another to link them; **Delete** removes a selected link.
 ## Stages, Dialogue, Settings, Changes
 
 - **Stages** – the stages grouped by the objective that plays them. **Choose scene…** switches a stage to another of the
-  game's scenes; the scene's location and spawn area fly the World tab there; **+ Stage** copies a stage template.
-- **Dialogue** – every spoken line, filterable by speaker, with **文A** per line. **+ Line** adds a line to the quest's
-  own conversations. **Voice files** plays each line in every voice language; **Replace from MP3…** puts in your own
+  game's scenes; the scene's location and spawn area fly the World tab there; **+ Stage** copies a stage template (on a
+  container objective it goes to its first step); **Remove stage** takes one out again.
+- **Dialogue** – every spoken line, filterable by speaker, with **文A** per line. **New conversation…** creates a whole
+  conversation for a step: **Completes the step**, **Who speaks** (a unique character), **Opening line** and **Then** –
+  every line gets its own text in all languages and the string entry the game needs. **+ Line** adds a line to the
+  quest's own conversations. Editing a line of one of the game's own conversations gives it a new key of your project
+  (the game would keep its own text for the old key); a notice says so. **Voice files** plays each line in every voice language; **Replace from MP3…** puts in your own
   recording. **Export voice script…** writes all lines as a table for voice actors. **Play scene** opens a cutscene in its
   own tab with the actors, their animations, voices, subtitles and the game camera.
-- **Settings** – in the quest log (description, chapter, kind), in the game (when people talk about it, repeatable), the
-  **quest chain** (**+ Quest before** / **+ Quest after**, with a condition per following quest and whether it starts on
-  success or when the quest ends otherwise), the **cover** (choose an image, crop it), the start location and the quest
-  giver.
+- **Settings** – in the quest log (description, chapter, kind; main story or side quest offers to set the stages'
+  priority too), **How it starts** (below), repeatable, the **quest chain** (**+ Quest before** / **+ Quest after**, with a condition per following quest and whether it starts on
+  success or when the quest ends otherwise – the latter with Technical details), the **cover** (choose an image and crop
+  it, or **Own cover image…** / **Own quest icon…**, which leave the shared game texture alone), the start location and the
+  quest giver (changing it changes every speaker and line of its conversation).
 - **Changes** – everything your project changes in this quest, saved and not yet saved.
 
 **Technical details** (checkbox next to the tabs) adds internal names and keys, the game rules behind simple goals, the
 **Conditions** tab and *Table row* buttons that open the raw rows.
+
+### How it starts
+
+![Settings: how the quest starts](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quest-settings.png)
+
+A quest starts after the quest before it, or as a faction quest on the quest log's faction page. **How it starts** shows
+both: the **Faction** (**Choose…**, or **New faction…** with a name, a description, the row of the faction page and a
+picture for its tile – a row holds at most 18 factions with quests), whether it starts **immediately**, and **Starts
+when** – the condition. A warning appears when nothing would start the quest.
 
 ## Translations (文A)
 
@@ -106,8 +141,9 @@ functions, or type the game's own expression – CDKit checks it while you type.
 
 ## New quests
 
-**More > New quest…** starts a new, empty quest with the settings and chapter of the quest you are in. Give it a title,
-add objectives, and link it into the chain (**Settings > + Quest before**). A complete walk-through with your own NPC:
+**More > New quest…** starts a new, empty quest with the settings and chapter of the quest you are in; the dialog warns
+when nothing would start it. Give it a title, add objectives, and link it into the chain (**Settings > + Quest before**)
+or give it a faction (**How it starts**). The fastest way to a complete quest with your own quest giver is the assistant:
 [Your first quest](Your-First-Quest).
 
 ## Saving
@@ -120,6 +156,8 @@ by step – also steps already saved. Covers and voice files are written into th
 ## Limits
 
 - Scenes (cutscenes) themselves cannot be edited; a stage can point to another existing scene.
-- New dialogue lines have no voice until you add one with **Replace from MP3…**.
-- Changing a shared cover image changes it for every quest that uses it.
+- New dialogue lines have no voice until you add one with **Replace from MP3…**; the game keeps its own recordings for
+  its own lines.
+- Changing a shared cover image changes it for every quest that uses it – use **Own cover image…** instead.
+- A new faction goes into one of the six existing rows of the faction page; a seventh row cannot be made yet.
 - A game drop set used as a reward is copied before your first change, so other quests keep theirs.

@@ -14,12 +14,19 @@ top – **Character import** and **New character** – and the sections **NPCs**
 ![A new NPC](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/npc.png)
 
 Start with **New character…** – the [New character assistant](New-Characters) walks you through model, role, animations
-and place – or **New NPC** for an NPC from a character model your project already has (import one with **Character
-import** first). Every NPC opens in its own tab; several can be open side by side.
+and place – or **New NPC**. Every NPC opens in its own tab; several can be open side by side.
+
+An NPC needs a look. On **General > Appearance** there are three ways:
+
+- **Look like a game character…** – pick any character of the game (with its outfit picture): the NPC wears its
+  appearance, skeleton and variation; nothing is imported, and it moves with the game's animations. The Model list then
+  shows **Looks like <name>**.
+- **Game appearance…** – any outfit (`.app_xml`) of the game, put on the body of a character that wears it.
+- A **character model** you imported into the project (**Character import**, or the New character assistant).
 
 | Page | What you set |
 | --- | --- |
-| **General** | Name (for every language), description, internal name, model and scale, and the game character it **behaves like** – its AI, action charts, reactions and interactions come from that character, its stats are the starting point |
+| **General** | Name (for every language), description, internal name, look (see above) and scale, and the game character it **behaves like** – its AI, action charts, reactions and interactions come from that character, its stats are the starting point. It follows the chosen look until you pick another. |
 | **Stats** | Health, damage and other values |
 | **Reactions** | How it notices and reacts to the player – also the whole reaction table |
 | **Faction** | Its faction, whom it is hostile to, and which groups it belongs to |
@@ -28,9 +35,9 @@ import** first). Every NPC opens in its own tab; several can be open side by sid
 
 **Ctrl+S** saves the NPC into the project. **Delete NPC…** removes it together with its texts and loot.
 
-> An NPC the player should **talk to in a quest** must behave like a character who talks to the player (a merchant, a
-> quest giver): CDKit takes the *unique* setting from that character, and the game only offers quest conversations
-> with unique characters. See [Your first quest](Your-First-Quest).
+> An NPC the player should **talk to in a quest** must behave like a **unique** character (a merchant, a quest giver):
+> CDKit takes the *unique* setting from that character, and the game only offers quest conversations with unique
+> characters. The tab warns when the chosen one is not unique. See [Your first quest](Your-First-Quest).
 
 ## Characters
 
@@ -41,11 +48,14 @@ star favourites. The chips **Project** and **Appearance** filter. A character's 
 variation, scale, faction, AI chart, groups and drop sets, and:
 
 - **Edit character info** – its raw data row ([Data tables](Data-Tables)),
-- **Preview appearance** – the whole outfit in 3D, with every prefab, mesh and texture it is made of,
+- **Preview appearance** – the whole outfit in 3D, with every prefab, mesh and texture it is made of (parts the game shows
+  only in a certain state, such as the glider, are left out),
 - **Show model** – the body in the Model view, where you can play its animations, **Export rigged model...** as `.glb`
   for Blender and **Import edited animation...** back,
 - **Import and replace model...** – gives this game character a completely new model (the character import, set up for
   its body type, skeleton and variation).
+
+![A game character's outfit in the appearance preview](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/appearance.png)
 
 ## Clothing
 

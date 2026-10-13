@@ -1,94 +1,103 @@
 # Your first quest
 
-This guide builds a small quest of your own: a new character in Hernand asks the player for help, the player talks to
-him, does a task, and the quest completes. Everything on this page was **tried in the game** (October 2026).
+The **quest giver assistant** builds a complete quest of your own in five pages: a character in the world asks the
+player for help, the player talks to them, does a task, comes back and gets a reward. Everything it writes follows the
+recipe that was **tried in the game** (October 2026): a unique quest giver at a shop counter, a faction quest that is
+available at once, conversations with your own lines, map markers.
 
-You need an open project and the game data. Read [Quest designer](Quest-Designer) first if you have not used it yet.
+Open it with **Project > New quest with a quest giver…**, the tile on the start page, the command palette, or the
+person icon in the **Story** area's quest list. You need the game data and an open project.
 
 ## How quests start in Crimson Desert
 
-Knowing this saves a lot of time:
+Knowing this helps to understand the assistant's choices:
 
-- **A conversation never starts a quest.** Talking to someone only completes a *step* of a quest that is already running.
-- A quest starts either **after the quest before it** (the quest chain), or as a **faction quest** – the quests listed
-  under a town or faction in the quest log (for example *Life* in Hernand). Faction quests can be available from the
-  start.
-- So the usual recipe is: a faction quest that starts at once, whose **first objective is "talk to …"**.
+- **A conversation never starts a quest.** Talking to someone completes a *step* of a quest that is already running.
+- A quest starts either **after the quest before it**, or as a **faction quest** – the quests listed under a faction
+  on the quest log's faction page (for example *Hernand Requests*). Faction quests can be available at once.
+- So the recipe is: a faction quest that is available at once, whose **first objective is "talk to …"**.
 
-## 1. The character
+## 1. Quest giver
 
-The player needs someone to talk to. Two rules from the game:
+![Page 1: who gives the quest](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quest-giver-1.png)
 
-- **The character must be *unique*.** Every character the game lets you talk to in a quest is unique; without it the
-  character offers no conversation and the map marker lands somewhere else. CDKit takes this setting from the character
-  your NPC **behaves like** – so choose one who talks to the player, such as a merchant or a quest giver.
-- **The character must stand somewhere.** The simplest place is the spot of an existing character, for example a shop
-  counter.
+*Who gives the quest?*
 
-**With your own model:** use the [New character assistant](New-Characters) (**Characters** area > **New character**):
-model, role (*Or exactly like this game character*: a merchant), animations, then in step 4 **It takes the place of this
-game character** – e.g. a smith's counter in Hernand.
+- **A new character**: a name, and a look – **Look like a game character…**, **Look like <name>** (the character whose
+  place it takes), or a character model your project already has. Or **A character of the project**.
+- **Where it stands: it takes the place of this game character** – choose from **Shop counters**, **Daily routines**,
+  **Scenes** or all, with a search box. Shop counters are the place confirmed in the game.
+- **Behaves like** – its AI and what it does at its place. **It must be unique**: the game offers quest conversations
+  only with unique characters. The assistant offers only those.
 
-**Without a model** (the game's look of another character), on the [command line](Command-Line):
+## 2. Quest
 
-```
-cdkit-cli npc --project <project> --internal CdkitBrann --name "Brann the Ember Smith" --behaves-like 441 --appearance <app_xml of a game character>
-cdkit-cli spawns --at -10637,-3849 --swap <key of the new NPC> --project <project>
-```
+![Page 2: the quest](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quest-giver-2.png)
 
-The second command puts him where the nearest shop keeper stood (here: the smithy in Hernand).
+- **Title** and **Description** – what the quest log shows.
+- **Faction** – whose tile on the faction page lists the quest: **The template's faction**, **Another faction**, or
+  **New faction…** with a name, a description, the row of the faction page and a picture. A row holds at most **18
+  factions with quests**; the assistant shows how many a row has.
+- **Start** – **Available at once** (the faction starts it as soon as the game reaches it), or **After this quest is
+  complete**.
 
-## 2. The quest
+## 3. Story
 
-1. **Ctrl+3** (**Story**), open a small faction quest of the region you want – its settings and faction come along.
-2. **More > New quest…** creates an **empty** quest with those settings in the same chapter. Give it a title.
-3. **Settings**: write the description the quest log shows.
-4. To make it available **at once**, turn on **Technical details**, click **Table row** and set the quest's
-   `_factionStateData#0` to `0` (on the command line: `cdkit-cli row questinfo <quest> _factionStateData#0 0 --project
-   <project>`).
+![Page 3: the story](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quest-giver-3.png)
 
-## 3. The objectives
+The objectives in the order the player does them; each starts when the one before is done.
 
-1. **+ Objective > New objective...** – name *Talk to Brann*, goal **Finish a conversation**.
-2. **+ Objective > New objective...** – name *Bring three iron ingots*, goal **Hand over or use up an item**, item
-   (an ingot, for example), 3 times. (Or any other goal: kill, reach an area, buy, craft …)
-3. Check the story: *Begins on its own*, objective 1, *once it is done*, objective 2, *Quest done*.
+- The first is always **Talk to the quest giver**: a name for the quest log, an **Opening line** and what the giver
+  says **Then**. Every line gets its own text in every language (no voice recording).
+- **Add objective**: **Talk to the quest giver again**, **Obtain an item**, **Hand over or use up an item**, **Kill
+  enemies or animals**, **Reach a place** (a trigger area picked on the world map) or **Learn knowledge**. **How many
+  times**, move up, move down, remove.
+- **Reward (on the last objective)**: an item, knowledge or reputation, with an amount from … to.
 
-## 4. The conversation
+## 4. Map markers
 
-The talk needs a conversation with the character as speaker, and lines of text.
+![Page 4: map markers](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quest-giver-4.png)
 
-- **New lines** for an existing conversation: **Dialogue > + Line**. Each new line needs its own entry in the game's
-  string list (`localstringinfo`) – CDKit adds it for you, and the **build warns** if one is missing. Without it the
-  conversation stops right after the camera zooms in.
-- A line has no voice until you give it one (**Replace from MP3…**). The game plays voice files named after the line's
-  key, so your own lines can have your own recordings.
-- A text or voice file of the mod for an **existing** line key is ignored by the game – only new keys are taken.
+For each objective, where the map and the compass point while it runs: **where <giver> stands**, **at a place…** (the
+place to reach for an area), or **none**.
 
-For a brand-new quest the conversation itself is copied from another quest and pointed at your quest, step and
-character; this is still a command-line job – the exact commands are in the developer notes
-(`docs/modding/custom-quests.md` in the CDKit sources).
+## 5. Summary and create
 
-## 5. Rewards and the map marker
+The last page lists everything that will be written. **Create** writes it into the project **in one step – or nothing**
+if any part is refused. Afterwards:
 
-- **Reward:** click *+ add a reward* on the last objective – an item, knowledge, reputation or affinity, with quantity and
-  chance.
-- **Map marker:** an objective copied from a game objective keeps the marker of its template (it may point at the wrong
-  place). Set it to your character's position or switch it off in the objective's table row (`_uiDesc`, technical).
+- **Open in the quest designer** – the quest with its objectives, ready to be refined
+  ([Quest designer](Quest-Designer)). Its checks should report no problems.
+- **Build and play…** – the World tab flies to the giver's place and the [Play panel](Play-Mode-and-Live-Preview)
+  opens; it asks before it writes anything into the game.
+- **Undo** – takes the whole creation back, as long as you have not changed the files since.
 
-## 6. Build, install, test
+![The new quest in the quest designer](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quest-giver-done.png)
 
-1. **Ctrl+S**, then **Ctrl+Shift+B** – the build lists warnings in **Problems** (for example a line without its string
-   entry).
-2. **Install into the game…**, start the game, load a save.
-3. Open the quest log: your quest is under its faction. Go to the character – he offers the conversation next to his
-   shop – talk, finish the task, and the quest completes.
+## Test it in the game
+
+1. Close the game, then **Build and play…** (or build and install in the **Project** area). Back up your save first.
+2. At the giver's place: your character stands where the game character stood and offers a conversation ("Hear the
+   request" or similar).
+3. The quest is listed under its faction; the marker points at the giver.
+4. Do the objectives – the marker moves on, the second talk shows your lines – and the reward is paid out.
+5. Uninstall the project afterwards if you want the original game back.
+
+## Doing it by hand
+
+Everything the assistant does is also available on its own in the [quest designer](Quest-Designer): **New quest…**,
+**How it starts** in Settings, **New conversation…**, the **Map marker** of a step, **New faction…**, **Own cover
+image…**. And on the command line: `cdkit-cli quest-giver <spec.json> --project <dir>` creates the same quest from a JSON
+description (see [Command line](Command-Line)).
 
 ## Limits found in the game
 
-- At most **18 factions with quests** fit in one row of the faction quest overview; a 19th made the game quit before the
-  main menu. An own faction with its own tile and picture works, in an existing row or an own one (the overview has
-  six rows).
+- **The quest giver must be unique** and must stand somewhere; a giver placed in a daily routine or a scene works
+  differently and is only warned about.
+- **Own dialogue lines** need their own string entries (CDKit adds them). A mod's text or voice for an **existing** line
+  is ignored by the game – edited game lines get a new key automatically.
+- At most **18 factions with quests** fit in one row of the faction page; a 19th made the game quit before the main menu.
+  The page has six rows.
 - Save games store the keys of running quests. What a save does when the mod is removed while such a quest is running
   is not tested yet – finish or abandon the quest first to be safe.
 
