@@ -88,7 +88,7 @@ cells**. You can change both:
 - New, pasted and moved objects go into the **smallest sub cell** of the sector at that spot, or into the sector level
   where it has no sub cell (the line at the top of the World tab names the level).
 - Objects that belong to a sector level itself (cliffs, rocks, big trees and many more) are edited in place. Dragged far
-  away they stay in their sector level; to put one somewhere else, **copy** it (**Ctrl+C**) and **paste** it (**Ctrl+V**).
+  away they move into the level of their new spot, like any other object.
 - A changed sector level must belong to one mod only: when installing, CDKit hides the game's own copy so the game does
   not load the level twice. If another installed mod changes the same sector level, **Problems** lists it under *Sector
   levels* and installing is refused until that mod is uninstalled.
