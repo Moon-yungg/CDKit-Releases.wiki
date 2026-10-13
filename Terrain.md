@@ -40,6 +40,9 @@ from the spot you click. The star marks favourites; favourites and the last eigh
   the ground with a random turn. **Erase vegetation** removes trees.
 - **Pick vegetation** takes the tree you click; **Save set...** stores your own mix of trees under a name (with
   pictures). Starred sets come first.
+- A set can hold any of the game's own trees (pick one in the world or choose it from the list); painted, they are
+  the same trees the game plants. The housing decoration trees (`gimmick_tree_*`) are only decoration: they never
+  fall when hit.
 
 The same modes are in **Edit > Terrain**, with **Brush radius...** and **Brush strength...**.
 
