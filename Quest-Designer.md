@@ -113,6 +113,7 @@ handle of one box onto another to link them; **Delete** removes a selected link.
   success or when the quest ends otherwise – the latter with Technical details), the **cover** (choose an image and crop
   it, or **Own cover image…** / **Own quest icon…**, which leave the shared game texture alone), the start location and the
   quest giver (changing it changes every speaker and line of its conversation).
+- **Doors** – doors of your project that this quest opens; see [Doors](#doors) below.
 - **Changes** – everything your project changes in this quest, saved and not yet saved.
 
 **Technical details** (checkbox next to the tabs) adds internal names and keys, the game rules behind simple goals, the
@@ -126,6 +127,40 @@ A quest starts after the quest before it, or as a faction quest on the quest log
 both: the **Faction** (**Choose…**, or **New faction…** with a name, a description, the row of the faction page and a
 picture for its tile – a row holds at most 18 factions with quests), whether it starts **immediately**, and **Starts
 when** – the condition. A warning appears when nothing would start the quest.
+
+## Doors
+
+![The Doors tab](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quest-doors.png)
+
+A door that stays locked until the quest gets far enough, or until the player uses a key the quest hands out. The game
+has this built in: CDKit places one of the game's **lockable doors** as your project's own and tells the game what
+opens it.
+
+The **Doors** tab lists the doors of your project that this quest opens (**All doors of the project** shows every one),
+with what opens them and where they stand. **Show in the world** flies the World tab there; **Remove door…** takes one
+out again (a key stays in the project, it may already be a reward).
+
+**New door…** opens a dialog:
+
+![New door](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quest-door-new.png)
+
+- **Door** – **Choose…** one of the game's 48 lockable doors (single doors, double doors, arches, gates).
+- **Place** – type x, y, z or **Pick on the world map**; **Turn (degrees)**; **Put it on the walkable ground** sets the
+  height to the ground characters walk on there (in towns the paving lies above the terrain).
+- **Opens**
+  - **When a step of this quest is reached** – choose the step;
+  - **With a new key the quest hands out** – the key's name and description (in every language), **Reward of** which
+    objective, and whether it is **Used up when the door opens**;
+  - **With an item** – any item of the game or your project.
+- **Door name** – the door's name in the game data; the suggestion fits.
+
+**Create** writes everything at once – the key, what opens the door, the door in the level of its place – or nothing;
+**Undo** in the message takes it back. The door goes into the sector level of its place, which the game always loads.
+
+> A door stands on its own, without a wall: put it in a doorway or an archway. Whether a door opened by a step opens when
+> the step **starts** or when it is **complete** is not confirmed in the game yet.
+
+On the command line: `cdkit-cli quest-door` (see [Command line](Command-Line)).
 
 ## Translations (文A)
 

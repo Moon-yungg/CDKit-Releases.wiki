@@ -61,6 +61,11 @@ cdkit-cli quest-edit <quest> reward-add <objective> item 1 50 100 --chance 50 --
 cdkit-cli quest-edit <quest> line-add <first line key> "A new line." --project <dir>
 cdkit-cli quest-giver quest.json --project <dir>        a complete quest with its quest giver (the assistant's JSON)
 cdkit-cli quest-check                                   the designer's checks on every quest
+cdkit-cli quest-door --list                             the game's lockable doors
+cdkit-cli quest-door Unlock_Ember_Gate --door 118221008 --at -10631.5,613.4,-3849.4 --ground --missions <step> --project <dir>
+cdkit-cli quest-door Unlock_Ember_Store --door 118010023 --at -10631.5,613.4,-3844.4 --ground
+    --new-key Key_Ember_Store --key-name "Store key" --reward <quest>:<objective> --project <dir>
+cdkit-cli quest-door --placed --project <dir>           the project's doors and what opens them
 ```
 
 `quest-edit` also has `faction`, `start-at-once`, `talk-add`, `marker`, `step-add`, `step-remove`, `trigger`, `picture`,

@@ -50,7 +50,8 @@ The objectives in the order the player does them; each starts when the one befor
 - The first is always **Talk to the quest giver**: a name for the quest log, an **Opening line** and what the giver
   says **Then**. Every line gets its own text in every language (no voice recording).
 - **Add objective**: **Talk to the quest giver again**, **Obtain an item**, **Hand over or use up an item**, **Kill
-  enemies or animals**, **Reach a place** (a trigger area picked on the world map) or **Learn knowledge**. **How many
+  enemies or animals**, **Reach a place** (a trigger area picked on the world map), **Learn knowledge** or **Mount a
+  horse or another mount**. **How many
   times**, move up, move down, remove.
 - **Reward (on the last objective)**: an item, knowledge or reputation, with an amount from … to.
 
@@ -82,6 +83,11 @@ if any part is refused. Afterwards:
 3. The quest is listed under its faction; the marker points at the giver.
 4. Do the objectives – the marker moves on, the second talk shows your lines – and the reward is paid out.
 5. Uninstall the project afterwards if you want the original game back.
+
+## A door for the quest
+
+After creating the quest you can add doors on the quest designer's **Doors** tab: a door that opens when a step is
+reached, or one that opens only with a key the quest gives as a reward. See [Quest designer](Quest-Designer#doors).
 
 ## Doing it by hand
 
