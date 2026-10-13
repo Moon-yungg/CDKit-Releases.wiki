@@ -155,10 +155,12 @@ out again (a key stays in the project, it may already be a reward).
 - **Door name** – the door's name in the game data; the suggestion fits.
 
 **Create** writes everything at once – the key, what opens the door, the door in the level of its place – or nothing;
-**Undo** in the message takes it back. The door goes into the sector level of its place, which the game always loads.
+**Undo** in the message takes it back. The door goes into the smallest level cell of its place (never the sector's
+main file: a mod that changes that file breaks every door in the sector).
 
-> A door stands on its own, without a wall: put it in a doorway or an archway. Whether a door opened by a step opens when
-> the step **starts** or when it is **complete** is not confirmed in the game yet.
+> A door stands on its own, without a wall: put it in a doorway or an archway. Like the game's own doors it opens from
+> one side without a key - lock it from the side the player comes from. Whether a door opened by a step opens when the
+> step **starts** or when it is **complete** is not confirmed in the game yet.
 
 On the command line: `cdkit-cli quest-door` (see [Command line](Command-Line)).
 
