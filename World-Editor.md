@@ -80,21 +80,18 @@ More in the **Edit** menu and the **right-click menu** of the view:
 
 Moving an object far out of its level moves it into the level that owns the new spot, as one undo step.
 
-### Sector levels stay the game's
+### Sector levels
 
-The open country is made of **sector levels** (`sector_X_Z`, 256 m squares), each split into smaller **sub cells**. A mod
-must never ship a sector level itself: the game would load it twice, and every door and gimmick in that sector stops
-working – even if the copy is unchanged. So CDKit never changes one:
+The open country is made of **sector levels** (`sector_X_Z`, 256 m squares), many of them split into smaller **sub
+cells**. You can change both:
 
-- New, pasted and moved objects go into the **smallest sub cell** of the sector at that spot (the line at the top of the
-  World tab names it). Many sectors in the open country have no sub cell; there the output says that no level takes
-  new objects, and for now nothing can be placed at that spot.
-- Objects that belong to a sector level itself (cliffs, rocks, big trees and many more) **cannot be moved, deleted or
-  edited** – the output says why, and a dragged object snaps back. To change one, **copy** it (**Ctrl+C**) and
-  **paste** it (**Ctrl+V**): the copy goes into the sub cell and can be edited; the original stays.
-- **Focus** on a sector level focuses its sub cell at the selection instead.
-- A project that already contains a sector level (made with an older CDKit) is listed in **Problems** under *Sector
-  levels*, and the build warns about it. Remove that file from the project and place its objects anew.
+- New, pasted and moved objects go into the **smallest sub cell** of the sector at that spot, or into the sector level
+  where it has no sub cell (the line at the top of the World tab names the level).
+- Objects that belong to a sector level itself (cliffs, rocks, big trees and many more) are edited in place. Dragged far
+  away they stay in their sector level; to put one somewhere else, **copy** it (**Ctrl+C**) and **paste** it (**Ctrl+V**).
+- A changed sector level must belong to one mod only: when installing, CDKit hides the game's own copy so the game does
+  not load the level twice. If another installed mod changes the same sector level, **Problems** lists it under *Sector
+  levels* and installing is refused until that mod is uninstalled.
 
 ## The World tab's toolbar
 

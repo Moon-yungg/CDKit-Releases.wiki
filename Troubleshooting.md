@@ -31,10 +31,11 @@ want – CDKit shows the world as the game would load it, including other instal
 
 ## Doors and other gimmicks in one area stop working
 
-Your project contains a sector level (`sector_X_Z.palevel`): the game loads it twice, and every door, lever and other
-gimmick in that sector breaks – a door shows a second, rigid leaf, or any key opens it. Look in **Problems** under
-*Sector levels* (or run `cdkit-cli project status <dir>`), remove that file from the project and place its objects
-again – CDKit puts them into the sector's sub cells now ([World editor](World-Editor#sector-levels-stay-the-games)).
+The game loaded a sector level (`sector_X_Z.palevel`) twice: every door, lever and other gimmick in that sector breaks –
+a door shows a second, rigid leaf, or any key opens it. CDKit prevents this by hiding the game's copy when it installs
+your mod, so it happens when the mod was installed another way, or when two mods change the same sector level
+(**Problems** lists that under *Sector levels*; `cdkit-cli verify` checks it too). Install your project with CDKit, or
+uninstall the other mod. See [Sector levels](World-Editor#sector-levels).
 
 ## The game crashes or behaves strangely after installing my mod
 
