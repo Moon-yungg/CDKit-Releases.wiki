@@ -1,10 +1,12 @@
 # Automatic translation
 
-The **Translation** menu adds an optional display translation for file names, table names and text values. It starts
-off, and never changes files or project data.
+The **Translation** menu adds an optional display translation for file names (including model, prefab and game level
+names), table names and text values. It starts off, and never changes files or project data.
 
 1. Open **Translation** in the menu bar and choose **Enable translation**.
-2. Choose **Google Translate** or **Bing Translate**. The selected service receives text while translation is enabled.
+2. Choose **Google Translate** or **Bing Translate**. Before the first uncached request, CDKit asks permission to send
+   text to that service. Google and Bing permissions are separate, are remembered in CDKit settings, and can be revoked
+   under **Settings → External access**.
 3. The target follows the interface language by default. Choose another target in **Target language** if you prefer.
 
 CDKit shows both languages by default, with the translation first. **Display order** switches which comes first, and

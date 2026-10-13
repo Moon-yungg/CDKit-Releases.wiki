@@ -6,7 +6,7 @@ The CDKit window has six parts, from left to right and top to bottom:
 
 1. **Menu bar** – File, Edit, View, Translation, Project, Game, Help. It is also the title bar: drag it to move the window.
 2. **Activity bar** – the column of icons on the far left. Each icon is an **area**; at its foot are Crash reports,
-   MCP server and Settings.
+   MCP server and Settings. Use **View > Workspace bar** to hide or restore this column.
 3. **Navigator** – the lists of the chosen area: game levels, quests, items, NPCs, files … with search and favourites.
 4. **Editor area** – the large middle. Everything you open becomes a **tab** here: the World, a quest, an item, a file.
 5. **Inspector** – on the right; shows and edits what you selected (a world object, a quest objective, a file).
