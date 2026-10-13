@@ -55,6 +55,9 @@ Next time, CDKit reopens your last project automatically, together with the tabs
 | **Sample project** | Create the sample project at any time |
 | **Learn** | This wiki (one page per area), video tutorials and our Discord |
 
+The Wiki reader's page list follows the published wiki's group headings and page names. Its filter also matches group
+headings.
+
 Untick *Show the start page when CDKit starts* in **Settings > Startup** to start in the world view instead.
 
 ## 4. Make a first change
