@@ -8,9 +8,9 @@ so they work the same on every keyboard layout; AltGr never triggers them.
 | Keys | Action |
 | --- | --- |
 | **Ctrl+K**, **Ctrl+Shift+P** | Command palette |
-| **Ctrl+P** | Quick search (`q:` quests, `i:` items, `n:` NPCs, `@` places, `>` commands) |
+| **Ctrl+P** | Quick search (`q:` quests, `i:` items, `n:` NPCs, `t:` table rows, `@` places, `>` commands) |
 | **Ctrl+Shift+F** | Search (results in the bottom panel) |
-| **Ctrl+1 … Ctrl+7** | Areas: Start, World, Story, Data, Characters, Assets, Project |
+| **Ctrl+1 … Ctrl+8** | Areas: Start, World, Story, Data, Characters, Assets, Project, Search |
 | **Ctrl+S** / **Ctrl+Shift+S** | Save the tab in front / save all |
 | **Ctrl+W** | Close the tab (asks when it has unsaved edits) |
 | **Ctrl+Tab** / **Ctrl+Shift+Tab** | Next / previous tab |

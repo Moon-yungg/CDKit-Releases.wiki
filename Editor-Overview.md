@@ -12,7 +12,7 @@ The CDKit window has six parts, from left to right and top to bottom:
 5. **Inspector** – on the right; shows and edits what you selected (a world object, a quest objective, a file).
 6. **Bottom panel** – Problems, Output, History and Search; below it the **status bar**.
 
-## The seven areas
+## The eight areas
 
 | Area | Shortcut | Navigator | Opens as tabs |
 | --- | --- | --- | --- |
@@ -23,6 +23,7 @@ The CDKit window has six parts, from left to right and top to bottom:
 | **Characters** | Ctrl+5 | NPCs, Characters, Clothing, Action charts; Character import, New character | [NPCs, characters, clothing, action charts](Characters-and-NPCs) |
 | **Assets** | Ctrl+6 | Game files, 3D Models; Audio, Model, Hex | [any game file](Game-Files) as a document |
 | **Project** | Ctrl+7 | Project files, Changes, Build | [Mod & start screens, diffs](Projects-and-Version-Control) |
+| **Search** | Ctrl+8 | global search across game and project data | matching files, table rows and entities |
 
 Clicking the area that is already shown hides the navigator (or press **Ctrl+B**). When an area has more sections than
 fit, the rest are in the **⌄** menu next to the section tabs.
@@ -45,25 +46,13 @@ fit, the rest are in the **⌄** menu next to the section tabs.
 - **Command palette** – **Ctrl+K** (or **Ctrl+Shift+P**): every menu command, area, panel and settings section, with its
   shortcut. Type a few letters, press **Enter**. The commands you used last come first.
 - **Quick search** – **Ctrl+P**: one search box for game files, project files, quests, items, NPCs, prefabs, levels and
-  places. Type `?` to see the full localized prefix list. Narrow it down with a prefix:
+  places. Narrow it down with a prefix:
 
 | Prefix | Searches |
 | --- | --- |
 | `q:` | quests – `q: ember` |
 | `i:` | items – `i: sword` |
 | `n:` | NPCs |
-| `s:` | shops |
-| `d:` | drop sets |
-| `k:` | knowledge |
-| `t:` | table rows and field values |
-| `f:` | game files and folders |
-| `loc:` | localized text |
-| `r:` | project files and contents |
-| `p:` | prefabs |
-| `b:` | project blueprints |
-| `m:` | tree models |
-| `l:` | levels |
-| `a:` | assets |
 | `@` | places – `@hernand` flies the world camera there |
 | `>` | commands (the command palette) |
 
@@ -71,9 +60,7 @@ You can also paste a game path (with quotes or backslashes) – Enter opens the 
 
 ![Quick search](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quick-search.png)
 
-- **Search** – **Ctrl+Shift+F** searches the same things and keeps the results in the bottom panel. Choose **Browse all data**
-  to show every indexed result without a search term. In this panel, a category prefix without a term (for example `q:`)
-  shows every result in that category.
+- **Search** – **Ctrl+Shift+F** searches the same things and keeps the results in the bottom panel.
 
 ## The inspector
 
