@@ -45,13 +45,25 @@ fit, the rest are in the **⌄** menu next to the section tabs.
 - **Command palette** – **Ctrl+K** (or **Ctrl+Shift+P**): every menu command, area, panel and settings section, with its
   shortcut. Type a few letters, press **Enter**. The commands you used last come first.
 - **Quick search** – **Ctrl+P**: one search box for game files, project files, quests, items, NPCs, prefabs, levels and
-  places. Narrow it down with a prefix:
+  places. Type `?` to see the full localized prefix list. Narrow it down with a prefix:
 
 | Prefix | Searches |
 | --- | --- |
 | `q:` | quests – `q: ember` |
 | `i:` | items – `i: sword` |
 | `n:` | NPCs |
+| `s:` | shops |
+| `d:` | drop sets |
+| `k:` | knowledge |
+| `t:` | table rows and field values |
+| `f:` | game files and folders |
+| `loc:` | localized text |
+| `r:` | project files and contents |
+| `p:` | prefabs |
+| `b:` | project blueprints |
+| `m:` | tree models |
+| `l:` | levels |
+| `a:` | assets |
 | `@` | places – `@hernand` flies the world camera there |
 | `>` | commands (the command palette) |
 
@@ -59,7 +71,9 @@ You can also paste a game path (with quotes or backslashes) – Enter opens the 
 
 ![Quick search](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quick-search.png)
 
-- **Search** – **Ctrl+Shift+F** searches the same things and keeps the results in the bottom panel.
+- **Search** – **Ctrl+Shift+F** searches the same things and keeps the results in the bottom panel. Choose **Browse all data**
+  to show every indexed result without a search term. In this panel, a category prefix without a term (for example `q:`)
+  shows every result in that category.
 
 ## The inspector
 

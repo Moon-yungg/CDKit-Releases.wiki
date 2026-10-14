@@ -15,8 +15,8 @@ parentheses; underscores and hyphens in the name sent for translation are treate
 
 Only visible entries are translated, with up to eight requests at once. A spinner appears while a translation loads;
 failed translations have a retry button. Language detection skips text that appears to already match the target. Short
-text that cannot be identified is skipped by default; **Try when the language is uncertain** lets CDKit send it for
-automatic detection instead. Numeric values and localization tables (such as `i18n`, `localstringinfo` and
+text that cannot be identified is skipped by default; **Try when the language is uncertain** in the Translation menu or
+Translation lets CDKit send it for automatic detection instead. Numeric values and localization tables (such as `i18n`, `localstringinfo` and
 `stringinfo`) are never translated.
 
 Translations are cached by file name, table name and content in CDKit's app data. Choose **Clear translation cache**

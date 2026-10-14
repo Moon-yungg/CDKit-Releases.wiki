@@ -70,6 +70,7 @@ Git client:
 - a **commit message** and **Commit** (**Ctrl+Enter**),
 - the **history** (optionally of all branches). Right-click a commit: show it, copy the hash, branch from it, check it
   out, cherry-pick, revert, restore files from it.
+- Use the chevron beside **Changes** or **History** to fold that list away; CDKit remembers each open / closed state.
 - **…** next to Refresh: create / switch / merge a branch, manage remotes, set your Git identity (name and e-mail, for
   this repository only).
 
