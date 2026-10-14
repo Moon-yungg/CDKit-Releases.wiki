@@ -39,6 +39,7 @@
 - [Building and installing](Building-and-Installing)
 
 **Tools**
+- [Search](Search)
 - [Automatic translation](Translation)
 - [AI assistants (MCP)](AI-Assistants-MCP)
 - [Command line](Command-Line)

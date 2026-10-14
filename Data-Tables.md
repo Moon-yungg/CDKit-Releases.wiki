@@ -17,6 +17,9 @@ all 134 of them.
 3. **Search rows** filters by key, name or any value. Click a column header to sort (numbers as numbers), drag a border
    to resize.
 
+You can also search table contents from anywhere: use **Ctrl+P** with `t:` (for example, `t: sword`) or open the
+**Search** activity area with **Ctrl+8**. Select a result to open that row in the table editor.
+
 Other editors jump straight to a row with **Advanced row** or **Table row**.
 
 ## Editing
