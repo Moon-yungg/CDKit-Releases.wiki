@@ -38,6 +38,10 @@ patch. Changed rows get an orange bar.
 
 Every action is one undo step; if one value fails, nothing of the action is kept.
 
+Some values are refused with a message instead of being changed: a negative number in a field that only holds positive
+ones, a text with a NUL character, and an empty text where the game would then read the row differently (the field
+would vanish from the row).
+
 ## CSV
 
 Work on a table in Excel, LibreOffice or Google Sheets:
