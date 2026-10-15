@@ -82,6 +82,17 @@ look: `cdkit-cli npc … --looks-like <character key>`.
 
 See [Your first quest](Your-First-Quest).
 
+## Travel points
+
+An Abyss Nexus of your own in one of the game's free nexus slots ([Travel points](Travel-Points)):
+
+```
+cdkit-cli travel-point --at -10636,613.35,-3852 --map-name "Ember camp" --project <dir>
+cdkit-cli travel-point --slots --at -10636,613.35,-3852 --project <dir>   the free slots there
+cdkit-cli travel-point --placed --project <dir>         the project's travel points
+cdkit-cli travel-point --remove AbyssRuins_Her_0070 --project <dir>
+```
+
 ## Play mode
 
 ```
