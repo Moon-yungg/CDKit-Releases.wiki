@@ -17,11 +17,15 @@ Close Crimson Desert completely (check the task manager) and install again. The 
 ## My changes are not in the game
 
 1. Did you **save**? Tabs with unsaved edits show a `*`; the status bar shows how many are unsaved.
-2. Did you **build and install** after the last change? The Build section and the start page show *built* / *installed*.
+2. Did you **build and install** after the last change? **Build** only creates the local package. **Install into the game...**
+   rebuilds and installs it; the Build section and start page mark a mounted but stale or incomplete package *out of date*.
 3. Was there a **game update**? Build and install again – see
    [Building and installing](Building-and-Installing#after-a-game-update).
 4. Does another mod change the same thing? The mod installed **last** wins.
 5. Look at **Problems** (**Ctrl+J**): the build reports what it had to leave out.
+
+If Install reports that readback verification failed, CDKit has removed the project group from the mount index. Check
+the Output panel for the verification error, correct the cause, then install again.
 
 ## The world looks broken: sunken or floating buildings
 

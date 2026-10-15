@@ -12,13 +12,13 @@ packages are never changed; uninstalling just takes the entry out of the list ag
 
 ![The Build section](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/build.png)
 
-Three lines tell you where you are – *Everything is saved into the project*, *The project was not built yet* / *is up to
-date*, *Not installed in the game* / *Installed* – and the buttons below do the next step:
+Three lines tell you where you are – *Everything is saved into the project*, whether the project needs a build, and
+whether its package is *Installed*, *Not installed*, or *out of date* in the game – and the buttons below do the next step:
 
 | Button | What it does |
 | --- | --- |
-| **Build...** (**Ctrl+Shift+B**) | Packs the project into a mod package in the project's `build` folder |
-| **Install into the game...** | Builds if needed and installs the package into the game |
+| **Build...** (**Ctrl+Shift+B**) | Packs the project into a mod package in the project's `build` folder. This does not install it. |
+| **Install into the game...** | Rebuilds from the saved project, installs the package, then reads the installed files and mount index back to verify them |
 | **Uninstall from the game...** | Removes it from the game again |
 | **Mod & start screens...** | Your mod's details and start screens ([more](Projects-and-Version-Control#mod--start-screens)) |
 
@@ -34,7 +34,7 @@ builds and installs show their progress in the status bar, with **Cancel**.
 - the **pack group** and the **output directory**,
 - what the build **adds** (new files) and **replaces** (game files your project changes) – untick a file to leave it out
   of this build,
-- whether the project is installed.
+- whether the package is current, not installed, or mounted but out of date.
 
 Besides your files, the build creates what the game needs to see them: it updates the **world map** and the
 **navigation** for changed terrain and levels, adds your new prefabs to the **prefab index**, the action charts of your
@@ -51,7 +51,9 @@ appear in **Problems** (**Ctrl+J**) with a link to the cause.
 2. **Install into the game...** – CDKit lists what it will write into the game folder and asks. Confirm.
 3. Start the game.
 
-CDKit keeps a backup of the game's package list in `%LOCALAPPDATA%\CDKit\backups` every time.
+CDKit keeps a backup of the game's package list in `%LOCALAPPDATA%\CDKit\backups` every time. It reports success only
+after checking that the new group is first in `meta\0.papgt` and that its installed `.pamt` and `.paz` files match the
+build. If the readback fails, CDKit removes the project group and reports the error.
 
 ## Uninstall
 
