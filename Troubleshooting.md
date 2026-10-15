@@ -46,6 +46,13 @@ uninstall the other mod. See [Sector levels](World-Editor#sector-levels).
 
 Please report the problem on [Discord](https://discord.gg/HfkShRJZU) with what you changed.
 
+## "Game files changed" when CDKit starts
+
+A game update, Steam's file check or another mod tool replaced game files that CDKit changed when it installed a mod (the
+package list `meta\0.papgt`, or a base package index for an edited sector level). Quit the game and choose
+**Reinstall mods** to put your mods back, or **Remove mods** to take them out and restore the game's files. If CDKit says
+it cannot repair the files, let Steam **Verify integrity of game files**. Details: [How mods work](How-Mods-Work#after-a-game-update).
+
 ## How do I get rid of all mods?
 
 Uninstall them in CDKit, or let Steam **Verify integrity of game files**.

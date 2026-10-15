@@ -19,8 +19,9 @@ On its first start CDKit opens the **Setup** tab with three short steps. Everyth
 
 ## 2. Create a project
 
-A **project** is a folder that collects everything you change. CDKit never changes the game's own files; it builds your
-project into an extra package the game loads on top of its data ([How mods work](How-Mods-Work)).
+A **project** is a folder that collects everything you change. CDKit builds your project into an extra package the
+game loads on top of its data; the few game files it adjusts to load it are put back when you uninstall
+([How mods work](How-Mods-Work)).
 
 ![Step 3 of the setup: the first project](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/setup-project.png)
 

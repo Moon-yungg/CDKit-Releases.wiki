@@ -23,6 +23,8 @@ cdkit-cli skill                           skill trees, levels, costs
 cdkit-cli levels --at -10637,-3849        the place there and the level new objects go into
 cdkit-cli spawns --at -10637,-3849        who spawns there
 cdkit-cli verify                          read-only self test against your game
+cdkit-cli game-check                      the game files CDKit's installs changed, after a game update
+cdkit-cli game-check --repair reinstall   put the mods back (--repair remove: take them out); writes the game folder
 ```
 
 ## Projects

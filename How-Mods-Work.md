@@ -9,11 +9,26 @@ Crimson Desert reads its data from **packages** (pack groups `0000`, `0001`, …
 `meta\0.papgt`, lists them in order; for every file the game takes the first package that has it.
 
 A CDKit mod is **one more package** (`<game>\<your group>\0.pamt` + `0.paz`) entered at the **top** of that list. The
-game then finds your version of a file first. Nothing of the game is overwritten:
+game then finds your version of a file first. The game's own packages stay as they are; to load yours, CDKit changes a
+few small game files:
 
-- **Uninstall** removes the entry (and restores the few texture header values CDKit had to adjust in `meta\0.pathc`).
-- Steam's **Verify integrity of game files** restores the original lists and removes all mods.
-- CDKit keeps a backup of the list in `%LOCALAPPDATA%\CDKit\backups` on every install.
+- `meta\0.papgt`, the package list: your mod's entry. CDKit keeps a backup of the list in `%LOCALAPPDATA%\CDKit\backups`
+  on every change.
+- `meta\0.pathc`, the texture header list: only for replaced textures that need other values. The game's values are kept
+  in `<game>\<your group>\pathc_restore.txt` (and the unchanged file once as `0.pathc.clean` in the backups folder).
+- A base package's index (for example `0015\0.pamt`): only when your project changes a sector root level. One letter of
+  the name of the game's copy is changed so the game loads your copy instead of both
+  ([Sector levels](World-Editor#sector-levels)); the original letter is kept in `<game>\<your group>\pamt_restore.txt`.
+
+**Uninstall** puts all of it back. Steam's **Verify integrity of game files** restores the original files and removes all
+mods.
+
+### After a game update
+
+An update can replace the package list or a base package index on its own. CDKit checks this every time it starts: when
+the game files no longer match what it installed, it lists what is wrong and offers **Reinstall mods** (put them back as
+installed) or **Remove mods** (take them out and restore the game's files). Until then the game may not load all of its
+files. Quit the game first. `cdkit-cli game-check` does the same from the command line.
 
 ## Changes, not copies
 

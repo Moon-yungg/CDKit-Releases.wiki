@@ -2,8 +2,8 @@
 
 CDKit changes Crimson Desert **permanently**: place and move objects in the open world, sculpt terrain, write quests,
 add characters with your own models, rebalance items, shops and loot, translate texts – and install it all into the game
-with one click. Everything you change is collected in a **mod project**; the game's own files are never overwritten, so a
-mod can always be removed again.
+with one click. Everything you change is collected in a **mod project** and installed as an extra package; the few game files CDKit
+adjusts to load it are recorded, so a mod can always be removed again.
 
 ![The CDKit start page](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/start-page.png)
 
