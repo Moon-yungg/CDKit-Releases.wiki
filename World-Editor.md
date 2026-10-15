@@ -122,8 +122,10 @@ cells**. You can change both:
 | Textures | X | off: every part in its material's plain colour |
 | Ground cover | V | grass and small objects near the camera |
 | Show NPC routes | | the routes characters walk |
-| Mini map | M | an overview in the corner of the view |
+| Mini map | M | the world map in the corner of the view, following the camera – see below |
 | Show compass, FPS | | overlays |
+
+**The mini map** shows the game's world map around the camera, north up, with the camera as a dot and its view cone; the header names the place you are over (towns, areas – not sectors). **Drag** it to look around without moving the camera, the **wheel** zooms (around the cursor once dragged), a **click** moves the camera there. After dragging, the **centre button** in its corner brings it back to the camera. With *View > Show differences* it also outlines the levels your project changes; with an object selected, that object's level.
 
 **View > Rendering** has the quality settings: anti-aliasing, visual quality and *Game tone*, texture detail, shadows,
 local lights, time of day, brightness and the graphics card. Lower them if the view is slow – or when the game is running
