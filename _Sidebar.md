@@ -12,6 +12,7 @@
 - [Placing objects](Placing-Objects)
 - [Terrain](Terrain)
 - [Spawns](Spawns)
+- [Travel points](Travel-Points)
 - [Play mode and live preview](Play-Mode-and-Live-Preview)
 
 **Story**

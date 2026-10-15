@@ -33,6 +33,9 @@ CDKit must be running while you use it.
 - **The world:** move the camera, fly to coordinates, place prefabs.
 - **Screenshots:** the window as you see it, or a 3D view rendered at a fixed size.
 - **Files:** a file picker inside CDKit, import into the project, export game files to a folder of your choice.
+- **The command line:** run the bundled `cdkit-cli` ([Command line](Command-Line)). Read-only commands such as
+  `verify`, `info` or `ls` run at once; any other command first asks you in CDKit (**Run a CLI command?**), because it
+  may write files, including into the game folder. A command that may write is never stopped half-way.
 
 ## Examples of what to ask
 
@@ -45,5 +48,5 @@ CDKit must be running while you use it.
 
 - The interface only accepts connections from **your own PC**; other computers cannot reach it.
 - Changes go into your **project**, like your own edits – review them, and use **Undo** or **Discard** if needed.
-- No tool writes into the game folder.
+- No tool writes into the game folder on its own: only a command line run you allowed in CDKit can.
 - Switch it off in **Settings > MCP server** if you do not use it.

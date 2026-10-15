@@ -17,7 +17,7 @@ Double-click an item to open it. The tab has:
 | **Properties** | Maximum stack, required level, type, category, tier and the switches of the item |
 | **Tags** | The item's tags |
 | **Attributes and effects** | Passive abilities and bonuses (**Add ability…**, **Choose ability…**, **Remove ability**) |
-| **Prices** | Price, currency and price modifiers |
+| **Prices** | Price, currency and price modifiers (whole numbers only: a value with a decimal point, a minus sign, an exponent or out of range is marked and explained under the grid, and the last valid value is kept) |
 | **Cover** | The inventory picture: **Replace cover…** (with cropping), **Crop cover…**, **Export as PNG…** |
 
 On the right: the cover, the internal name and the **linked assets** (the 3D model and icons) with **Open asset** and

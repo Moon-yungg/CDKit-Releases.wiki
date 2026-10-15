@@ -3,8 +3,10 @@
 ## How a mod gets into the game
 
 The game reads its data from packages listed in a small index file (`meta\0.papgt`). Your mod becomes **one more
-package** that is put at the top of that list, so the game uses your version of a file instead of its own. The original
-packages are never changed; uninstalling just takes the entry out of the list again. More: [How mods work](How-Mods-Work).
+package** that is put at the top of that list, so the game uses your version of a file instead of its own. The game's
+own packages stay as they are; CDKit only adjusts a few small game files to load yours (the list itself, sometimes the
+texture header list or one letter in a base package index), and uninstalling puts them back. More:
+[How mods work](How-Mods-Work).
 
 ## The Build section
 
@@ -62,8 +64,10 @@ also removes all mods at once.
 
 ## After a game update
 
-Steam replaces the game's package list during an update, so your mod is no longer active afterwards. Open your project,
-**Build** and **Install** again. Your changes are stored as *changes* where possible, not as copies of whole files, so
+Steam replaces the game's package list during an update, so your mod is no longer active afterwards. When CDKit starts
+it notices this and offers **Reinstall mods** or **Remove mods** (see [How mods work](How-Mods-Work#after-a-game-update)):
+a project that changes a sector root level needs one of them before the game loads all of its files again. To bring in
+your changes for the new game version, open your project, **Build** and **Install** again. Your changes are stored as *changes* where possible, not as copies of whole files, so
 they carry over to the new game version in almost all cases. If the update took a key one of your new rows used, the
 build leaves that row out and warns you.
 
