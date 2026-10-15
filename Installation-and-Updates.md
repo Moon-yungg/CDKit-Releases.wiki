@@ -20,7 +20,13 @@
      folder must be writable.
 3. Start **`CDkit.exe`**.
 
-On the very first start the **setup** opens: language and appearance, the game folder, and your first project – see
+On the very first start CDKit asks you to accept its **license**: CDKit is free and may be shared unchanged; it may not
+be sold or shared in changed versions. Mods you make with CDKit belong to you and you may sell them - but only if you
+hold the rights to every asset in them (models, textures, sounds, texts, code). Selling mods with assets you have no
+licence for - for example files of Crimson Desert or other games - is forbidden, and the CDKit authors are not liable
+for mods or their sale. The full text is `LICENSE.txt` beside `CDkit.exe`.
+
+Then the **setup** opens: language and appearance, the game folder, and your first project – see
 [Getting started](Getting-Started). CDKit finds the game through Steam; if it cannot, choose the folder that contains
 `bin64\CrimsonDesert.exe` (usually `...\steamapps\common\Crimson Desert`). You can change it any time in
 **Settings > Game folder** – **Apply now** takes effect without a restart.

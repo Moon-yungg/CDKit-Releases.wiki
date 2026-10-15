@@ -46,8 +46,9 @@ These animations apply **only to this character** – other characters of the sa
 
 - **Name** – the name the game shows, e.g. *Gork the smith*.
 - **It takes the place of this game character:** – your character appears where that character is. Filter by **Shop
-  counters**, **Daily routines**, **Scenes** or everything else, or search by name or place. Or leave it unplaced and
-  place it later with **Put another character here…** in [Spawns](Spawns).
+  counters**, **Daily routines**, **Scenes** or everything else, or search by name or place. The list shows the first
+  2000 matches ("… and N more"): type a name or place to narrow it. Or leave it unplaced and place it later with
+  **Put another character here…** in [Spawns](Spawns).
 - **Then look at it in the game (builds the project, starts the game next to it)** – the World tab flies to the place
   and the [Play panel](Play-Mode-and-Live-Preview) is ready to start.
 

@@ -26,7 +26,8 @@ Knowing this helps to understand the assistant's choices:
 - **A new character**: a name, and a look – **Look like a game character…**, **Look like <name>** (the character whose
   place it takes), or a character model your project already has. Or **A character of the project**.
 - **Where it stands: it takes the place of this game character** – choose from **Shop counters**, **Daily routines**,
-  **Scenes** or all, with a search box. Shop counters are the place confirmed in the game.
+  **Scenes** or all, with a search box (the first 2000 matches are listed: type to narrow it). Shop counters are the
+  place confirmed in the game.
 - **Behaves like** – its AI and what it does at its place. **It must be unique**: the game offers quest conversations
   only with unique characters. The assistant offers only those.
 
