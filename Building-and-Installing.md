@@ -3,10 +3,9 @@
 ## How a mod gets into the game
 
 The game reads its data from packages listed in a small index file (`meta\0.papgt`). Your mod becomes **one more
-package** that is put at the top of that list, so the game uses your version of a file instead of its own. The game's
-own packages stay as they are; CDKit only adjusts a few small game files to load yours (the list itself, sometimes the
-texture header list or one letter in a base package index), and uninstalling puts them back. More:
-[How mods work](How-Mods-Work).
+package** at the top of that list, so the game uses your version of a file instead of its own. With the **load order**
+(the default) CDKit builds your enabled mods together into one package in its own folder, and the `cdkit.asi` runtime
+in `bin64` shows it to the game at start – no game file is changed. More: [How mods work](How-Mods-Work).
 
 ## The Build section
 
@@ -46,7 +45,34 @@ minute; later builds reuse that work.
 Warnings – a texture of the wrong size, a dialogue line without its string entry, a row whose key the game now uses –
 appear in **Problems** (**Ctrl+J**) with a link to the cause.
 
-## Install
+## Install (load order)
+
+1. **Close Crimson Desert.**
+2. **Project > Install current mod**: your project goes to the top of the load order and the load order is installed –
+   CDKit builds all enabled mods together into its own folder and installs or updates `cdkit.asi` in `bin64`. You need
+   an ASI loader in `bin64` (for example Ultimate ASI Loader) so the game loads `cdkit.asi`.
+3. Start the game.
+
+**Project > Manage installed mods** shows the load order:
+
+![Manage installed mods](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/mods-load-order.png)
+
+- Move entries up and down (higher wins), switch them on or off, remove them, and add the current project, another
+  project folder or a `.cdpkg`.
+- **Check conflicts** lists where mods change the same thing: the kind (same file, same field, removed object, same new
+  ID …), the file, the change and who **wins**. Pick another winner in the list where CDKit offers a choice. Conflicts
+  marked *Cannot be combined* stop the install until you change or disable one of the mods.
+- **Install load order** builds and installs the list as shown; **Uninstall mods** takes it out (the game then reads only
+  its own files).
+- *Quick packages (experimental)*: `.cdpkg` files in `bin64\CDKit`, served without a build; used only while no load
+  order is installed.
+
+The same from the command line: `cdkit-cli mods add|move|enable|disable|conflicts|choose|deploy|undeploy`
+([Command line](Command-Line)).
+
+## Game-native install
+
+The earlier install into the game folder is under **Project > Game-native package tools**:
 
 1. **Close Crimson Desert.** The game locks its packages while it runs; CDKit refuses to install instead of leaving a
    half-installed mod.
@@ -81,5 +107,6 @@ build leaves that row out and warns you.
 
 ## Several mods at once
 
-You can install several projects. The one installed **last** has the highest priority when two mods change the same
-file.
+Put them all in the load order. Changes to different parts of the same file (different rows of one table, different
+objects of one level) are combined; where two mods change the same thing, the higher entry wins unless you pick another
+winner under **Check conflicts**. (With the game-native install, the project installed **last** wins whole files.)

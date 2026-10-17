@@ -40,6 +40,20 @@ cdkit-cli project uninstall D:\Mods\EmberHollow                         remove i
 A line `navigation = 0` in the project's `project.cdkit` skips the NPC navigation step of the build (for projects that
 empty whole regions, where it would take hours).
 
+`project install` / `uninstall` are the game-native install into the game folder. The load order (the editor's
+**Install current mod**) is `cdkit-cli mods`; it writes nothing into the game folder:
+
+```
+cdkit-cli mods                                       the load order and whether it is installed
+cdkit-cli mods add D:\Mods\EmberHollow               add a project (or a .cdpkg) on top; --at N, --off
+cdkit-cli mods move 2 1                              entry 2 to the top (higher wins)
+cdkit-cli mods disable 3                             keep it in the list, leave it out (enable, remove)
+cdkit-cli mods conflicts                             what the mods change in common, and who wins
+cdkit-cli mods choose "<conflict id>" ember_hollow   another winner for one conflict (default: back to the order)
+cdkit-cli mods deploy                                build and install the load order (game closed)
+cdkit-cli mods undeploy                              uninstall it: the game reads only its own files
+```
+
 ## Changing content
 
 ```
