@@ -91,8 +91,9 @@ Crash reports are written to the `crashes` folder of CDKit's data folder (`%LOCA
 beside `CDkit.exe`); the **Crash reports** page (the bug icon at the foot of the
 activity bar) lists them with **Send report…**, **Show in Explorer** and **Copy trace**. Please send the newest one:
 **Send report…** opens a short form (what you were doing, optionally your Discord name) and posts the crash trace to
-our [Discord](https://discord.gg/HfkShRJZU). Your Windows user name and profile folder are removed from the trace first;
-the large `.dmp` file stays on your PC. In the Nexus edition, post the `.txt` on Discord yourself.
+our [Discord](https://discord.gg/HfkShRJZU). Your Windows user name and profile folder are removed from the trace first,
+and any path like `C:\Users\John\…` (also in what you type) becomes `C:\Users\<user>\…`; the large `.dmp` file stays
+on your PC. In the Nexus edition, post the `.txt` on Discord yourself.
 
 ## Reporting a bug or suggesting a feature
 
