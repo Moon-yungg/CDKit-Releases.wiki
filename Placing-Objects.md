@@ -26,7 +26,9 @@ In both:
 ## Placing
 
 1. Fly to the spot in the World tab.
-2. **Drag** the picture into the 3D view – a preview follows the ground; release to place it. Or select it and click
+2. **Drag** the picture into the 3D view – the prefab itself appears under the cursor, standing on the ground or the
+   object you point at, and follows the mouse; release to place it exactly there (one **Ctrl+Z** undoes it). Large
+   prefabs show blue boxes for the parts still loading. **Esc** or leaving the view cancels. Or select it and click
    **Place at the camera**: it lands on the ground in the middle of the view.
 3. Adjust it with the gizmo (**1** move, **2** rotate, **3** scale). **G** sets it onto the ground.
 4. **Ctrl+S**.
