@@ -66,7 +66,7 @@ CDKit comes in two editions with the same editors:
 
 - **Standard** (`CDKit.zip` from the [release page](https://github.com/Moon-yungg/CDKit-Releases/releases/latest)) can
   reach the internet when you allow it. It has the updater, [automatic translation](Translation), the built-in wiki,
-  the Web panel, and the Steam download (game version rollback and repair).
+  the Web panel, and the Steam download ([game version rollback and repair](Game-File-Integrity-and-Rollback)).
 - **Nexus edition** (on Nexus Mods) opens no internet connection of its own, as Nexus Mods requires for tools. It
   leaves out all five of those features:
   - updates come through the Nexus page: unpack the new zip over your installation;

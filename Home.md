@@ -28,6 +28,7 @@ adjusts to load it are recorded, so a mod can always be removed again.
 ## Background and tools
 
 - [How mods work](How-Mods-Work) – what CDKit writes, what survives a game update, what is confirmed in the game
+- [Game file integrity and rollback](Game-File-Integrity-and-Rollback) – check and repair the game files, roll back a game update
 - [Keyboard shortcuts](Keyboard-Shortcuts) – every shortcut on one page
 - [Automatic translation](Translation) – translate visible file names and table text
 - [AI assistants (MCP)](AI-Assistants-MCP) – let an AI assistant operate CDKit for you

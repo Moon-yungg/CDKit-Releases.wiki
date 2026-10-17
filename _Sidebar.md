@@ -41,6 +41,7 @@
 
 **Tools**
 - [Search](Search)
+- [Game file integrity and rollback](Game-File-Integrity-and-Rollback)
 - [Automatic translation](Translation)
 - [AI assistants (MCP)](AI-Assistants-MCP)
 - [Command line](Command-Line)
