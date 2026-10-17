@@ -99,8 +99,14 @@ on your PC. In the Nexus edition, post the `.txt` on Discord yourself.
 
 **Help > Report a bug…** and **Help > Suggest a feature…** send your text straight to our
 [Discord](https://discord.gg/HfkShRJZU), together with the CDKit and Windows versions and the editor language. Add your
-Discord name if we may ask you about it. The first time, CDKit asks whether it may contact the report server
-(**Settings > External access > Bug and crash reports (Discord)**). Sending takes a few seconds: a short anti-spam check
+Discord name if we may ask you about it.
+
+You can add up to **3 screenshots**: **Add image…** picks a file, **Paste** (or **Ctrl+V** in the form) takes one from
+the clipboard, for example after **Win+Shift+S**. CDKit never takes a screenshot by itself. Bug reports (and crash
+reports) can also attach the **editor log** (the Output panel's lines), with your user name and profile folder
+removed; switch it off in the form if you prefer. Feature requests send no log.
+
+The first time, CDKit asks whether it may contact the report server (**Settings > External access > Bug and crash reports (Discord)**). Sending takes a few seconds: a short anti-spam check
 runs on your PC first. One report per kind per minute; if you send more, CDKit asks you to wait.
 
 ## The window layout is messed up
