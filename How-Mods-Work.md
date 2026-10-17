@@ -30,9 +30,6 @@ game's current files each time and writes nothing into the game folder.
 - Steam's **Verify integrity of game files** and game updates leave your mods alone (only `cdkit.asi` and the ASI loader
   are in the game folder). **Uninstall mods** takes the load order out; the game then reads only its own files.
 
-An older, experimental quick mode serves `.cdpkg` files from `bin64\CDKit` without a build; it is used only while no load
-order is installed.
-
 ### Game-native install (Project > Game-native package tools)
 
 The earlier way puts the package into the game folder (`<game>\<your group>\`) and changes a few small game files to load

@@ -64,8 +64,6 @@ appear in **Problems** (**Ctrl+J**) with a link to the cause.
   marked *Cannot be combined* stop the install until you change or disable one of the mods.
 - **Install load order** builds and installs the list as shown; **Uninstall mods** takes it out (the game then reads only
   its own files).
-- *Quick packages (experimental)*: `.cdpkg` files in `bin64\CDKit`, served without a build; used only while no load
-  order is installed.
 
 The same from the command line: `cdkit-cli mods add|move|enable|disable|conflicts|choose|deploy|undeploy`
 ([Command line](Command-Line)).
