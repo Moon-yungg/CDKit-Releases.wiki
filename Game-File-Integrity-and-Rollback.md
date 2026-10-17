@@ -126,7 +126,8 @@ The Steam account must own the game. CDKit never sees your password or Steam Gua
 
 After a successful sign-in, CDKit keeps DepotDownloader's login files so the next download needs no QR code.
 **Keep Steam login files** decides for how long: **Until CDKit closes**, or 1, 3, 7, 14, 30 or 90 days after the last
-use. When the time is up, CDKit deletes them on its next start.
+use. When the time is up, CDKit deletes them on its next start; with **Until CDKit closes** it deletes them when CDKit
+closes. The login files include the sign-in token DepotDownloader remembers for Steam.
 
 To sign out at once, clear **Steam login files** in [Free up space](#free-up-space). That removes CDKit's login files
 and the sign-in token that DepotDownloader remembered for Steam, so the next download asks for a QR code again.
@@ -134,15 +135,15 @@ and the sign-in token that DepotDownloader remembered for Steam, so the next dow
 ## Update block
 
 Without it, Steam would update the game straight back to the newest version. After a rollback CDKit denies your Windows
-account write access to the game folder and to Steam's app manifest of the game, so Steam cannot change them. Steam
-reports an error when it tries to update.
+account write access to the game folder and to Steam's app manifest of the game, so Steam's updater cannot change them.
 
 - **Allow updates again:** **Game > Roll back game version…**, untick **Block Steam updates for this game folder**.
-  CDKit puts back the exact permissions the folder had before. Steam then updates the game as usual.
+  CDKit puts back the exact permissions the folder had before, and Steam can update the game again.
 - You can tick the box yourself too, to hold the current version (the game must be closed).
 - Only one game folder can be blocked at a time.
-- Installing or uninstalling a mod with CDKit still works while the block is on: CDKit lifts it for its own write and
-  puts it back right after.
+- Installing or uninstalling a mod with CDKit (editor or `cdkit-cli`) still works while the block is on: CDKit lifts it
+  for its own write and puts it back right after, and says so in the log. If CDKit is closed in between, it puts the
+  block back on its next start.
 
 Other tools cannot write into the game folder while it is blocked – allow updates first, or install through CDKit.
 
