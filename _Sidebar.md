@@ -33,6 +33,7 @@
 
 **Assets**
 - [Game files](Game-Files)
+- [Effect preview](Effect-Preview)
 - [Virtual drive](Virtual-Drive)
 
 **Project**

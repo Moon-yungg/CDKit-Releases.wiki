@@ -22,7 +22,7 @@ adjusts to load it are recorded, so a mod can always be removed again.
 | **Story** | [Quest designer](Quest-Designer) · [Your first quest](Your-First-Quest) · [Letters](Letters) · [Texts and translations](Texts-and-Translations) |
 | **Data** | [Items Shops and Loot](Items-Shops-and-Loot) · [Data tables](Data-Tables) · [More editors](More-Editors) (skills, knowledge) |
 | **Characters** | [Characters and NPCs](Characters-and-NPCs) · [New characters](New-Characters) · [Importing models](Importing-Models) |
-| **Assets** | [Game files](Game-Files) · [Virtual drive](Virtual-Drive) |
+| **Assets** | [Game files](Game-Files) · [Effect preview](Effect-Preview) · [Virtual drive](Virtual-Drive) |
 | **Project** | [Projects and version control](Projects-and-Version-Control) · [Building and installing](Building-and-Installing) |
 
 ## Background and tools

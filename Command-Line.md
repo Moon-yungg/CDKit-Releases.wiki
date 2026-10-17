@@ -17,6 +17,7 @@ cdkit-cli ls horse -l                     search game files (with package, sizes
 cdkit-cli extract ui/texture out\         export files (--plain: textures as ordinary DDS)
 cdkit-cli dump <path> -o x.json           a game file as JSON (.paloc as TSV)
 cdkit-cli thumb <prefab> -o x.png         the preview picture the editor shows for a prefab, tree or model
+cdkit-cli effect <path.pae>               a particle effect: emitters, --set changes, --frames PNG preview
 cdkit-cli table iteminfo --limit 20       a data table; --row <key> one row
 cdkit-cli quest 1000127                   a quest: chain, objectives, dialogue, rewards
 cdkit-cli skill                           skill trees, levels, costs

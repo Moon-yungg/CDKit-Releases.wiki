@@ -30,6 +30,7 @@ file:
 | Prefabs | 3D and **Structure** (the prefab's parts) |
 | Levels (`.palevel`) | the level in 3D, **Tree**, **JSON** |
 | Characters' appearance (`.app_xml`) | **Appearance**: the whole outfit in 3D |
+| Particle effects (`.pae`) | **Effect**: the effect animated, its colours and timing changeable ([Effect preview](Effect-Preview)) |
 | Animations (`.paa`) | **Animation** on the skeleton, play / pause, timeline |
 | Action charts (`.paac`) | the clip table ([Characters and NPCs](Characters-and-NPCs#action-charts)) |
 | Textures | image with channels and mip levels |
