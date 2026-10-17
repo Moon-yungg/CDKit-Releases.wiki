@@ -60,6 +60,25 @@ If something goes wrong while the files are replaced, CDKit puts the old files b
 - *The update server could not be reached* – check your internet connection; CDKit tries again later.
 - You can always download `CDKit.zip` from the release page and unpack it over your installation.
 
+## Editions
+
+CDKit comes in two editions with the same editors:
+
+- **Standard** (`CDKit.zip` from the [release page](https://github.com/Moon-yungg/CDKit-Releases/releases/latest)) can
+  reach the internet when you allow it. It has the updater, [automatic translation](Translation), the built-in wiki,
+  the Web panel, and the Steam download (game version rollback and repair).
+- **Nexus edition** (on Nexus Mods) opens no internet connection of its own, as Nexus Mods requires for tools. It
+  leaves out all five of those features:
+  - updates come through the Nexus page: unpack the new zip over your installation;
+  - **F1** and **Help > Wiki** open this wiki in your browser;
+  - links open in your browser instead of the Web panel;
+  - **Verify game file integrity** only checks the files. To repair them, use Steam's **Verify integrity of game
+    files**.
+
+  The Changes section's push, pull and fetch stay. They run your own installed Git with the remotes you set up.
+
+**About CDKit** and the start page say **Nexus edition** when you run it.
+
 ## Where CDKit keeps things
 
 | What | Where |
