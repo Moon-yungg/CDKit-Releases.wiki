@@ -48,7 +48,8 @@ uninstall the other mod. See [Sector levels](World-Editor#sector-levels).
    ([Changes](Projects-and-Version-Control#changes-git)) makes this much easier.
 3. Steam's **Verify integrity of game files** always restores the original game.
 
-Please report the problem on [Discord](https://discord.gg/HfkShRJZU) with what you changed.
+Please report the problem with **Help > Report a bug…** (see [below](#reporting-a-bug-or-suggesting-a-feature)) or on
+[Discord](https://discord.gg/HfkShRJZU), with what you changed.
 
 ## "Game files changed" when CDKit starts
 
@@ -88,8 +89,18 @@ Install the Dokany 2.x driver – see [Virtual drive](Virtual-Drive).
 Next time you open the project, CDKit offers to **restore your unsaved edits** ([Crash recovery](Editor-Overview#crash-recovery)).
 Crash reports are written to the `crashes` folder of CDKit's data folder (`%LOCALAPPDATA%\CDKit`, or the `CDkit` folder
 beside `CDkit.exe`); the **Crash reports** page (the bug icon at the foot of the
-activity bar) lists them with **Show in Explorer** and **Copy trace**. Please send the newest one on
-[Discord](https://discord.gg/HfkShRJZU) together with what you were doing.
+activity bar) lists them with **Send report…**, **Show in Explorer** and **Copy trace**. Please send the newest one:
+**Send report…** opens a short form (what you were doing, optionally your Discord name) and posts the crash trace to
+our [Discord](https://discord.gg/HfkShRJZU). Your Windows user name and profile folder are removed from the trace first;
+the large `.dmp` file stays on your PC. In the Nexus edition, post the `.txt` on Discord yourself.
+
+## Reporting a bug or suggesting a feature
+
+**Help > Report a bug…** and **Help > Suggest a feature…** send your text straight to our
+[Discord](https://discord.gg/HfkShRJZU), together with the CDKit and Windows versions and the editor language. Add your
+Discord name if we may ask you about it. The first time, CDKit asks whether it may contact the report server
+(**Settings > External access > Bug and crash reports (Discord)**). Sending takes a few seconds: a short anti-spam check
+runs on your PC first. One report per kind per minute; if you send more, CDKit asks you to wait.
 
 ## The window layout is messed up
 

@@ -149,6 +149,8 @@ The light theme:
 ## More useful things
 
 - **F1** opens the page of this wiki that belongs to what you are doing.
+- **Help > Report a bug…** / **Suggest a feature…** send a report to our Discord from inside CDKit
+  ([Troubleshooting](Troubleshooting#reporting-a-bug-or-suggesting-a-feature)).
 - **F11** – focus mode: the 3D view alone; F11 again brings everything back.
 - **F12** – a screenshot of the 3D view. **View > Screenshot** chooses file or clipboard and the size (window, 1080p up to
   8K).
