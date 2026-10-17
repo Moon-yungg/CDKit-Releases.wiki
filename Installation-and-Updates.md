@@ -77,7 +77,8 @@ CDKit comes in two editions with the same editors:
 
   The Changes section's push, pull and fetch stay. They run your own installed Git with the remotes you set up.
 
-**About CDKit** and the start page say **Nexus edition** when you run it.
+You can tell the Nexus edition by its title bar, which reads **CDKit (Nexus Edition)**. **About CDKit** and the start page
+say so too.
 
 ## Where CDKit keeps things
 
