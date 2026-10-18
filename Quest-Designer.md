@@ -98,6 +98,13 @@ An objective is done through its **steps** (the inspector lists them under **Don
   objective…**.
 - A "Finish a conversation" goal offers the quest's **Conversation** keys or a new one, and **New conversation…** creates
   the conversation itself (see Dialogue below).
+- A **Play a mini game (win, lose)** goal reads as a sentence (*Win the mini game ArrowShot*, *Lose …*, *Finish …*,
+  *with 3 players*, *against …*). Its form has the mini game (**Choose…** under **What**), the **Outcome** (**The player
+  wins**, **The player loses**, **Either outcome**), the **Players** at a card table (Seotda, JitgoTtaeng; empty = any)
+  and an opponent under **Who** (**Choose…** picks a character; empty = any opponent). A condition with more in it
+  stays editable as an expression. A counted step whose loss resets the count (e.g. the archery contest) reads as
+  *Win the mini game ArrowShot 3 times in a row*; its rules stay below, one by one. Who wins a round is decided by the
+  game itself, not by the data.
 
 ### Checks
 
