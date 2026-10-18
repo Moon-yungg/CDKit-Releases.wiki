@@ -15,7 +15,7 @@ all 134 of them.
 2. Double-click one. It opens as a tab: every row with its key, in-game name, internal name and all fields as columns.
    `iteminfo` has 6,818 rows and 115 fields – they load as you scroll.
 3. **Search rows** filters by key, name or any value. Click a column header to sort (numbers as numbers), drag a border
-   to resize.
+   to resize. Each table keeps its sort and column widths, also after a restart.
 
 You can also search table contents from anywhere: use **Ctrl+P** with `t:` (for example, `t: sword`) or open the
 **Search** activity area with **Ctrl+8**. Select a result to open that row in the table editor.

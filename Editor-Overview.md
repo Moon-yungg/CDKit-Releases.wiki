@@ -71,6 +71,10 @@ are in the context menu of a selected entry:
 - **Several side by side.** Drag a tab to the edge of the editor area to split it, e.g. two quests or an item next to
   its shop.
 - **Per project.** CDKit remembers the open tabs of each project and opens them again with the project.
+- **Side panels can be resized.** Drag the line beside a side panel (an item's or NPC's side panel, a model's info, the
+  character import's settings, the world map's places) or focus it and use the arrow keys. The width is kept.
+- **Views stay as you left them.** After a restart, a table keeps its sort and column widths, a quest or NPC opens on
+  the page you used last, and the Outliner keeps its filter (per project), sort and *Favorites only* switch.
 - **Ctrl+Tab** / **Ctrl+Shift+Tab** switch tabs, **Ctrl+W** closes one.
 
 ### Back and forward
