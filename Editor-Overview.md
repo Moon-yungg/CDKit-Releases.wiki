@@ -180,6 +180,10 @@ CDKit never writes into your project behind your back:
   adding a table row or editing a [data table](Data-Tables) cell, adding or removing shop rows, changing spawn rules,
   placing a letter, creating knowledge, terrain tiles on the world map, Git staging and commits. A small message
   ("Saved") appears, usually with **Undo**.
+- **Deleting does not ask first**: deleting or renaming a project file, deleting an NPC or a letter, editing a prefab's
+  structure and replacing a linked prefab happen at once, and the message that follows has **Undo**. **Ctrl+Z** takes it
+  back too – in the list it came from (Project files, NPCs, Letters) or the prefab's tab. Deleting a quest does not ask
+  either, but it is a pending quest edit like any other.
 - **The quest designer** keeps one set of pending edits for all quests (they can touch several quests at once); saving
   any quest tab saves them all.
 
@@ -191,6 +195,10 @@ There is no auto save: the crash recovery below protects your unsaved work inste
 table, a model, an action chart, the spawns, the General page …). The **History** tab of the bottom panel lists the
 steps by name – click one to jump back (or forward) to it. Text fields keep their own undo while you
 type in them.
+
+Actions written into the project at once (a deleted file, NPC or letter, a prefab edit) are undone in the section or
+tab they were made in, and only while their files are unchanged: if something else changed them since, CDKit says so
+and leaves the files alone. Opening another project ends these undo steps.
 
 ## Crash recovery
 

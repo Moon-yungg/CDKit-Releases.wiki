@@ -69,7 +69,7 @@ are exported as normal `.dds` files. **Export a path list** writes the paths of 
 - **Replace from external file(s)…** replaces a file with one of yours (an edited texture, for example); for several
   files at once the names must match the game's.
 - Right-click a folder: **Create file here…**, **Import files here…**, **Import folder here…**; **Rename** a project
-  file (this hides the game's file at the old path).
+  file (this hides the game's file at the old path; **Undo** in the message, or **Ctrl+Z** here, renames it back).
 - **Package versions:** right-click > open the version of a file from a specific package (read-only), e.g. to compare
   the original with another mod's.
 

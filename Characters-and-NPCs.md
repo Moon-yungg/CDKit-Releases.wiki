@@ -36,7 +36,9 @@ An NPC needs a look. On **General > Appearance** there are four ways:
 | **Loot** | What it drops (item, chance, minimum, maximum) and which weapons it carries – rows open in the inspector's **Loot** part |
 | **AI** | Its behaviour tree, and with a project its values: see [The AI](#the-ai) below |
 
-**Ctrl+S** saves the NPC into the project. **Delete NPC…** removes it together with its texts and loot.
+**Ctrl+S** saves the NPC into the project. **Delete NPC** (in the tab or by right-clicking it in the NPCs list) removes
+it together with its texts and loot; **Undo** in the message that follows, or **Ctrl+Z** in the NPCs list, brings it
+back.
 
 > An NPC the player should **talk to in a quest** must behave like a **unique** character (a merchant, a quest giver):
 > CDKit takes the *unique* setting from that character, and the game only offers quest conversations with unique
@@ -97,7 +99,8 @@ Equipment items and NPC clothing prefabs, with pictures (chips **Equipment** and
 - **Structure & Edit** – the prefab's parts: remove, duplicate, add a model part or a child prefab,
 - **3D Models** – the meshes it uses.
 
-Prefab changes are written into the project at once.
+Prefab changes are written into the project at once, each with **Undo** in its message; **Ctrl+Z** / **Ctrl+Y** in the
+clothing tab undo and redo them.
 
 ## Action charts
 

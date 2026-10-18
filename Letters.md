@@ -53,8 +53,8 @@ like, move it with the gizmo like any object.
 ## Change or delete
 
 Click a letter in the **Letters** list to open it, change it and save. **Delete letter** removes the letter with its
-texts, its own icon and knowledge entry, and every place where it lies (save the world first; **Ctrl+Z** brings it
-back).
+texts, its own icon and knowledge entry, and every place where it lies (save the world first). It does not ask:
+**Undo** in the message that follows, or **Ctrl+Z** in the Letters list, brings it back.
 
 On the command line: `cdkit-cli letter-new` (own letters: `--look`, `--kind`, `--icon` / `--icon-file`, `--pin`,
 `--price`, `--knowledge`, `--page2` …; `cdkit-cli letter --choices` lists what to choose from), `letter-place`,

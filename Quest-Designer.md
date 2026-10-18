@@ -13,6 +13,10 @@ create new quests.
    something in.
 2. Click a quest to preview it, double-click to keep the tab. Several quests can be open side by side.
 3. **Ctrl+P** with `q:` finds a quest from anywhere: `q: face behind`.
+4. Right-click a quest (or open **More** in its tab) for **Duplicate quest** – a copy with all its objectives, named
+   `<internal name>_Copy`, opened in its own tab – and **Delete quest** for a quest your project added (the game's own
+   quests stay). Both are quest edits like any other: pending until **Save**, and the message that follows has
+   **Undo** (also **Ctrl+Z**).
 
 Without an open project the designer is read-only; a banner offers **New project…** and **Open project…**.
 
