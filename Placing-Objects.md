@@ -6,7 +6,9 @@ Everything you can place – buildings, rocks, barrels, carts, furniture, trees 
 browse them in the **World** area (**Ctrl+2**):
 
 - **Prefab Browser** (navigator) – a tab with large pictures and categories; the chosen prefab's details (picture,
-  name, category, game path) and its buttons stand on the right side of the same tab:
+  name, category, game path) and its buttons stand on the right side of the same tab. Drag the dividers between the
+  categories, the pictures and the details to change their widths (the picture in the details grows with them); the
+  browser keeps the widths:
 
   ![The prefab browser](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/prefab-browser.png)
 
