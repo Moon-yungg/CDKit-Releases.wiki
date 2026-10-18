@@ -121,6 +121,19 @@ it stays hidden until you show it again.
 The **status bar** shows the game state, your project with the number of unsaved tabs (click it: a list with *Save* per
 entry and *Save all*), running tasks with a progress bar and **Cancel**, and the number of problems.
 
+## Tabs per area
+
+![The tab strip of the Data area with the Other areas menu](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/tab-areas.png)
+
+The tab strip shows the tabs of the area you are in: in **Data** your items and tables, in **Story** your quests and
+letters. Tabs of the other areas stay open – they are in the **Other areas (n)** menu at the end of the strip, sorted by
+area, unsaved ones marked with **\***. Choosing one there switches to its area and brings the tab forward. Settings and
+Crash reports belong to no area and are always shown.
+
+Switching the area brings back the tab you last had in front there. A tab of another area that you open from somewhere
+else (an item from a quest) stays visible while it is in front. **Ctrl+Tab** / **Ctrl+Shift+Tab** go through the tabs the
+strip shows.
+
 ## Saving
 
 CDKit never writes into your project behind your back:
