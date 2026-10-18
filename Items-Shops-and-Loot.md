@@ -22,7 +22,8 @@ Double-click an item to open it. The tab has:
 | **Cover** | The inventory picture: **Replace cover…** (with cropping), **Crop cover…**, **Export as PNG…** |
 
 On the right: the cover, the internal name and the **linked assets** (the 3D model and icons) with **Open asset** and
-**Replace asset…**, and **Dropped by**: the drop sets that hand the item out, each a link to its drop set tab.
+**Replace asset…**, and **Used by**: the drop sets, shops, quests, spawn rules and other data that name the item, each a
+link to its own tab (see [Search](Search#used-by)).
 
 **Ctrl+S** saves the item into your project. Toolbar: **Duplicate as new item** and **Advanced row** (the raw data row,
 see [Data tables](Data-Tables)). In the navigator: **New item** (+) and **Import items CSV…** to change many items at

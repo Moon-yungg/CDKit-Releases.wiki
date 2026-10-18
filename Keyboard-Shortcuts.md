@@ -43,6 +43,12 @@ so they work the same on every keyboard layout; AltGr never triggers them.
 | **Ctrl+A** | Select every entry shown |
 | **Delete** / **Ctrl+C** | Delete / copy the keys of the selected entries |
 
+## Quest designer
+
+| Key | Action |
+| --- | --- |
+| **Alt+Up** / **Alt+Down** | On an objective card or a step of the Story tab: move it one place up or down (when they run one after another) |
+
 ## 3D views (World, levels, models)
 
 | Keys / mouse | Action |

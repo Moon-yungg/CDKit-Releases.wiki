@@ -122,6 +122,15 @@ quest that nothing starts. They appear on the story cards, as **n problem(s)** i
 remove. Where several objectives lead into one, **wait for all of them** / **stop waiting for all** switches whether the
 next one waits for all of them.
 
+**Changing the order:** when the objectives run one after another, drag a card by its title onto another card (a line
+shows whether it goes above or below), or press **Alt+Up** / **Alt+Down** on a card. The steps of an unfolded objective
+move the same way when they run one after another: drag a step, press **Alt+Up** / **Alt+Down**, or right-click it for
+**Move up** / **Move down**. CDKit links them anew in the new order; every drop is one step you can undo (**Ctrl+Z**).
+Objectives or steps that branch or run side by side keep their order (change their links instead).
+
+The **Used by** tab lists what refers to the quest: other quests that follow it or whose conditions name it, chapters,
+and more (see [Search](Search#used-by)).
+
 ### Adding objectives
 
 **+ Objective** at the top of the story:

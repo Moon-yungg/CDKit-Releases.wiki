@@ -101,7 +101,7 @@ cdkit-cli quest-door Unlock_Ember_Store --door 118010023 --at -10631.5,613.4,-38
 cdkit-cli quest-door --placed --project <dir>           the project's doors and what opens them
 ```
 
-`quest-edit` also has `faction`, `start-at-once`, `talk-add`, `marker`, `step-add`, `step-remove`, `trigger`, `picture`,
+`quest-edit` also has `faction`, `start-at-once`, `talk-add`, `marker`, `step-add`, `step-remove`, `step-move`, `trigger`, `picture`,
 `faction-new`, `stage-remove` and `check`; `cdkit-cli help` lists them with their options. NPCs with a game character's
 look: `cdkit-cli npc … --looks-like <character key>`.
 
