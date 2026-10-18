@@ -33,6 +33,11 @@ with **Changes only** switched on: just the rows your project changes. The **Cha
 *Show all rows* when the project changes none) brings back every row.
 
 - Double-click a cell, type, **Enter**.
+- The values of the selected row are listed on the right. A field with several values (a list, a struct) shows each one
+  as `#n` and the part it belongs to, for example `#19 _dialogFlowList._dialogTextList._text` (a line of a conversation)
+  or `#3 _price`. Names that start with `_` are the game's own; names without it (such as `iteminfo`, `count`, `x`/`y`/`z`/`w`)
+  were worked out from the data, `iteminfo` meaning "a key of the iteminfo table". The filter above the values also
+  matches these names.
 - **Ctrl+Z** in the tab takes the last change back.
 - Toolbar: **new row** (+, a typical row of the table, key suggested from your project's own range) and **remove rows**
   (bin) are buttons; the **Rows** menu beside them has *edit the selected row*, **copy row**, **set the same field in all
@@ -58,4 +63,5 @@ Work on a table in Excel, LibreOffice or Google Sheets:
    was added and what could not be taken over.
 
 The Items section has its own **Import items CSV…** for the same purpose. On the command line: `cdkit-cli table <name>
---csv` and `cdkit-cli table-import`.
+--csv` and `cdkit-cli table-import`. `cdkit-cli table <name> --csv <file> --members` writes each value of a list or
+struct as `<part>=<value>` (`_price=300`), so the cells say what they hold; the import reads both kinds of file.

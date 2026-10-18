@@ -53,7 +53,11 @@ variation, scale, faction, AI chart, groups and drop sets, and:
 - **Show model** – the body in the Model view, where you can play its animations, **Export rigged model...** as `.glb`
   for Blender and **Import edited animation...** back,
 - **Import and replace model...** – gives this game character a completely new model (the character import, set up for
-  its body type, skeleton and variation).
+  its body type, skeleton and variation),
+- **More details** – values of its row by name, saved into your project at once: **Combat and senses** (reaction
+  overrides, weak points, ammunition, maximum aggro), **Trade** (prices, bounty, inventories, liked gifts), **Talking and
+  interaction** (interactions, AI dialogue overrides, talk tree) and **Look and parts** (docked parts, buff colors). An
+  NPC shows the same page read-only: saving the NPC builds these values again from the character it behaves like.
 
 ![A game character's outfit in the appearance preview](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/appearance.png)
 

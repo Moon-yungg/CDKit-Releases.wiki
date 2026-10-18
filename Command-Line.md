@@ -60,6 +60,8 @@ cdkit-cli mods undeploy                              uninstall it: the game read
 
 ```
 cdkit-cli table iteminfo --csv items.csv                            export a table
+cdkit-cli table iteminfo --csv items.csv --members                  the same, list and struct values as <part>=<value>
+cdkit-cli table questinfo --members                                 which part of a field each value is, with value counts
 cdkit-cli table-import iteminfo items.csv --project <dir>           import your changes
 cdkit-cli row iteminfo 2200 _maxStackCount 5000 --project <dir>     set one value
 cdkit-cli row-add iteminfo --from 2200 --project <dir>              a new row as a copy

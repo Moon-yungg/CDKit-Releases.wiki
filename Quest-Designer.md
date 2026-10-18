@@ -94,7 +94,8 @@ An objective is done through its **steps** (the inspector lists them under **Don
 - The **time limit** belongs to the step; optional and the repeat condition show with **Technical details**.
 - **Map marker** – where the map and the compass point while the step runs: **none**, **at a place…** (picked on the world
   map), **where a character stands…**, or as the game data sets it. A step copied from a game objective still points at
-  its template's place – the designer warns about that.
+  its template's place – the designer warns about that. **Marker data** below it lists every part of the marker by name
+  (icon, guide text, target stages, route guidance …), for reading.
 - **Trigger area** – for "Reach the objective's area": **Pick on the world map** with a size, or **Copy from an
   objective…**.
 - A "Finish a conversation" goal offers the quest's **Conversation** keys or a new one, and **New conversation…** creates
@@ -148,7 +149,9 @@ handle of one box onto another to link them; **Delete** removes a selected link.
   every line gets its own text in all languages and the string entry the game needs. **+ Line** adds a line to the
   quest's own conversations. Editing a line of one of the game's own conversations gives it a new key of your project
   (the game would keep its own text for the old key); a notice says so. **Voice files** plays each line in every voice language; **Replace from MP3…** puts in your own
-  recording. **Export voice script…** writes all lines as a table for voice actors. **Play scene** opens a cutscene in its
+  recording. **Export voice script…** writes all lines as a table for voice actors. **Talk entry data** under a
+  conversation lists the whole entry by name for reading: its type, conditions, speakers and per line the speaker,
+  play time and pause after the line. **Play scene** opens a cutscene in its
   own tab with the actors, their animations, voices, subtitles and the game camera.
 - **Settings** – in the quest log (description, chapter, kind; main story or side quest offers to set the stages'
   priority too), **How it starts** (below), repeatable, the **quest chain** (**+ Quest before** / **+ Quest after**, with a condition per following quest and whether it starts on

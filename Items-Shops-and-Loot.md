@@ -17,7 +17,8 @@ Double-click an item to open it. The tab has:
 | **Properties** | Maximum stack, required level, type, category, tier and the switches of the item |
 | **Tags** | The item's tags |
 | **Attributes and effects** | Passive abilities and bonuses (**Add ability…**, **Choose ability…**, **Remove ability**) |
-| **Prices** | Price, currency and price modifiers (whole numbers only: a value with a decimal point, a minus sign, an exponent or out of range is marked and explained under the grid, and the last valid value is kept) |
+| **Prices** | Per row the **Currency**, **Price**, **Symbol number** and **Currency item** (whole numbers only: a value with a decimal point, a minus sign, an exponent or out of range is marked and explained under the grid, and the last valid value is kept) |
+| **More details** | What the pages above do not cover, each value named: **Equipment** (equipment type, occupied equip slots, sharpness, enchant levels, drop defaults and sockets, repair), **Icons and look** (icons, map icon, prefabs), **Use** (cooldown, bundle, inventory change) and **Capturing** (what the item can capture). Saved into your project at once. |
 | **Cover** | The inventory picture: **Replace cover…** (with cropping), **Crop cover…**, **Export as PNG…** |
 
 On the right: the cover, the internal name and the **linked assets** (the 3D model and icons) with **Open asset** and
@@ -35,12 +36,16 @@ once from a spreadsheet.
 ![A merchant's stock](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/shops.png)
 
 The **Shops** section lists every merchant (the NPC and its store); search by merchant, or by an **item** to find everyone
-who sells it. A shop tab shows the stock with icons, item key, base price, stock per purchase and the buy and sell
-factors.
+who sells it. A shop tab shows the stock with icons, item key, base price, **stock after a refill**, stock per purchase and
+the **lowest** and **highest price factor** (the game's price range for the row; earlier versions called them buy and
+sell factor).
 
 - **Add stock item…** / **Remove stock row** – written into your project at once.
-- Select a row to edit it on the right (**Stock row**): the linked item, stock per purchase, buy and sell factor – then
-  **Ctrl+S**. **Choose linked item…** swaps the item, **Edit linked item…** opens it in its own tab.
+- Select a row to edit it on the right (**Stock row**): the linked item, stock after a refill, stock per purchase, lowest
+  and highest price factor – then **Ctrl+S**. **Choose linked item…** swaps the item, **Edit linked item…** opens it in
+  its own tab. Below, **Selected stock row** lists every other value of the row by name (conditions, refill, whether it
+  can be bought or sold here, buy-back item), and under the stock the **Store** values (store type, reset day and hour,
+  stock rows, what it buys); both are saved at once while the stock row has no unsaved change.
 - **Advanced store row** and **Open NPC row** open the raw rows.
 
 **Base prices** belong to the item (Items > Prices), not to the shop.
@@ -52,6 +57,11 @@ factors.
 A **drop set** is what something hands out: a chest, an enemy, a quest reward, a gathering spot. Each row has a **reward
 type** (item, knowledge, reputation, affinity), the **target** (with a search picker), a **chance %** and a
 **minimum** / **maximum** amount. **Add drop row**, **Remove drop row**, **Ctrl+S**.
+
+Under the rows, **Roll** shows how the set draws (**Roll type**: 0 every row on its own, 2 the chances are weights of
+one draw; **Rolls**, needed slots, skip chance …) and, for the selected row, **Selected drop row** lists its other values
+by name: its conditions, enchant level, second chance and drop tag. These are saved at once, while the rows have no
+unsaved change.
 
 On the right the tab shows **who hands it out**: linked characters and NPCs, and quests that use it as a reward – each
 name is a link, **Open linked character** shows the character, **Open linked NPC** opens it in the NPC editor. The
