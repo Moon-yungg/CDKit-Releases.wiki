@@ -118,6 +118,21 @@ cdkit-cli travel-point --placed --project <dir>         the project's travel poi
 cdkit-cli travel-point --remove AbyssRuins_Her_0070 --project <dir>
 ```
 
+## Gimmick charts
+
+An interactive object of your own: a copy of a game gimmick with its own prefab and chart ([Gimmick charts](Gimmick-Charts)):
+
+```
+cdkit-cli gimmick-new switch_climb_lever_03 my_lever_01 --project <dir>     the copy and its prefab
+cdkit-cli gimmick-edit x list --project <dir>                              the project's copies with their keys
+cdkit-cli gimmick-edit <key> show --project <dir>                          its chart as the build compiles it
+cdkit-cli gimmick-edit <key> add-state Hold --end-frame 60 --project <dir>
+cdkit-cli gimmick-edit <key> branch-add Hold OnBranchEndFrame PreWait --project <dir>
+cdkit-cli gimmick-edit <key> templates --project <dir>                     the frame events a new one can copy
+cdkit-cli gimmick-edit <key> frame-add Hold 5 GimmickEvent=OnSwitchOff_FromChild --project <dir>
+cdkit-cli gimmick-remove <key> --project <dir>
+```
+
 ## Play mode
 
 ```

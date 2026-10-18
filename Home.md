@@ -18,7 +18,7 @@ adjusts to load it are recorded, so a mod can always be removed again.
 
 | Area | Guides |
 | --- | --- |
-| **World** | [World editor](World-Editor) · [Placing objects](Placing-Objects) · [Terrain](Terrain) · [Spawns](Spawns) · [Travel points](Travel-Points) · [Play mode and live preview](Play-Mode-and-Live-Preview) |
+| **World** | [World editor](World-Editor) · [Placing objects](Placing-Objects) · [Terrain](Terrain) · [Spawns](Spawns) · [Travel points](Travel-Points) · [Gimmick charts](Gimmick-Charts) · [Play mode and live preview](Play-Mode-and-Live-Preview) |
 | **Story** | [Quest designer](Quest-Designer) · [Your first quest](Your-First-Quest) · [Letters](Letters) · [Texts and translations](Texts-and-Translations) |
 | **Data** | [Items Shops and Loot](Items-Shops-and-Loot) · [Data tables](Data-Tables) · [More editors](More-Editors) (skills, knowledge) |
 | **Characters** | [Characters and NPCs](Characters-and-NPCs) · [New characters](New-Characters) · [Importing models](Importing-Models) |
