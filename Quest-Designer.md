@@ -77,6 +77,11 @@ setting, scrolled into view, focused and briefly highlighted:
 | what follows (*Starts with it: …*) | the link to that objective under **Leads to** |
 | **task settings** (with **Technical details**) | the task settings |
 
+The inspector then shows **only that part** (a step's goal or rules: only that step). The path at its top
+(*objective › part › step*) leads back: click a level, **Show the whole objective**, or press **Alt+Up**. Clicking an
+objective's card (or **Edit in the inspector** in its menu) shows the whole objective, whose parts fold with a click on
+their heading; folded parts stay folded.
+
 Clicked before the objective's details are read, the inspector shows the objective at once and jumps to the setting as
 soon as its details arrive. Without a project the inspector shows everything read-only and says why.
 
