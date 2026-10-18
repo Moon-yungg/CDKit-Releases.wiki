@@ -24,6 +24,7 @@ so they work the same on every keyboard layout; AltGr never triggers them.
 | **Ctrl+M** | World map |
 | **F1** | The wiki page for what you are doing |
 | **F5** | Game > Play here |
+| **F8** / **Shift+F8** | Next / previous problem (opens its cause) |
 | **F11** | Focus mode: the 3D view alone |
 | **F12** | Screenshot of the 3D view |
 | **Ctrl+Shift+I** | Developer tools |

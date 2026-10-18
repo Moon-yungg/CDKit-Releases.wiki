@@ -30,9 +30,10 @@ patch. Changed rows get an orange bar.
 
 - Double-click a cell, type, **Enter**.
 - **Ctrl+Z** in the tab takes the last change back.
-- Toolbar: **new row** (a typical row of the table, key suggested from your project's own range), **copy row**, **remove
-  rows**, **set the same field in all selected rows**, **paste a column** of values (e.g. from Excel) into the selected
-  rows, and **field presets** to save and apply a set of values. **Ctrl+click** / **Shift+click** selects several rows.
+- Toolbar: **new row** (+, a typical row of the table, key suggested from your project's own range) and **remove rows**
+  (bin) are buttons; the **Rows** menu beside them has *edit the selected row*, **copy row**, **set the same field in all
+  selected rows**, **paste a column** of values (e.g. from Excel) into the selected rows, and **field presets** to save
+  and apply a set of values. **Ctrl+click** / **Shift+click** selects several rows.
 - **Lists** inside a row (for example the objectives of a quest) can grow and shrink: append a copy of an element, or
   remove one.
 
@@ -46,8 +47,8 @@ would vanish from the row).
 
 Work on a table in Excel, LibreOffice or Google Sheets:
 
-1. **Project > Export table as CSV...** (or the button in the Tables section). If your project already changes the
-   table, your version is exported.
+1. **Project > Export table as CSV...** (or the button in the Tables section: it takes the table tab in front). If
+   your project already changes the table, your version is exported.
 2. Edit the file. Keep the first column (the key) and the column headers as they are.
 3. **Project > Import CSV into table...** – CDKit writes the differences into your project and shows what changed, what
    was added and what could not be taken over.

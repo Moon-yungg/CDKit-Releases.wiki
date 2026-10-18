@@ -6,7 +6,8 @@ The CDKit window has six parts, from left to right and top to bottom:
 
 1. **Menu bar** – File, Edit, View, Translation, Project, Game, Help. It is also the title bar: drag it to move the window.
 2. **Activity bar** – the column of icons on the far left. Each icon is an **area**; at its foot are Crash reports,
-   MCP server and Settings. Use **View > Workspace bar** to hide or restore this column.
+   MCP server and Settings. The column grows to fit its labels in every language (a long one wraps onto a second line;
+   the tooltip has the full name). Use **View > Workspace bar** to hide or restore this column.
 3. **Navigator** – the lists of the chosen area: game levels, quests, items, NPCs, files … with search and favourites.
 4. **Editor area** – the large middle. Everything you open becomes a **tab** here: the World, a quest, an item, a file.
 5. **Inspector** – on the right; shows and edits what you selected (a world object, a quest objective, a file).
@@ -27,6 +28,16 @@ The CDKit window has six parts, from left to right and top to bottom:
 
 Clicking the area that is already shown hides the navigator (or press **Ctrl+B**). When an area has more sections than
 fit, the rest are in the **⌄** menu next to the section tabs.
+
+Every list in the navigator has its **New** button (**+**) in the same place: right after the search field (New quest,
+New item, New NPC, New letter, Create knowledge). What a right-click offers is also in the toolbar: *Delete NPC* for the
+NPC tab in front, *Rename* and *Delete* for the selected project files, the Outliner's **…** menu (*Select all visible
+objects of this type*, *Group*, *Ungroup*, *Select group*, *Edit note*, *Lock* / *Unlock*), the Tables list's CSV export
+and import for the table tab in front, and Game files' **+** menu (*Create file / folder here*, *Import files / folder
+here*) for the selected folder. Items can be duplicated from the Items list's context menu.
+
+Rows you can drag say so in their tooltip: prefabs and placeable files go into a 3D view, any other game file drops its
+path into a text field.
 
 ## Tabs
 
@@ -91,12 +102,19 @@ The inspector shows parts that belong to your current selection, and each part c
 **Play** sits as a tab beside the inspector – see [Play mode](Play-Mode-and-Live-Preview). **View > Inspector** shows or
 hides it.
 
+While there is nothing to show (the start page, a document without a selection) the inspector steps aside and gives the
+editor area its width; it comes back with the next selection or the World. If you hide it yourself (**View > Inspector**),
+it stays hidden until you show it again.
+
 ## The bottom panel and the status bar
 
 **Ctrl+J** shows or hides the bottom panel:
 
 - **Problems** – warnings and errors from builds, conditions, imports and crash recovery. Click one to jump to its cause.
-- **Output** – the log: what CDKit did, with times.
+  The error, warning and information counts in its toolbar are switches: click one to hide or show those rows.
+  **F8** / **Shift+F8** (or the arrows in the toolbar) jump to the next / previous problem and open its cause.
+- **Output** – the log: what CDKit did, with times. Its toolbar filters the lines by text, hides or shows errors,
+  warnings and information with the same count switches, copies the shown lines and clears the log.
 - **History** – the undo steps of the tab in front. Click a step to go back to it.
 - **Search** – the results of **Ctrl+Shift+F**.
 
