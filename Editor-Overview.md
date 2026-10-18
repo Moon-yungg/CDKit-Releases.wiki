@@ -39,6 +39,19 @@ fit, the rest are in the **⌄** menu next to the section tabs.
 - **Per project.** CDKit remembers the open tabs of each project and opens them again with the project.
 - **Ctrl+Tab** / **Ctrl+Shift+Tab** switch tabs, **Ctrl+W** closes one.
 
+### Back and forward
+
+CDKit remembers which tab was in front, like a web browser. **Alt+Left** (or the mouse's back button, button 4) goes
+back to the tab shown before, **Alt+Right** (or button 5) forward again; **View > Back** / **View > Forward** and the
+command palette do the same. A tab you closed meanwhile opens again. Opening a tab after going back drops the forward
+steps.
+
+**Links between editors.** Names in accent colour are links: an item in a quest's rewards, a drop set's target, the
+characters and quests that hand out a drop set, the drop sets that hand out an item. A link opens the entry in its own
+editor (an item tab, a character, a drop set …), so you can follow a quest to its reward item and on to the drop sets
+that drop it – and come back with **Alt+Left**. A goal that names an item or a character (*Kill 5 x Wolf*, *Obtain
+an item*) has an open button next to it. **Advanced row** still opens the raw data row.
+
 ## Command palette and quick search
 
 ![The command palette](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/command-palette.png)

@@ -21,7 +21,7 @@ Double-click an item to open it. The tab has:
 | **Cover** | The inventory picture: **Replace cover…** (with cropping), **Crop cover…**, **Export as PNG…** |
 
 On the right: the cover, the internal name and the **linked assets** (the 3D model and icons) with **Open asset** and
-**Replace asset…**.
+**Replace asset…**, and **Dropped by**: the drop sets that hand the item out, each a link to its drop set tab.
 
 **Ctrl+S** saves the item into your project. Toolbar: **Duplicate as new item** and **Advanced row** (the raw data row,
 see [Data tables](Data-Tables)). In the navigator: **New item** (+) and **Import items CSV…** to change many items at
@@ -54,7 +54,9 @@ type** (item, knowledge, reputation, affinity), the **target** (with a search pi
 **minimum** / **maximum** amount. **Add drop row**, **Remove drop row**, **Ctrl+S**.
 
 On the right the tab shows **who hands it out**: linked characters and NPCs, and quests that use it as a reward – each
-with a button to open it.
+name is a link, **Open linked character** shows the character, **Open linked NPC** opens it in the NPC editor. The
+targets' names in the drop rows are links too (an item, knowledge or a character opens in its own tab). **Alt+Left**
+goes back ([Back and forward](Editor-Overview#back-and-forward)).
 
 > A drop set is often shared by many characters or chests. Changing it changes the loot of all of them. The quest
 > designer copies a shared drop set before you change a quest's reward, so other quests keep theirs.

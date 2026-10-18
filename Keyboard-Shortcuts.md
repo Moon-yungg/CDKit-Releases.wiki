@@ -14,6 +14,7 @@ so they work the same on every keyboard layout; AltGr never triggers them.
 | **Ctrl+S** / **Ctrl+Shift+S** | Save the tab in front / save all |
 | **Ctrl+W** | Close the tab (asks when it has unsaved edits) |
 | **Ctrl+Tab** / **Ctrl+Shift+Tab** | Next / previous tab |
+| **Alt+Left** / **Alt+Right**, mouse buttons 4 / 5 | Back / forward to the tab shown before (see [Navigating between tabs](Editor-Overview#back-and-forward)) |
 | **Ctrl+Z** / **Ctrl+Y** | Undo / redo in the tab in front |
 | **Ctrl+B** | Show / hide the navigator |
 | **Ctrl+J** | Show / hide the bottom panel |

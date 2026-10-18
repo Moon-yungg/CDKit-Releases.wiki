@@ -72,7 +72,7 @@ setting, scrolled into view, focused and briefly highlighted:
 | **change links** | **How "…" fits into the quest**: what comes before and after, *once done* or *together*, a condition, a delay |
 | a step's *done when …* goal | that step's goal form (pickers for the common kinds of goal, or any game event) |
 | a step's **N game rule(s)** | that step's rules, one by one |
-| **+ add a reward** | the **Add reward** dialog; an existing reward opens the reward list (quantity, chance – reputation and affinity can be negative; a set that picks one entry shows "one of these") |
+| **+ add a reward** | the **Add reward** dialog; an existing reward opens the reward list (quantity, chance – reputation and affinity can be negative; a set that picks one entry shows "one of these"; the drop set's name and the open button beside each item, knowledge or character open it in its own tab, **Alt+Left** comes back) |
 | the options (*none (required, no time limit)*) | **Options** |
 | what follows (*Starts with it: …*) | the link to that objective under **Leads to** |
 | **task settings** (with **Technical details**) | the task settings |
