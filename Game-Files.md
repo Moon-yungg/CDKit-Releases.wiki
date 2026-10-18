@@ -52,7 +52,8 @@ which other packages have it – and what your project does with it. Its buttons
 
 ## Exporting
 
-Right-click a file > **Export…**, or select several (**Ctrl/Shift+click**) and export them with their folders. Textures
+Right-click a file > **Export…**, or select several (**Ctrl/Shift+click**, **Shift+arrows**, **Ctrl+Space**,
+[Selecting several entries](Editor-Overview#selecting-several-entries)) and export them with their folders. Textures
 are exported as normal `.dds` files. **Export a path list** writes the paths of a selection into a text file.
 
 ## Changing a file

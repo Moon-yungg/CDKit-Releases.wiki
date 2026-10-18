@@ -39,6 +39,29 @@ here*) for the selected folder. Items can be duplicated from the Items list's co
 Rows you can drag say so in their tooltip: prefabs and placeable files go into a 3D view, any other game file drops its
 path into a text field.
 
+### Selecting several entries
+
+The lists of quests, items, shops, drops, knowledge, NPCs, characters, letters, AI charts and spawn rules, the Game
+files tree and the Project files tree select several entries at once:
+
+- **Ctrl+click** adds or removes an entry, **Shift+click** selects everything from the last clicked entry to this one
+  (**Ctrl+Shift+click** adds that range).
+- With the keyboard: **Shift+Up / Down** (also Page Up / Down, Home / End) extends the selection, **Ctrl+Up / Down**
+  moves the cursor without changing the selection, **Ctrl+Space** adds or removes the entry under the cursor, **Ctrl+A**
+  selects every entry shown. A plain click or arrow key selects one entry again.
+- Ctrl+click and Shift+click never open a tab; group headings and folders are not selected.
+
+With two or more selected, a bar above the list shows how many and offers what they can do together; the same actions
+are in the context menu of a selected entry:
+
+- **Add to / Remove from favorites** for all of them,
+- **Copy keys** (one per line; **Ctrl+C** does the same),
+- **Open rows in table**: their data table opens with only those rows, all selected (items, shops, drops, knowledge,
+  NPCs, characters, letters, quests); *Show all rows* in the table's toolbar shows the whole table again,
+- **Delete** (also the **Delete** key) where the list deletes: the project's NPCs, letters and the project's own quests.
+  It is one undo step: **Undo** in the message, or **Ctrl+Z** in the list, brings all of them back.
+- **Clear selection** keeps only the entry under the cursor.
+
 ## Tabs
 
 - **Single click = preview.** A single click in a navigator list opens the entry in a *preview tab* (title in italics).

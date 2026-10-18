@@ -29,6 +29,20 @@ so they work the same on every keyboard layout; AltGr never triggers them.
 | **F12** | Screenshot of the 3D view |
 | **Ctrl+Shift+I** | Developer tools |
 
+## Lists and trees
+
+| Shortcut | Action |
+| --- | --- |
+| **Up / Down**, **Page Up / Page Down**, **Home / End** | Move through the list |
+| **Right / Left** | Open a group / go into it, close it / go to its parent |
+| **Enter** (or double click) | Open the entry as a kept tab |
+| Letters | Jump to the next entry starting with them |
+| **Shift**+click, **Shift**+arrows | Select a range from the last clicked entry |
+| **Ctrl**+click, **Ctrl+Space** | Add or remove one entry |
+| **Ctrl**+arrows | Move the cursor without changing the selection |
+| **Ctrl+A** | Select every entry shown |
+| **Delete** / **Ctrl+C** | Delete / copy the keys of the selected entries |
+
 ## 3D views (World, levels, models)
 
 | Keys / mouse | Action |
