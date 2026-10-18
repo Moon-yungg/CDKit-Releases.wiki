@@ -28,6 +28,10 @@ Other editors jump straight to a row with **Advanced row** or **Table row**.
 decode the way the game reads it; a key, for example, cannot be changed) and written into your project as a small
 patch. Changed rows get an orange bar.
 
+With **View > Show differences** a table gets a **Status** column (added, modified, deleted, unchanged) and opens
+with **Changes only** switched on: just the rows your project changes. The **Changes only** button in the toolbar (or
+*Show all rows* when the project changes none) brings back every row.
+
 - Double-click a cell, type, **Enter**.
 - **Ctrl+Z** in the tab takes the last change back.
 - Toolbar: **new row** (+, a typical row of the table, key suggested from your project's own range) and **remove rows**
