@@ -83,10 +83,26 @@ its **clips**: the animation, the reference animation and the duration. With a p
 - **Export clip table…** / **Import clip table…** – edit the clips in a spreadsheet (TSV),
 - **Find package references** – every package that plays the selected clip.
 
+Above the clips, **Motion blending** lists the blending spaces the package's clips blend with (aiming, turning while
+riding ...); click one to open its **Blending** tab.
+
 Edits are pending until **Ctrl+S** writes the package into your project; **Ctrl+Z** / **Ctrl+Y** undo and redo.
 
 To give **one** character its own animations without touching the others, use step 3 of the
 [New character assistant](New-Characters#step-3--animations).
+
+## Customization and proportions
+
+Open a character's customization file (`character/binary/customization/....paccd`, the `CustomizationFile` of its
+appearance) and its **Customization** tab lists the decoration parameters by name (hair length, scar, skin glossiness
+...), each with its value, default and range. Change a value and it is written into your project at once.
+
+Open a skeleton variation (`character/binary/skeletonvariation/....pabc`, a body type's proportions) and its
+**Proportions** tab lists every bone with its segment scale and length. Pick a bone, change its **Segment scale**
+(x, y, z) or its **Length factor**, and **Apply to the bone**: the variation is written into your project with the bones
+below it moved along. Mirrored variations (some player bodies, birds, dogs) cannot be edited yet.
+
+Neither has been tried in the game yet.
 
 ## Where characters appear
 

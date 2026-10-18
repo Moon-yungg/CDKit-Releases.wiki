@@ -66,6 +66,11 @@ cdkit-cli row-add iteminfo --from 2200 --project <dir>              a new row as
 cdkit-cli text-add item <key> "Text" --lang all --project <dir>     a text in every language
 cdkit-cli import-model chair.fbx --name Chair --project <dir>
 cdkit-cli import-character knight.fbx --name Knight --project <dir>
+cdkit-cli customization <file.paccd> --set hairLength1=40 --project <dir>   a customization parameter
+cdkit-cli variation <file.pabc> --skeleton <file.pab> --bone "Bip01 L Calf" --length 1.1 --project <dir>
+                                                                     a bone's proportions in a skeleton variation
+cdkit-cli anim <clip.paa> --lod <skeleton.pab> -o clip_lod.paa      the distant-NPC copy of a clip
+cdkit-cli anim-files <file>                                          an animation side file decoded (metadata, share values ...)
 cdkit-cli letter-new Letter_Ember_Hello --title "Hello" --text letter.txt --all-langs --project <dir>
 cdkit-cli npc --internal CdkitBrann --name "Brann" --behaves-like 441 --appearance <app_xml> --project <dir>
 cdkit-cli place <level> <prefab> <x> <y> <z> --project <dir>        place a prefab

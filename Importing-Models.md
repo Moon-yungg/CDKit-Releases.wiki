@@ -70,5 +70,7 @@ import as its first step.
   game skeleton; a tree at a chosen level of detail.
 - In the Model view of a character: **Export rigged model...** (mesh, skeleton, textures and the playing motion),
   **Export skeleton animation...** and **Import edited animation...** – edit an animation in Blender and bring it back.
+  An imported or edited animation goes into the project together with its metadata file (with the new length; a game
+  clip's foot contacts kept) and the copy distant characters play, as every game animation has them.
 
 Use it to edit a game model in Blender and import it again.

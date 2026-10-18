@@ -31,8 +31,14 @@ file:
 | Levels (`.palevel`) | the level in 3D, **Tree**, **JSON** |
 | Characters' appearance (`.app_xml`) | **Appearance**: the whole outfit in 3D |
 | Particle effects (`.pae`) | **Effect**: the effect animated, its colours and timing changeable ([Effect preview](Effect-Preview)) |
-| Animations (`.paa`) | **Animation** on the skeleton, play / pause, timeline |
+| Animations (`.paa`) | **Animation** on the skeleton, play / pause, timeline; **Clip data**: the clip's metadata file (length, root motion, foot contacts) and its LOD copy |
+| Animation metadata (`.paa_metabin`) | **Clip data**: length, root motion keys, foot contacts, ranges |
 | Action charts (`.paac`) | the clip table ([Characters and NPCs](Characters-and-NPCs#action-charts)) |
+| Motion blending (`.motionblending`) | **Blending**: the skeleton, the blended animations (click to open), the parameter dimensions and examples |
+| Attack info (`.paatt`) | **Attacks**: records by type, events and the hit names |
+| AI share values (`.pashv`) | **Share values**: every value with its kind, override set and value, filterable |
+| Character customization (`.paccd`) | **Customization**: the decoration parameters by name, editable ([Characters and NPCs](Characters-and-NPCs#customization-and-proportions)) |
+| Skeleton variations (`.pabc`) | **Proportions**: each bone's segment scale and length, editable ([Characters and NPCs](Characters-and-NPCs#customization-and-proportions)) |
 | Textures | image with channels and mip levels |
 | Sounds (`.wem`, `.bnk`) | **Audio** player; a bank lists its sounds |
 | Data tables | the table ([Data tables](Data-Tables)) |
