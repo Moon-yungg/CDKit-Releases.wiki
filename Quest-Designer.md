@@ -8,12 +8,29 @@ create new quests.
 
 ## Opening a quest
 
-1. **Ctrl+3** – the **Story** area. The navigator's **Quests** section lists every quest by chapter (with a small cover),
-   your favourites first. Search by name, internal name or key.
+1. **Ctrl+3** – the **Story** area. The navigator's **Quests** section lists every quest (with a small cover), grouped as
+   its **Group by** switch says (see below). Search by name, internal name or key: the list opens every group it finds
+   something in.
 2. Click a quest to preview it, double-click to keep the tab. Several quests can be open side by side.
 3. **Ctrl+P** with `q:` finds a quest from anywhere: `q: face behind`.
 
 Without an open project the designer is read-only; a banner offers **New project…** and **Open project…**.
+
+### Group by
+
+The groups come from each quest's own data, never from its name, so a renamed quest or one of your own lands where the
+game would put it. The editor remembers your choice.
+
+| Mode | Groups |
+| --- | --- |
+| **By story** | **Main story** (by chapter) · **Side stories** · **Regions & factions** (by region, then **Forts** or the faction whose page the quest is on) · **Challenges**, **Activities & services** (shops, church, witch, trade, research, minigames, police, weather) and **Background** (schedules, animal encounters, one-time events; closed at first), each by the game's quest group · **Other** |
+| **By region** | the territory the quest takes place in, then the area |
+| **By faction** | the rows of the quest log's faction page, then the faction |
+| **By game group** | the game's own quest groups and **More quests** (the list as it was before) |
+
+A quest's region is where its stages spawn (their faction node), else where it starts; a quest without a place of its own
+(a fort's reconstruction) takes the region of the quest it follows. Your project's new quests stay on top under **New in
+the project** and also appear in their group. `cdkit-cli quests groups --stats` prints the same grouping with counts.
 
 ## The words the designer uses
 

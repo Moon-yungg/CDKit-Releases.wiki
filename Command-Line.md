@@ -20,6 +20,7 @@ cdkit-cli thumb <prefab> -o x.png         the preview picture the editor shows f
 cdkit-cli effect <path.pae>               a particle effect: emitters, --set changes, --frames PNG preview
 cdkit-cli table iteminfo --limit 20       a data table; --row <key> one row
 cdkit-cli quest 1000127                   a quest: chain, objectives, dialogue, rewards
+cdkit-cli quests groups --stats           how the quest list groups the quests (kind, chapter, region, faction), counted
 cdkit-cli skill                           skill trees, levels, costs
 cdkit-cli levels --at -10637,-3849        the place there and the level new objects go into
 cdkit-cli spawns --at -10637,-3849        who spawns there
