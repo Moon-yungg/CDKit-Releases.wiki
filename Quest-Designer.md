@@ -64,9 +64,21 @@ A folded objective shows its name and what the player has to do. Click it to unf
 reads, when it starts, for each step *done when …* and the stages it plays, the reward, options and what follows.
 
 **Every underlined word can be changed.** Click it and the **Objective** part of the inspector opens at exactly that
-setting: the texts, the goal (with pickers for the common kinds of goal, or any game event), the links to the next
-objectives (*once done* or *together*, a condition, a delay), the rewards (quantity, chance – reputation and affinity
-can be negative; a set that picks one entry shows "one of these").
+setting, scrolled into view, focused and briefly highlighted:
+
+| Click in the story | Opens |
+| --- | --- |
+| what the player reads | the **Texts**, the name field focused |
+| **change links** | **How "…" fits into the quest**: what comes before and after, *once done* or *together*, a condition, a delay |
+| a step's *done when …* goal | that step's goal form (pickers for the common kinds of goal, or any game event) |
+| a step's **N game rule(s)** | that step's rules, one by one |
+| **+ add a reward** | the **Add reward** dialog; an existing reward opens the reward list (quantity, chance – reputation and affinity can be negative; a set that picks one entry shows "one of these") |
+| the options (*none (required, no time limit)*) | **Options** |
+| what follows (*Starts with it: …*) | the link to that objective under **Leads to** |
+| **task settings** (with **Technical details**) | the task settings |
+
+Clicked before the objective's details are read, the inspector shows the objective at once and jumps to the setting as
+soon as its details arrive. Without a project the inspector shows everything read-only and says why.
 
 ### Steps, map marker and trigger area
 
