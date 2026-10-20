@@ -134,12 +134,20 @@ To give **one** character its own animations without touching the others, use st
 A package's attacks live in its attack info file (`actionchart/bin__/attackinfo/<the package's path>.paatt`), its
 projectiles in the projectile files (`actionchart/bin__/projectileinfo/*.paproj`). Their tabs:
 
-- **Attacks** – every attack with its type (attack, thrown attack, catch, catch release), key, **hit arc** (360 degrees
-  all around, 90 ahead ...) and the effects, sounds, camera shakes and hit stops it plays. Pick one to see all its
-  values; change a value and it is written into your project at once. Only the hit arc is known for sure; the meaning of
-  the other values is still open, so change them one at a time and try in game.
-- **Projectiles** – every projectile with its shot data (the third value is 9.81, like gravity, unless changed) and its
-  effects; the shot table of `projectileshotinfo.paproj` too. Shot values are changeable the same way.
+- **Attacks** – the **attack tuning** list of a weapon's or creature's attacks: for every attack where it plays (the
+  package's animations with the moment of the hit, or the projectiles that fire it), its **damage** and **stagger** (a
+  skill at a level, for example `Damage_Percent level 4` and `CC_PushLight level 1`), **hit arc** (360 degrees all
+  around, 90 ahead ...), **impulse level** and **attack names** (Slash, Kick, Arrow ...). Type in the filter to find an
+  animation, a skill or a name. Pick one to see all its fields with their meaning (hover a field) and how sure that
+  meaning is (high, medium, low): raise the **damage level** for a harder hit, choose **CC_KnockDown** as the stagger
+  skill to knock down, change the **hit material** for another hit sound and effect. Skills are chosen from a
+  searchable list, names from the game's lists; every change is written into your project at once. Fields marked low
+  are guesses: change them one at a time and try in game.
+- **Projectiles** – every projectile with its shot data by name (**speed**, **gravity**, **life time** ...) and its
+  effects; the shot table of `projectileshotinfo.paproj` too. A *selector* (type 10) picks the projectile by the
+  equipped ammunition: it lists which projectile each arrow fires. Pick a projectile to see the attacks its hit plays
+  with their damage and stagger; click one to open it (the damage of an arrow is set there, in
+  `attackinfo/projectileinfo/`). Shot values are changeable the same way.
 
 Two more tabs belong to the characters' bodies: `character/bin__/characterproxymatchingtable.pacpmt` opens on
 **Character proxies** (per skeleton the movement capsule's height, width and depth, mass, obstacle box and swim heights;

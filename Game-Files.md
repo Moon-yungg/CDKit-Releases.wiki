@@ -35,8 +35,8 @@ file:
 | Animation metadata (`.paa_metabin`) | **Clip data**: length, root motion keys, foot contacts, ranges |
 | Action charts (`.paac`) | the clip table ([Characters and NPCs](Characters-and-NPCs#action-charts)) |
 | Motion blending (`.motionblending`) | **Blending**: the skeleton, the blended animations (click to open), the parameter dimensions and examples |
-| Attack info (`.paatt`) | **Attacks**: every attack with its type, key, hit arc and effects; pick one to see and change its values ([Characters and NPCs](Characters-and-NPCs#attacks-and-projectiles)) |
-| Projectile info (`.paproj`) | **Projectiles**: every projectile with its shot data and effects, the shot table; shot values changeable |
+| Attack info (`.paatt`) | **Attacks**: the attack tuning list (where each attack plays, damage and stagger skill with level, hit arc, impulse level, attack names); pick one to change its fields ([Characters and NPCs](Characters-and-NPCs#attacks-and-projectiles)) |
+| Projectile info (`.paproj`) | **Projectiles**: every projectile with its named shot data (speed, gravity, life time), what each arrow fires, the attacks a hit plays; shot values changeable |
 | Character proxies (`characterproxymatchingtable.pacpmt`) | **Character proxies**: every skeleton's movement capsule (height, width, mass, obstacle box, swim heights), changeable |
 | Animation constraints (`.papr`) | **Constraints**: the bones driven by constraints and expressions (jiggle bones, look-at helpers), weights and expressions changeable |
 | AI share values (`.pashv`) | **Share values**: every value with its kind, override set and value, filterable |

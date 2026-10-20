@@ -91,7 +91,9 @@ cdkit-cli anim <clip.paa> --lod <skeleton.pab> -o clip_lod.paa      the distant-
 cdkit-cli anim-files <file>                                          an animation side file decoded (metadata, share values ...)
 cdkit-cli combat <file.paatt | .paproj | .papr | .pacpmt>            attacks, projectiles, constraints, character proxies
 cdkit-cli combat chart <package.paac>                                the attacks and projectiles a package plays, per clip
-cdkit-cli combat attack <file.paatt> 0 +0x2c=1.5708 --project <dir>  an attack's value (here its hit arc: 90 degrees)
+cdkit-cli combat tuning <package.paac>                               a package's attacks per clip: damage, stagger, arc, impulse
+cdkit-cli combat fields                                              the named attack and shot fields with their confidence
+cdkit-cli combat attack <file.paatt> 0 damage_level=6 arc=90 --project <dir>   an attack's fields (damage level, hit arc in degrees)
 cdkit-cli combat proxy character/model/1_pc/1_phm/phm_01.pab characterMass=90 --project <dir>   a character proxy value
 cdkit-cli letter-new Letter_Ember_Hello --title "Hello" --text letter.txt --all-langs --project <dir>
 cdkit-cli letter --choices looks                                    looks, kinds, icons, map pins, knowledge to choose
