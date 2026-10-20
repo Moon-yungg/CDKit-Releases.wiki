@@ -43,6 +43,7 @@
 
 **Tools**
 - [Search](Search)
+- [Save editor](Save-Editor)
 - [Game file integrity and rollback](Game-File-Integrity-and-Rollback)
 - [Automatic translation](Translation)
 - [AI assistants (MCP)](AI-Assistants-MCP)
