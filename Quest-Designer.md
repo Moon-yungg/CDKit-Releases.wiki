@@ -153,6 +153,13 @@ handle of one box onto another to link them; **Delete** removes a selected link.
 - **Stages** – the stages grouped by the objective that plays them. **Choose scene…** switches a stage to another of the
   game's scenes; the scene's location and spawn area fly the World tab there; **+ Stage** copies a stage template (on a
   container objective it goes to its first step); **Remove stage** takes one out again.
+  A stage you copied shows its **Stage chart**: the states its scene runs (the start state marked), what each state
+  waits for before it moves on, and the calls it makes on entering, while it runs and on leaving (camera, letter box,
+  fades, guide texts, triggers ...). Change a call's values in place; **Add state…** adds a state (a copy of the open
+  one, without its branches and calls), **Add branch…** lets a state go to another one when a button is pressed
+  (*KeyGuidePanel* / *UiCommonB2* by default), **Add call…** adds a call on entering, while it runs or on leaving;
+  branches and calls are removed with their delete buttons. The scene copy is saved into your project. Not tried in
+  the game yet.
 - **Dialogue** – every spoken line, filterable by speaker, with **文A** per line. **New conversation…** creates a whole
   conversation for a step: **Completes the step**, **Who speaks** (a unique character), **Opening line** and **Then** –
   every line gets its own text in all languages and the string entry the game needs. **+ Line** adds a line to the
@@ -246,7 +253,8 @@ by step – also steps already saved. Covers and voice files are written into th
 
 ## Limits
 
-- Scenes (cutscenes) themselves cannot be edited; a stage can point to another existing scene.
+- Scenes (cutscenes) themselves cannot be edited; a stage can point to another existing scene. Of a copied stage's
+  chart, the values of its calls can be changed and calls removed; new states, branches or calls cannot be added yet.
 - New dialogue lines have no voice until you add one with **Replace from MP3…**; the game keeps its own recordings for
   its own lines.
 - Changing a shared cover image changes it for every quest that uses it – use **Own cover image…** instead.

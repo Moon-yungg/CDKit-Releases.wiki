@@ -14,8 +14,21 @@ else steps back, and the right side shows its description, every level with its 
 unlocks. Skills linked to nothing in this tree are gathered under **Other skills**. **Game layout** switches to the
 positions the game itself uses. Search a skill by name, internal name or key; the star marks favourites.
 
-The skill trees are for looking things up: **This skill in the skill table** and **Its knowledge** open the rows where
-values can be changed (see [Data tables](Data-Tables)).
+**This skill in the skill table** and **Its knowledge** open the rows in the tables (see [Data tables](Data-Tables)).
+
+With a project open, the skill's values can be changed right below its description (press **Enter** after each):
+
+- **Skill** – cooldown, maximum level;
+- **Resource use** – what using it costs (stamina, energy ...);
+- **Effects** – the values of what it does (**Show values**; named where the game names them);
+- **Level cost** – the items each level costs (abyss artifacts);
+- **In the tree** – where its box stands (*x,y* in the big character trees, *column,row* in the grid trees) and which
+  skill its line comes from.
+
+**New skill…** (a skill chosen) adds a skill of your own: a copy of the chosen one with its levels, costs and effects,
+your internal name, name and description (in every language), and a box in this tree beside it, its line coming from the
+skill you give (or from where the copied one's comes from). Every change is one step you can undo. Not tried in the game
+yet.
 
 ## Knowledge
 
@@ -42,7 +55,18 @@ and fog of the world-entry scene. Each slot shows whether it uses the game's own
 
 ## Audio
 
-Open a sound or voice file (`.wem`, `.bnk`) in [Game files](Game-Files) to play it – a sound bank lists the sounds inside.
+Open a sound or voice file (`.wem`, `.bnk`) in [Game files](Game-Files) to play it. A sound bank shows its **object
+tree**: **Events** with the actions they run (Play, Stop, Set state ...) and the containers, music and sounds they play,
+down to each **Media** entry; then the bank's **Busses**, the **States and switches** it uses, objects no event of the
+bank reaches and the rest (attenuations, effects). Names come from the game's sound listings; containers and sounds
+have no names in the game, they show their id. Select a media entry, a sound or a music track to play it (streamed
+media play from their own file).
+
+With a project open, **Replace sound** (the icon next to Stop) asks for an audio file (WAV, MP3, M4A, WMA, or a ready
+`.wem`) and puts it in place of the selected media: it is encoded to PTADPCM at the original's sample rate and
+channels, and the project gets its own copy of the bank. Music tracks keep their timing, so a longer file is cut
+where the original ended. A looping sound gets a warning: the game has no looping PTADPCM sound of its own, so try it
+in game. Replacements have not been tried in game yet.
 In the quest designer, **Dialogue > Voice files** plays every line in every voice language and **Replace from MP3…** puts
 in your own recording.
 

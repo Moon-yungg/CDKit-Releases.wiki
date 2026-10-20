@@ -16,12 +16,15 @@ top – **Character import** and **New character** – and the sections **NPCs**
 Start with **New character…** – the [New character assistant](New-Characters) walks you through model, role, animations
 and place – or **New NPC**. Every NPC opens in its own tab; several can be open side by side.
 
-An NPC needs a look. On **General > Appearance** there are three ways:
+An NPC needs a look. On **General > Appearance** there are four ways:
 
 - **Look like a game character…** – pick any character of the game (with its outfit picture): the NPC wears its
   appearance, skeleton and variation; nothing is imported, and it moves with the game's animations. The Model list then
   shows **Looks like <name>**.
 - **Game appearance…** – any outfit (`.app_xml`) of the game, put on the body of a character that wears it.
+- **Create or edit appearance…** – put a look together yourself: a body template (race, age, body type), face or
+  head, hair and any number of clothing pieces, previewed as a whole outfit in 3D. **Edit skin tint…** and **Edit face
+  and eye materials…** open the chosen body's or face's materials. Saving is one step you can undo.
 - A **character model** you imported into the project (**Character import**, or the New character assistant).
 
 | Page | What you set |
@@ -31,13 +34,35 @@ An NPC needs a look. On **General > Appearance** there are three ways:
 | **Reactions** | How it notices and reacts to the player – also the whole reaction table |
 | **Faction** | Its faction, whom it is hostile to, and which groups it belongs to |
 | **Loot** | What it drops (item, chance, minimum, maximum) and which weapons it carries – rows open in the inspector's **Loot** part |
-| **AI** | Its behaviour tree (to look at) |
+| **AI** | Its behaviour tree, and with a project its values: see [The AI](#the-ai) below |
 
 **Ctrl+S** saves the NPC into the project. **Delete NPC…** removes it together with its texts and loot.
 
 > An NPC the player should **talk to in a quest** must behave like a **unique** character (a merchant, a quest giver):
 > CDKit takes the *unique* setting from that character, and the game only offers quest conversations with unique
 > characters. The tab warns when the chosen one is not unique. See [Your first quest](Your-First-Quest).
+
+## The AI
+
+The **AI** page shows the AI chart the NPC's behaviour runs: the handlers that react to events (detected, hit, sequencer
+...), the packages and their states. Open a package to see its lines: *IF ... THEN*, *GOTO* another package, *FLOW*
+into one and back. Hover a line for what its checks and actions do; **(?)** marks one whose meaning is still uncertain.
+
+With a project open, click a line to edit it:
+
+- its **values** – the numbers, names and switches of the checks and actions it uses (a distance, a chance, the AI value
+  it compares, the package and state a GOTO leads to, the animation state an AI state plays). Type a new value and press
+  **Enter**. A value other lines share gets its own copy for this line, so the others keep theirs;
+- **Copy line** and **Paste below** – put a copy of any line (with its own checks and actions) below the chosen line,
+  in the same or another handler;
+- **Remove line**.
+
+Each change is one step you can undo. The chart is shared: a change applies to **every character that runs it**, not
+only to this NPC.
+
+**Own copy of this AI** (a saved NPC, with a project open) gives this NPC a copy of the chart for itself: from then on
+the page shows the copy, and every change applies to this NPC only. Saving the NPC again keeps its own AI; Undo takes
+the copy back. Each copy makes the mod larger (about 1 MB for the human chart). Not tried in the game yet.
 
 ## Characters
 
@@ -86,14 +111,40 @@ its **clips**: the animation, the reference animation and the duration. With a p
 - **Replace path prefix…** – point many clips to another folder at once,
 - **Export clip table…** / **Import clip table…** – edit the clips in a spreadsheet (TSV),
 - **Find package references** – every package that plays the selected clip.
+- **States** – switch to the package's states: each with the clip it plays and its transitions (to which state it can
+  go). Choose a state, then **Add state…** makes a copy of it that plays an animation of your own (name, animation,
+  duration), **Add transition…** lets it go to another state (by name), and the bin icon removes a transition. An AI
+  chart plays a state by its name (see [The AI](#the-ai)). Not tried in the game yet.
 
 Above the clips, **Motion blending** lists the blending spaces the package's clips blend with (aiming, turning while
-riding ...); click one to open its **Blending** tab.
+riding ...); click one to open its **Blending** tab. When the selected clip deals a hit or fires something,
+**Attacks and projectiles** lists those moments ("Attack at 0.33 s"); click one to open the attack or projectile it
+plays, already selected.
 
 Edits are pending until **Ctrl+S** writes the package into your project; **Ctrl+Z** / **Ctrl+Y** undo and redo.
 
 To give **one** character its own animations without touching the others, use step 3 of the
 [New character assistant](New-Characters#step-3--animations).
+
+## Attacks and projectiles
+
+A package's attacks live in its attack info file (`actionchart/bin__/attackinfo/<the package's path>.paatt`), its
+projectiles in the projectile files (`actionchart/bin__/projectileinfo/*.paproj`). Their tabs:
+
+- **Attacks** – every attack with its type (attack, thrown attack, catch, catch release), key, **hit arc** (360 degrees
+  all around, 90 ahead ...) and the effects, sounds, camera shakes and hit stops it plays. Pick one to see all its
+  values; change a value and it is written into your project at once. Only the hit arc is known for sure; the meaning of
+  the other values is still open, so change them one at a time and try in game.
+- **Projectiles** – every projectile with its shot data (the third value is 9.81, like gravity, unless changed) and its
+  effects; the shot table of `projectileshotinfo.paproj` too. Shot values are changeable the same way.
+
+Two more tabs belong to the characters' bodies: `character/bin__/characterproxymatchingtable.pacpmt` opens on
+**Character proxies** (per skeleton the movement capsule's height, width and depth, mass, obstacle box and swim heights;
+pick one to change its values), and a character's animation constraints (`.papr`, beside its skeleton) open on
+**Constraints** (the bones that follow others: jiggle bones, look-at helpers, twist bones with expressions; change a
+target's weight or an expression).
+
+Nothing of this has been tried in the game yet.
 
 ## Customization and proportions
 

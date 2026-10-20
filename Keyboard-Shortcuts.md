@@ -78,7 +78,7 @@ so they work the same on every keyboard layout; AltGr never triggers them.
 | **T** | Terrain |
 | **K** | Collision |
 | **N** | Nav voxels (where characters can walk) |
-| **B** | Level bounds |
+| **B** | Levels (the level areas' outlines) |
 | **L** | Surroundings (in level tabs) |
 | **X** | Textures |
 | **V** | Ground cover (grass and small objects) |

@@ -26,7 +26,7 @@ file:
 
 | File | Views |
 | --- | --- |
-| Models (`.pam`, `.pamlod`, `.pac`, `.pat`) | **Model** (3D, with size, vertices, triangles, parts), **Edit model**, **Collision** |
+| Models (`.pam`, `.pamlod`, `.pac`, `.pat`) | **Model** (3D, with size, vertices, triangles, parts; trees sway, **Wind** turns it off; **Cloth** on cloaks, armour, flags and ropes: the cloth simulation's particles - pinned ones red - their links and the collision shapes), **Edit model**, **Collision** |
 | Prefabs | 3D and **Structure** (the prefab's parts) |
 | Levels (`.palevel`) | the level in 3D, **Tree**, **JSON** |
 | Characters' appearance (`.app_xml`) | **Appearance**: the whole outfit in 3D |
@@ -35,15 +35,20 @@ file:
 | Animation metadata (`.paa_metabin`) | **Clip data**: length, root motion keys, foot contacts, ranges |
 | Action charts (`.paac`) | the clip table ([Characters and NPCs](Characters-and-NPCs#action-charts)) |
 | Motion blending (`.motionblending`) | **Blending**: the skeleton, the blended animations (click to open), the parameter dimensions and examples |
-| Attack info (`.paatt`) | **Attacks**: records by type, events and the hit names |
+| Attack info (`.paatt`) | **Attacks**: every attack with its type, key, hit arc and effects; pick one to see and change its values ([Characters and NPCs](Characters-and-NPCs#attacks-and-projectiles)) |
+| Projectile info (`.paproj`) | **Projectiles**: every projectile with its shot data and effects, the shot table; shot values changeable |
+| Character proxies (`characterproxymatchingtable.pacpmt`) | **Character proxies**: every skeleton's movement capsule (height, width, mass, obstacle box, swim heights), changeable |
+| Animation constraints (`.papr`) | **Constraints**: the bones driven by constraints and expressions (jiggle bones, look-at helpers), weights and expressions changeable |
 | AI share values (`.pashv`) | **Share values**: every value with its kind, override set and value, filterable |
 | Character customization (`.paccd`) | **Customization**: the decoration parameters by name, editable ([Characters and NPCs](Characters-and-NPCs#customization-and-proportions)) |
 | Skeleton variations (`.pabc`) | **Proportions**: each bone's segment scale and length, editable ([Characters and NPCs](Characters-and-NPCs#customization-and-proportions)) |
+| Shaders (`.padxil`) | **Contents**: the render pass and pipeline the shader belongs to, its stage, inputs and outputs, resources; **Disassembly**: its compiled code ([Shaders](#shaders)) |
 | Textures | image with channels and mip levels |
-| Sounds (`.wem`, `.bnk`) | **Audio** player; a bank lists its sounds |
+| Sounds (`.wem`, `.bnk`) | **Audio** player; a bank shows its events, containers and media, each playable and replaceable ([More editors](More-Editors#audio)) |
 | Data tables | the table ([Data tables](Data-Tables)) |
 | String files (`.paloc`) | **Strings** ([Texts](Texts-and-Translations)) |
 | Structured data | **Tree** and **JSON**, **Text** for text files |
+| Far-distance trees (`.pampg`), tree impostors (`.imp`, `.impostor`), effect flip-books (`.seqmt`), splines (`.spline`, `.spline2d`), sound bank lists (`.pasound`), root signatures (`.pars`) and other small game formats | **Contents**: what the file holds in plain words |
 | Everything | **Hex** (raw bytes) |
 
 The inspector's **File info** shows size, stored size, compression, encryption, which package the file comes from,
@@ -80,6 +85,37 @@ are exported as normal `.dds` files. **Export a path list** writes the paths of 
 - **Collision** (a `.pam` or `.hkx`): the collision pieces over the model; **Generate collision** decomposes the model
   anew (resolution, number of pieces, concavity); move, rotate and scale single pieces.
 - **File > Compare game and project models...** shows the game's model and your project's side by side.
+- **Shaders of a material**: in the **Model** panel the code button beside a part lists the compiled shaders its
+  material draws with, per render pass and stage, with how many variants agree with the material's settings (for
+  example **AlphaTest**); a click opens the shader.
+
+## Shaders
+
+The game's shaders are the `.padxil` files under `shadercache__/d3d12/windows` (about 77,000, compiled ahead of time;
+there is no shader source in the game). Opening one shows what it is for: the render pass (for example
+`GBufferBindlessTerrainRenderPass`), the pipeline, the shader file and function it was compiled from, its switches
+(permutation), its inputs and outputs and the resources it reads. The **Disassembly** tab shows its compiled code
+as Microsoft's shader compiler prints it. Shaders are read-only in CDKit: changing one is not supported.
+
+## Contents
+
+**Contents** reads out the small game formats that have no editor of their own: which tree models a level's
+far-distance view places and where, the frame grid of an effect flip-book, the events and banks of a sound bank list,
+the points of a spline, and so on. Two of them can be changed there (a project must be open):
+
+- **Far trees** (`leveldata/.../proxylod/<level>.pampg`): enter a world X / Z and a radius, then **Remove**. The trees
+  the game draws in the distance around that spot are taken out of this level's far view – useful when you cleared an
+  area of vegetation and the trees would still show from afar. Your project gets its own copy of the file.
+- **Flip-book grid** (`effect/texture/<texture>.seqmt`): when you replace a flip-book texture with one that has a
+  different number of cells, enter its columns and rows and **Apply grid**; every frame then covers its whole cell.
+
+Neither has been tried in the game yet.
+
+A spline file (`.spline`, `.spline2d`) also draws its curves above the text: an effect path in 3D (drag to turn it),
+a curve preset flat.
+
+To take the far trees out of every level around a spot at once, use the World view's **Far trees** layer
+([World editor](World-Editor)).
 
 ## Hex
 

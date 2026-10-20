@@ -24,7 +24,7 @@ character or a group (one of its characters at random). **Character groups** hav
 used.
 
 Every change is **written into your project at once** – a message says *Saved* and offers **Undo**; **Ctrl+Z** in the tab
-works too.
+works too, **Ctrl+Y** (or Redo in the toolbar) does the change again, and the **History** tab lists every change.
 
 ## Where they spawn
 
@@ -34,6 +34,9 @@ character. Click one to see its details in the inspector's **Spawn** part, with:
 - **Fly there** – the World tab moves to it,
 - **Put another character here…** – a placed NPC becomes another character, for example one you created with the
   [New character assistant](New-Characters). This is how your own NPCs get a place in the world.
+- **Daily routine** – for an NPC with a daily routine, the times of its stops and how long it stays at each can be
+  changed right in the routine table (Enter saves into the project). The routine keeps the game's order: a stop
+  cannot start before the previous one. Not tried in the game yet.
 
 ## Spawns in the views
 

@@ -21,10 +21,24 @@ cdkit-cli effect <path.pae>               a particle effect: emitters, --set cha
 cdkit-cli table iteminfo --limit 20       a data table; --row <key> one row
 cdkit-cli quest 1000127                   a quest: chain, objectives, dialogue, rewards
 cdkit-cli quests groups --stats           how the quest list groups the quests (kind, chapter, region, faction), counted
-cdkit-cli skill                           skill trees, levels, costs
+cdkit-cli skill                           skill trees, levels, costs (--project: with your own)
 cdkit-cli levels --at -10637,-3849        the place there and the level new objects go into
 cdkit-cli spawns --at -10637,-3849        who spawns there
+cdkit-cli schedule <name>                 an NPC's daily routine: who stands where and when (--check: every schedule)
+cdkit-cli schedule <name> set <entry> <node> time 09:30 --project <dir>   change a stop (time, stay, type, pos, character)
+cdkit-cli pastage <name> [--json]         a stage chart: its states, branches and function calls (--check: every chart)
 cdkit-cli verify                          read-only self test against your game
+cdkit-cli formats <path>                  a small game format read out (.pampg, .imp, .seqmt, .pasound, .spline ...)
+cdkit-cli formats pampg-clear <level .pampg> --at x,z --radius 50 --project <dir>   far trees around a spot out
+cdkit-cli formats far-trees --at x,z [--radius 25]                                 the far trees of every level around a spot
+cdkit-cli formats far-trees-clear --at x,z --radius 25 --project <dir>             ... taken out of all of them
+cdkit-cli formats seqmt-grid <.seqmt> --size 8x8 --project <dir>                     a flip-book table for a new grid
+cdkit-cli shader 3455b3f4 --disasm        a compiled shader: what it belongs to, inputs / outputs, resources, its code
+cdkit-cli shader --material Standard      the compiled shaders a material draws with
+cdkit-cli pac <path.pac> --cloth          a character mesh's cloth simulation, collision shapes and how its vertices follow
+cdkit-cli pbd <path.pbd>                  the cloth data of a flag, tent or rope mesh
+cdkit-cli bnk ui_start_loading_start --hierarchy   a sound bank (path, file or one of its events): events, containers, media
+cdkit-cli bnk replace <bank> <media id> new.wav --project D:\Mods\EmberHollow   one sound replaced in the project's bank
 cdkit-cli game-check                      the game files CDKit's installs changed, after a game update
 cdkit-cli game-check --repair reinstall   put the mods back (--repair remove: take them out); writes the game folder
 ```
@@ -67,19 +81,51 @@ cdkit-cli row iteminfo 2200 _maxStackCount 5000 --project <dir>     set one valu
 cdkit-cli row-add iteminfo --from 2200 --project <dir>              a new row as a copy
 cdkit-cli text-add item <key> "Text" --lang all --project <dir>     a text in every language
 cdkit-cli import-model chair.fbx --name Chair --project <dir>
+cdkit-cli pac <path.pac> --glb out.glb                                 a character piece as rigged glTF
+cdkit-cli pac <path.pac> --import edited.glb --project <dir>          the edited piece back into the game file
 cdkit-cli import-character knight.fbx --name Knight --project <dir>
 cdkit-cli customization <file.paccd> --set hairLength1=40 --project <dir>   a customization parameter
 cdkit-cli variation <file.pabc> --skeleton <file.pab> --bone "Bip01 L Calf" --length 1.1 --project <dir>
                                                                      a bone's proportions in a skeleton variation
 cdkit-cli anim <clip.paa> --lod <skeleton.pab> -o clip_lod.paa      the distant-NPC copy of a clip
 cdkit-cli anim-files <file>                                          an animation side file decoded (metadata, share values ...)
+cdkit-cli combat <file.paatt | .paproj | .papr | .pacpmt>            attacks, projectiles, constraints, character proxies
+cdkit-cli combat chart <package.paac>                                the attacks and projectiles a package plays, per clip
+cdkit-cli combat attack <file.paatt> 0 +0x2c=1.5708 --project <dir>  an attack's value (here its hit arc: 90 degrees)
+cdkit-cli combat proxy character/model/1_pc/1_phm/phm_01.pab characterMass=90 --project <dir>   a character proxy value
 cdkit-cli letter-new Letter_Ember_Hello --title "Hello" --text letter.txt --all-langs --project <dir>
+cdkit-cli letter --choices looks                                    looks, kinds, icons, map pins, knowledge to choose
+cdkit-cli letter-new Book_Ember_Diary --title "Diary" --text p1.txt --page2 p2.txt --look 1000336 --kind 1004393 \
+    --icon-file icon.png --knowledge new --page-pictures "-,page2.png" --all-langs --project <dir>
+                                                                    an own book: look, kind, own icon, knowledge, page pictures
 cdkit-cli npc --internal CdkitBrann --name "Brann" --behaves-like 441 --appearance <app_xml> --project <dir>
 cdkit-cli place <level> <prefab> <x> <y> <z> --project <dir>        place a prefab
 cdkit-cli place <level> tree/<name>.pat <x> <y> <z> --project <dir>  place a tree (the game's own kind)
 cdkit-cli level-flags <level> --min-range 1 -o <file>               a level's streaming switches: --proxy 0 (no far
                                                                      shell), --min-range 1 (load only within 10 m),
                                                                      --loadable 0 (never, unless a phase switches it on)
+```
+
+## AI, action charts, stage charts, skills
+
+```
+cdkit-cli ai --chart 1944803973 --depth 5 --ids                     a chart with the ids of its lines
+cdkit-cli ai fields 8#1267                                          a line's values, numbered
+cdkit-cli ai set 8#1267 2 false --project <dir>                     one value (a shared one gets its own copy)
+cdkit-cli ai add-item 5066 1267 --at 2 --project <dir>              a copy of a line into a handler
+cdkit-cli ai remove-item 5066 2 --project <dir>
+cdkit-cli ai own-chart <character key> --project <dir>              the character's own copy of its AI (edits change it alone)
+cdkit-cli ai copy-chart 2709163838 --as MyGuard_AI --project <dir>  a chart copied under a new name (its key is printed)
+cdkit-cli action-chart basic_upper_interactive                      a package's states, clips and transitions
+cdkit-cli action-chart <package> add-state my_wave --like <state> --clip <animation> --duration 3 --project <dir>
+cdkit-cli action-chart <package> add-transition <from> my_wave --project <dir>
+cdkit-cli pastage <chart> add-state MY_STATE --project <dir>        a stage chart state (a copy of the first)
+cdkit-cli pastage <chart> add-branch MY_STATE PLAY_0 --ui KeyGuidePanel,UiCommonB2 --project <dir>
+cdkit-cli pastage <chart> add-call MY_STATE functions_48 LetterBox --project <dir>
+cdkit-cli skill-edit 10156 --tree 50                                a skill's values, costs and node, numbered
+cdkit-cli skill-edit 10156 set 0 1500 --project <dir>               one of them
+cdkit-cli skill-edit 10156 cost 2 3 --project <dir>                 level 2 costs 3
+cdkit-cli skill-new 50 --like 10156 --name MyStab --text "My Stab" --parent 10274 --x 900 --y 260 --project <dir>
 ```
 
 ## Quests
@@ -92,6 +138,8 @@ cdkit-cli quest-new <template quest> --name Quest_Ember_Road --title "The Ember 
 cdkit-cli quest-edit <quest> objective-new "Talk to Brann" 16 --project <dir>
 cdkit-cli quest-edit <quest> reward-add <objective> item 1 50 100 --chance 50 --project <dir>
 cdkit-cli quest-edit <quest> line-add <first line key> "A new line." --project <dir>
+cdkit-cli quest-edit <quest> chart <stage> --project <dir>                          a copied stage's chart (states, calls)
+cdkit-cli quest-edit <quest> chart <stage> set <path> <value> --project <dir>       change one value of it
 cdkit-cli quest-giver quest.json --project <dir>        a complete quest with its quest giver (the assistant's JSON)
 cdkit-cli quest-check                                   the designer's checks on every quest
 cdkit-cli quest-door --list                             the game's lockable doors

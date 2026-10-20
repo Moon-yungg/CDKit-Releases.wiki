@@ -13,7 +13,7 @@ The import window shows a live preview of every level of detail and lets you cho
 
 | Option | Meaning |
 | --- | --- |
-| **Behavior** | **Static object** (`.pam` / `.prefab`) for normal objects, **Native tree** (`.pat`) for trees that sway in the wind – with **Simulate wind** in the preview |
+| **Behavior** | **Static object** (`.pam` / `.prefab`) for normal objects, **Native tree** (`.pat`) for trees that sway in the wind – with **Simulate wind** in the preview; how far each branch and leaf card moves is worked out from your model's shape |
 | **Up axis** | X, Y or Z is up – turn it if your model lies on its side |
 | **Engine material**, **Alpha handling** | The game material per material of your model, and how transparency is handled (opaque, alpha test, translucent) |
 | **Textures** | Which of the model's maps are taken over, and the texture quality (Fast / Balanced / High) |
@@ -67,10 +67,13 @@ import as its first step.
 ## Exporting models
 
 - **Project > Export model...** (with a model file open): OBJ; a character `.pac` also as a **rigged glTF** (`.glb`) on its
-  game skeleton; a tree at a chosen level of detail.
+  game skeleton; a tree at a chosen level of detail. Armour, cloaks, saddles and bags export rigged as well.
 - In the Model view of a character: **Export rigged model...** (mesh, skeleton, textures and the playing motion),
   **Export skeleton animation...** and **Import edited animation...** – edit an animation in Blender and bring it back.
+  An edited model also goes back into armour, cloaks and heads: their cloth and face data stay as in the game file
+  (the cloth simulation does not follow a changed shape).
   An imported or edited animation goes into the project together with its metadata file (with the new length; a game
   clip's foot contacts kept) and the copy distant characters play, as every game animation has them.
 
-Use it to edit a game model in Blender and import it again.
+Use it to edit a game model in Blender and import it again. An edited cloak or other cloth piece keeps the game's cloth
+simulation: its new vertices are attached to the simulation as the game's own are (not tried in the game yet).

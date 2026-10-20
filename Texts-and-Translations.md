@@ -13,7 +13,7 @@ Every text of the game – item names, dialogue, menus, tutorials – is stored 
 3. **Compare with** another language: a second text column appears beside it (here: German).
 4. **Search** finds keys and texts in both languages – type a word you saw in the game.
 5. Click a row; edit the text in the box below and save it with **Save text** (**Ctrl+Enter**). It is written into your
-   project at once; **Ctrl+Z** in the tab undoes it.
+   project at once; **Ctrl+Z** in the tab undoes it, **Ctrl+Y** redoes it, and the **History** tab lists every change.
 
 More in the tab's toolbar:
 

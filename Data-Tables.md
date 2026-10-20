@@ -46,7 +46,8 @@ with **Changes only** switched on: just the rows your project changes. The **Cha
 - **Lists** inside a row (for example the objectives of a quest) can grow and shrink: append a copy of an element, or
   remove one.
 
-Every action is one undo step; if one value fails, nothing of the action is kept.
+Every action is one undo step (**Ctrl+Z**, **Ctrl+Y** or the toolbar's Undo / Redo; the **History** tab names each one);
+if one value fails, nothing of the action is kept.
 
 Some values are refused with a message instead of being changed: a negative number in a field that only holds positive
 ones, a text with a NUL character, and an empty text where the game would then read the row differently (the field

@@ -101,6 +101,7 @@ cells**. You can change both:
 | **Camera bookmarks** | Save and recall views |
 | **Phase** | Shows places in another state of the story (e.g. before or after a quest); *Back to the default everywhere* |
 | **Focus** | Only the level of the selection can be clicked; everything around it is shown as grey ghosts |
+| **New area** | A place or an interior of your own around the centre of the view – see [Level areas](#level-areas) |
 | **Live preview** | Mirrors your new objects into the running game – [Live preview](Play-Mode-and-Live-Preview#live-preview) |
 | **Tools** | Gizmo, [Terraforming, Texture painting, Vegetation](Terrain), NPC routes, Roads |
 | **Layers** | What the view draws (below) |
@@ -118,19 +119,54 @@ cells**. You can change both:
 | Roads | | the road graph |
 | Collision | K | what is solid |
 | Nav voxels | N | where characters can walk |
-| Level bounds | B | the boxes and name plates of the levels |
+| Levels | B | the outlines of the nearest level areas on the ground, coloured by group; an interior's or dungeon's box drawn whole – see [Level areas](#level-areas) |
+| Level groups | | which groups the Levels layer outlines (by default cells, places, dungeons and interiors) |
+| What would the game load here? | | the levels the game would load with the player at the centre of the view (green) and those it shows only as a far shell (grey) |
+| Surroundings | L | in a level tab: the neighbouring levels around it |
 | Textures | X | off: every part in its material's plain colour |
 | Ground cover | V | grass and small objects near the camera |
+| Far trees | | the trees, bushes and crops the game draws far away (its far-distance view) within 500 m: a box around the nearest, a line up the others – see below |
+| Wind | | trees sway in the wind (from the game's tree files; their shadows stay still) |
 | Show NPC routes | | the routes characters walk |
 | Mini map | M | the world map in the corner of the view, following the camera – see below |
 | Show compass, FPS | | overlays |
 
-**The mini map** shows the game's world map around the camera, north up, with the camera as a dot and its view cone; the header names the place you are over (towns, areas – not sectors). **Drag** it to look around without moving the camera, the **wheel** zooms (around the cursor once dragged), a **click** moves the camera there. After dragging, the **centre button** in its corner brings it back to the camera. With *View > Show differences* it also outlines the levels your project changes; with an object selected, that object's level.
+**The mini map** shows the game's world map around the camera, north up, with the camera as a dot and its view cone; the header names the place you are over (towns, areas – not sectors). **Drag** it to look around without moving the camera, the **wheel** zooms (around the cursor once dragged), a **click** moves the camera there. After dragging, the **centre button** in its corner brings it back to the camera. It outlines one level, dashed: the selected object's, else the one new objects go into; with *View > Show differences* also the levels your project changes, in green.
+
+**Far trees** shows what the game puts in the distance instead of the real vegetation: each level's far view
+places stand-in trees (impostors) of its own, which stay when you clear the real trees of an area. With the layer on,
+right-click the ground > **Remove far trees here** and pick a radius (10 to 100 m): those stand-ins are taken out of the
+far views of all levels there, and your project gets its own copies of those files (**Ctrl+Z** or the message's
+**Undo** puts them back). Not tried in the game yet. The same from the [command line](Command-Line):
+`cdkit-cli formats far-trees --at x,z` lists them, `formats far-trees-clear --at x,z --radius m --project <dir>` removes
+them.
 
 **View > Rendering** has the quality settings: anti-aliasing, visual quality and *Game tone*, texture detail, shadows,
 local lights, time of day, brightness and the graphics card. Lower them if the view is slow – or when the game is running
 at the same time; CDKit also steps down by itself when graphics memory runs low (the status bar says *Graphics memory
 low*).
+
+## Level areas
+
+The game's world is made of about 22,600 levels. CDKit sorts each into one of eight groups with a plain name: **Ground
+grid** (the 256 m sector squares), **Detail cell** (their smaller cells), **Named place** (towns, areas), **Dungeon**,
+**Interior**, **Story variant** (a place in another state of the story), **Gameplay layer** and **Container**. The view
+draws no level boxes by default; the selected object's level (or the focused one) is always outlined on the ground.
+
+- The **Levels** layer (**B**) outlines the areas around the camera, each group in its own colour; **Layers > Level
+  groups** chooses the groups.
+- **Layers > What would the game load here?** shows what the game would load with the player standing at the centre of
+  the view: green for the levels it loads, grey for those it shows only as a far shell.
+- The inspector's **Level area** part explains the selected object's level, or a level you click by its name plate:
+  what it is, its parent levels, from how far the game loads it, in which story stages, what it holds, whether your
+  project changes it and whether objects lie outside its box. **Fit area to its objects** fits the box exactly around
+  them (one undo step); **Open in its own tab** opens the level alone.
+- When you save, every changed level's box grows around its objects, so the game loads them where they stand. A game
+  level's box never becomes smaller than the game's own (unless you fit it by hand); a big jump in its loading range is
+  reported in the **Output** and **Problems** panels.
+- **New area** (toolbar) makes a level of your own around the centre of the view: a **place** (you type its name) or an
+  **interior** of the sector cell there, with width, depth and height. It becomes the focus: what you place next goes
+  into it. Dungeons and story variants cannot be made yet. Not tried in the game yet.
 
 ## NPC routes and roads
 

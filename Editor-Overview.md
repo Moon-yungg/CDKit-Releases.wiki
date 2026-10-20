@@ -180,7 +180,8 @@ There is no auto save: the crash recovery below protects your unsaved work inste
 ## Undo
 
 **Ctrl+Z** / **Ctrl+Y** undo and redo **in the tab in front**: every tab has its own history (the world, a quest, a
-table, a model …). The **History** tab of the bottom panel lists the steps. Text fields keep their own undo while you
+table, a model, an action chart, the spawns, the General page …). The **History** tab of the bottom panel lists the
+steps by name – click one to jump back (or forward) to it. Text fields keep their own undo while you
 type in them.
 
 ## Crash recovery
