@@ -43,6 +43,7 @@ file:
 | Character customization (`.paccd`) | **Customization**: the decoration parameters by name, editable ([Characters and NPCs](Characters-and-NPCs#customization-and-proportions)) |
 | Skeleton variations (`.pabc`) | **Proportions**: each bone's segment scale and length, editable ([Characters and NPCs](Characters-and-NPCs#customization-and-proportions)) |
 | Shaders (`.padxil`) | **Contents**: the render pass and pipeline the shader belongs to, its stage, inputs and outputs, resources; **Disassembly**: its compiled code ([Shaders](#shaders)) |
+| Game XML: fracture settings (`_fractureconfig.xml`), sockets (`.sockets.xml`), animation sets (`.animset.xml`), physics flags (`.hkt.xml`), material instances (`.pami`, `.pac_xml`), materials (`.material`), skinned decals (`.mi`), customization (`.paccd_xml`), cloth parameters, UI atlases | **Data**: what the file holds in plain words; fracture settings, sockets, animation sets and material values editable ([Sockets, breakable models, materials](#sockets-breakable-models-and-material-parameters)) |
 | Textures | image with channels and mip levels |
 | Sounds (`.wem`, `.bnk`) | **Audio** player; a bank shows its events, containers and media, each playable and replaceable ([More editors](More-Editors#audio)) |
 | Data tables | the table ([Data tables](Data-Tables)) |
@@ -88,6 +89,27 @@ are exported as normal `.dds` files. **Export a path list** writes the paths of 
 - **Shaders of a material**: in the **Model** panel the code button beside a part lists the compiled shaders its
   material draws with, per render pass and stage, with how many variants agree with the material's settings (for
   example **AlphaTest**); a click opens the shader.
+
+## Sockets, breakable models and material parameters
+
+The **Model** panel shows more of a model than its geometry:
+
+- **Sockets**: the named points other things attach to (weapons in the hand, items on the back, effect trails). The
+  **Sockets** toggle draws them on the skeleton as small axes (x red, y green, z blue), moving with the animation.
+  Below **Sockets** in the side pane, pick a socket to change its name, parent bone, position and rotation, add a copy
+  under a new name or remove it. The changes go into your project's copy of the socket file.
+- **Breakable**: a mesh that breaks in the game comes with a broken copy (`_breakable.pam`) and the settings the
+  fracture tool cut it with (`_fractureconfig.xml`). The section shows them per mesh node: fracture type (wood,
+  concrete, metal, glass, tree), smallest debris size, split into parts, do not break, no collision and more. The game
+  breaks the precomputed copy, so a change here shows in the game only once the copy is made again; CDKit does not
+  make it yet.
+- **Material parameters**: the settings button beside a part lists its material's parameters by name with value,
+  type, default and range (the description from the game's material file in the tooltip), also the ones left at their
+  default. Typing a value saves it into the project's `.pami` / `.pac_xml`.
+
+The **Animation** tab of a clip and a chosen clip in an action chart list the **Animation sets** it belongs to: an
+attachment (a tail, a cloak, a weapon part) plays its own clip while its parent plays this one. Open an
+`.animset.xml` to change those pairs, its suffix and default clip on its **Data** tab.
 
 ## Shaders
 

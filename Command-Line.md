@@ -35,6 +35,9 @@ cdkit-cli formats far-trees-clear --at x,z --radius 25 --project <dir>          
 cdkit-cli formats seqmt-grid <.seqmt> --size 8x8 --project <dir>                     a flip-book table for a new grid
 cdkit-cli shader 3455b3f4 --disasm        a compiled shader: what it belongs to, inputs / outputs, resources, its code
 cdkit-cli shader --material Standard      the compiled shaders a material draws with
+cdkit-cli xml <path>                      a game XML file read out (fracture settings, sockets, animation set, materials ...)
+cdkit-cli xml socket <file> set RHand_Socket --at 0,0.05,0 --project D:\Mods\EmberHollow   a socket moved
+cdkit-cli xml material <path.pami> <part> _tintColor "1 0.5 0.5" --project <dir>   a material value of a model part
 cdkit-cli pac <path.pac> --cloth          a character mesh's cloth simulation, collision shapes and how its vertices follow
 cdkit-cli pbd <path.pbd>                  the cloth data of a flag, tent or rope mesh
 cdkit-cli bnk ui_start_loading_start --hierarchy   a sound bank (path, file or one of its events): events, containers, media
