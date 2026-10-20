@@ -28,7 +28,9 @@ cdkit-cli schedule <name>                 an NPC's daily routine: who stands whe
 cdkit-cli schedule <name> set <entry> <node> time 09:30 --project <dir>   change a stop (time, stay, type, pos, character)
 cdkit-cli pastage <name> [--json]         a stage chart: its states, branches and function calls (--check: every chart)
 cdkit-cli verify                          read-only self test against your game
-cdkit-cli formats <path>                  a small game format read out (.pampg, .imp, .seqmt, .pasound, .spline ...)
+cdkit-cli formats <path>                  a small game format read out (.pampg, .imp, .seqmt, .pasound, .spline, .staticinfomisc ...)
+cdkit-cli pathc <texture>                 a texture's entry in the texture header list (size, format, mips, block sizes)
+cdkit-cli texture encode pic.png out.dds --like <game texture>   a picture as a DDS in that texture's size and format (BC1-BC7, BC6H)
 cdkit-cli formats pampg-clear <level .pampg> --at x,z --radius 50 --project <dir>   far trees around a spot out
 cdkit-cli formats far-trees --at x,z [--radius 25]                                 the far trees of every level around a spot
 cdkit-cli formats far-trees-clear --at x,z --radius 25 --project <dir>             ... taken out of all of them
