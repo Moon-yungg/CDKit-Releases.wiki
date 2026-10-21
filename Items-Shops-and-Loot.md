@@ -39,17 +39,24 @@ once from a spreadsheet.
 The **Shops** section lists every merchant (the NPC and its store); search by merchant, or by an **item** to find everyone
 who sells it. A shop tab shows the stock with icons, item key, base price, **stock after a refill**, stock per purchase and
 the **lowest** and **highest price factor** (the game's price range for the row; earlier versions called them buy and
-sell factor).
+sell factor) and the **Shop price**: the item's price in the store's currency times the factor, rounded up (a range when
+the two factors differ; trade stores price in Camp Funds, the others in Copper).
 
 - **Add stock item…** / **Remove stock row** – written into your project at once.
 - Select a row to edit it on the right (**Stock row**): the linked item, stock after a refill, stock per purchase, lowest
-  and highest price factor – then **Ctrl+S**. **Choose linked item…** swaps the item, **Edit linked item…** opens it in
+  and highest price factor and **Price in this shop** (type a price and press Enter: both factors are set to it) – then
+  **Ctrl+S**. **Choose linked item…** swaps the item, **Edit linked item…** opens it in
   its own tab. Below, **Selected stock row** lists every other value of the row by name (conditions, refill, whether it
   can be bought or sold here, buy-back item), and under the stock the **Store** values (store type, reset day and hour,
   stock rows, what it buys); both are saved at once while the stock row has no unsaved change.
 - **Advanced store row** and **Open NPC row** open the raw rows.
 
 **Base prices** belong to the item (Items > Prices), not to the shop.
+
+**When a price shows in game:** the game picks each row's price between the two factors when the store resets (at
+midnight every *reset day* in-game days, shown in the banner) and keeps it in your save. In a save that already exists, a
+changed factor, or a row you added, shows its new price only after that reset; until then an added row sells at the
+item's base price. Wait or sleep past midnight in game and open the shop again.
 
 ## Loot (drops)
 
