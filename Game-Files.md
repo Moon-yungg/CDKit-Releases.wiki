@@ -83,8 +83,18 @@ are exported as normal `.dds` files. **Export a path list** writes the paths of 
   **G** (**X/Y/Z** lock an axis), paint vertex colour, sculpt, smooth, delete, recompute normals, simplify, generate
   levels of detail, take over an OBJ as a new mesh, and change colour, texture and visibility per material. **Save**
   writes the model into your project.
-- **Collision** (a `.pam` or `.hkx`): the collision pieces over the model; **Generate collision** decomposes the model
-  anew (resolution, number of pieces, concavity); move, rotate and scale single pieces.
+- **Collision** (a `.pam` or `.hkx`): the collision over the model, each part with its shape type (convex, box,
+  cylinder, capsule, triangle mesh, ...) and its **Surface** (what the game plays and shows when something touches it:
+  stone, wood, ice, cloth, ... or any number). **Generate collision** builds a new one from the model: **Automatic**
+  (what the game would use: one hull for solid shapes, the exact triangle mesh for large or open ones such as floors,
+  walls and stairs, convex pieces for the rest), **One convex hull**, **Convex pieces** (resolution, number of pieces,
+  concavity) or **Exact triangle mesh**; move, rotate and scale single pieces. A surface change alone is saved into the
+  file as it is, nothing else in it changes.
+- **Physics files** (characters, vehicles and ragdolls, `character/bin__/havokphysics`) open in the same tab with their
+  bodies, materials and joints: set a body's motion (static, keyframed, dynamic), material, mass, damping, gravity and
+  switches (does not collide, trigger events, bounces, soft contacts, back faces), and a material's friction, static
+  friction and bounciness (restitution). The game's own per-body settings from the `.hkt.xml` beside the file
+  (BlockWallUp, IsPhantom, UseFreeClimb, ...) are shown with them. Their shapes cannot be regenerated.
 - **File > Compare game and project models...** shows the game's model and your project's side by side.
 - **Shaders of a material**: in the **Model** panel the code button beside a part lists the compiled shaders its
   material draws with, per render pass and stage, with how many variants agree with the material's settings (for
