@@ -57,7 +57,7 @@ A line `navigation = 0` in the project's `project.cdkit` skips the NPC navigatio
 empty whole regions, where it would take hours).
 
 `project install` / `uninstall` are the game-native install into the game folder. The load order (the editor's
-**Install current mod**) is `cdkit-cli mods`; it writes nothing into the game folder:
+**Install current mod**) is `cdkit-cli mods`; it stores mod packages and deployment files in `bin64\CDKit` beside the ASI:
 
 ```
 cdkit-cli mods                                       the load order and whether it is installed

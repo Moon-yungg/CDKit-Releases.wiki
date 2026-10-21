@@ -49,8 +49,8 @@ appear in **Problems** (**Ctrl+J**) with a link to the cause.
 
 1. **Close Crimson Desert.**
 2. **Project > Install current mod**: your project goes to the top of the load order and the load order is installed –
-   CDKit builds all enabled mods together into its own folder and installs or updates `cdkit.asi` in `bin64`. You need
-   an ASI loader in `bin64` (for example Ultimate ASI Loader) so the game loads `cdkit.asi`.
+   CDKit builds all enabled mods together into `bin64\CDKit` beside `cdkit.asi`, and installs or updates `cdkit.asi` in
+   `bin64`. You need an ASI loader in `bin64` (for example Ultimate ASI Loader) so the game loads `cdkit.asi`.
 3. Start the game.
 
 **Project > Manage installed mods** shows the load order:

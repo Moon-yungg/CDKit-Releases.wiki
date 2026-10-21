@@ -11,13 +11,14 @@ Crimson Desert reads its data from **packages** (pack groups `0000`, `0001`, …
 A CDKit mod is **one more package** (`0.pamt` + `0.paz`) entered at the **top** of that list. The game then finds your
 version of a file first.
 
-### The load order (default): nothing in the game folder changes
+### The load order (default): game pack files stay unchanged
 
 **Install current mod** and **Manage installed mods** work with a **load order**: your projects and `.cdpkg` packages,
-highest priority first. Installing it builds all enabled mods together into **one** package in CDKit's own folder (not
-in the game folder). The small `cdkit.asi` runtime in `bin64` (loaded by an ASI loader) shows the game, when it starts,
-a package list with that package on top and the texture headers and level index entries it needs – it reads the
-game's current files each time and writes nothing into the game folder.
+highest priority first. Installing it builds all enabled mods together into **one** package in `bin64\CDKit`, beside
+`cdkit.asi`. The small runtime in `bin64` (loaded by an ASI loader) shows the game, when it starts, a package list with
+that package on top and the texture headers and level index entries it needs – it reads the game's current files each
+time and leaves the game's pack files unchanged. Imported `.cdpkg` files and the load order are kept in this same
+`CDKit` folder. Older app-data mod deployments and imported packages are copied here the first time CDKit manages them.
 
 - **Several mods at once:** where two mods change different things of the same file (two rows of one table, two
   objects of one level), both changes are kept. Where they change the *same* thing, the higher entry wins; **Check
@@ -27,8 +28,9 @@ game's current files each time and writes nothing into the game folder.
 - Generated files (world map, navigation, prefab and level indexes, gimmick charts, animations, start screens) are made
   once for all mods together.
 - Mods of other mod managers (DMM) keep working; where both change the same file, CDKit's load order wins.
-- Steam's **Verify integrity of game files** and game updates leave your mods alone (only `cdkit.asi` and the ASI loader
-  are in the game folder). **Uninstall mods** takes the load order out; the game then reads only its own files.
+- Steam's **Verify integrity of game files** and game updates leave your mods alone (`cdkit.asi`, the ASI loader and
+  `bin64\CDKit` are alongside the game). **Uninstall mods** takes the load order out; the game then reads only its own
+  files.
 
 ### Game-native install (Project > Game-native package tools)
 
