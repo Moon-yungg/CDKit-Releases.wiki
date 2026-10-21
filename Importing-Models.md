@@ -76,4 +76,5 @@ import as its first step.
   clip's foot contacts kept) and the copy distant characters play, as every game animation has them.
 
 Use it to edit a game model in Blender and import it again. An edited cloak or other cloth piece keeps the game's cloth
-simulation: its new vertices are attached to the simulation as the game's own are (not tried in the game yet).
+simulation: its new vertices are attached to the simulation as the game's own are - hair, beards and chains to the
+strand of the part they belong to (not tried in the game yet).

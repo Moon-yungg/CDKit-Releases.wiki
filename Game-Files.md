@@ -26,7 +26,7 @@ file:
 
 | File | Views |
 | --- | --- |
-| Models (`.pam`, `.pamlod`, `.pac`, `.pat`) | **Model** (3D, with size, vertices, triangles, parts; trees sway, **Wind** turns it off; **Cloth** on cloaks, armour, flags and ropes: the cloth simulation's particles - pinned ones red - their links and the collision shapes), **Edit model**, **Collision** |
+| Models (`.pam`, `.pamlod`, `.pac`, `.pat`) | **Model** (3D, with size, vertices, triangles, parts; trees sway, **Wind** turns it off; **Cloth** on cloaks, armour, flags and ropes: the cloth simulation's particles - pinned ones red - their links and the collision shapes; the **Cloth simulation** section shows and changes the simulation material's values), **Edit model**, **Collision** |
 | Prefabs | 3D and **Structure** (the prefab's parts) |
 | Levels (`.palevel`) | the level in 3D, **Tree**, **JSON** |
 | Characters' appearance (`.app_xml`) | **Appearance**: the whole outfit in 3D |

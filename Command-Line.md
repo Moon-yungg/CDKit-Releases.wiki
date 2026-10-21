@@ -108,9 +108,12 @@ cdkit-cli anim-files <file>                                          an animatio
 cdkit-cli combat <file.paatt | .paproj | .papr | .pacpmt>            attacks, projectiles, constraints, character proxies
 cdkit-cli combat chart <package.paac>                                the attacks and projectiles a package plays, per clip
 cdkit-cli combat tuning <package.paac>                               a package's attacks per clip: damage, stagger, arc, impulse
-cdkit-cli combat fields                                              the named attack and shot fields with their confidence
+cdkit-cli combat fields                                              the named attack, projectile, effect slot and shot fields with their confidence
+cdkit-cli combat projectile <file.paproj> 0xdc2ac826 collision_radius=0.3 start.delay=0.1 --project <dir>   a projectile's fields and effect slots
 cdkit-cli combat attack <file.paatt> 0 damage_level=6 arc=90 --project <dir>   an attack's fields (damage level, hit arc in degrees)
 cdkit-cli combat proxy character/model/1_pc/1_phm/phm_01.pab characterMass=90 --project <dir>   a character proxy value
+cdkit-cli xml character/descriptors/pbd/material/armor/cloak.xml        a cloth simulation material's values with defaults and meaning
+cdkit-cli xml cloth character/descriptors/pbd/material/armor/cloak.xml Gravity=-20 --project <dir>   change them (every model with that material)
 cdkit-cli letter-new Letter_Ember_Hello --title "Hello" --text letter.txt --all-langs --project <dir>
 cdkit-cli letter --choices looks                                    looks, kinds, icons, map pins, knowledge to choose
 cdkit-cli letter-new Book_Ember_Diary --title "Diary" --text p1.txt --page2 p2.txt --look 1000336 --kind 1004393 \

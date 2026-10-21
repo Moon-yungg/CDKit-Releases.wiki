@@ -143,13 +143,17 @@ projectiles in the projectile files (`actionchart/bin__/projectileinfo/*.paproj`
   animation, a skill or a name. Pick one to see all its fields with their meaning (hover a field) and how sure that
   meaning is (high, medium, low): raise the **damage level** for a harder hit, choose **CC_KnockDown** as the stagger
   skill to knock down, change the **hit material** for another hit sound and effect. Skills are chosen from a
-  searchable list, names from the game's lists; every change is written into your project at once. Fields marked low
-  are guesses: change them one at a time and try in game.
+  searchable list, names from the game's lists; every change is written into your project at once. Every value of a
+  record has a name (for example **hit bone** and **hit socket**, picked from the file's own lists, and a thrown
+  attack's **throw distance**); fields marked low are guesses: change them one at a time and try in game.
 - **Projectiles** – every projectile with its shot data by name (**speed**, **gravity**, **life time** ...) and its
   effects; the shot table of `projectileshotinfo.paproj` too. A *selector* (type 10) picks the projectile by the
   equipped ammunition: it lists which projectile each arrow fires. Pick a projectile to see the attacks its hit plays
   with their damage and stagger; click one to open it (the damage of an arrow is set there, in
-  `attackinfo/projectileinfo/`). Shot values are changeable the same way.
+  `attackinfo/projectileinfo/`). Shot values are changeable the same way. Each projectile also shows its kind (arrow-like
+  shot, guided shot, laser, wave, repeated, attached to a character ...) and its values: **hit radius** and hit box,
+  flight and start sound, the ammunition item; below them its **effect slots** (start, flight, trail, hit, landing ...)
+  with their effect and delay. Pick a slot to change its effect, offset, rotation, scale, colour or opacity.
 
 Two more tabs belong to the characters' bodies: `character/bin__/characterproxymatchingtable.pacpmt` opens on
 **Character proxies** (per skeleton the movement capsule's height, width and depth, mass, obstacle box and swim heights;
