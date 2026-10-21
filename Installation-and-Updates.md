@@ -32,8 +32,9 @@ Then the **setup** opens: language and appearance, the game folder, and your fir
 `bin64\CrimsonDesert.exe` (usually `...\steamapps\common\Crimson Desert`). You can change it any time in
 **Settings > Game folder** – **Apply now** takes effect without a restart.
 
-> CDKit only **reads** the game folder until you install a mod. Installing writes your mod as an extra package and adds
-> one entry to the game's package list – see [How mods work](How-Mods-Work).
+> CDKit never changes the game's own files. Installed mods are kept by CDKit and shown to the game when it starts (the
+> `cdkit.asi` runtime in `bin64`), so Steam's file check and game updates leave them alone – see
+> [How mods work](How-Mods-Work).
 
 ## Updates
 
