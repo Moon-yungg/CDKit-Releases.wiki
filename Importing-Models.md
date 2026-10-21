@@ -16,7 +16,7 @@ The import window shows a live preview of every level of detail and lets you cho
 | **Behavior** | **Static object** (`.pam` / `.prefab`) for normal objects, **Native tree** (`.pat`) for trees that sway in the wind – with **Simulate wind** in the preview; how far each branch and leaf card moves is worked out from your model's shape |
 | **Up axis** | X, Y or Z is up – turn it if your model lies on its side |
 | **Engine material**, **Alpha handling** | The game material per material of your model, and how transparency is handled (opaque, alpha test, translucent) |
-| **Textures** | Which of the model's maps are taken over, and the texture quality (Fast / Balanced / High) |
+| **Textures** | Which of the model's maps are taken over, the texture quality (Fast / Balanced / High) and the **Base-color texture format**: BC1 / BC3 (smaller) or BC7 (sharper color gradients and alpha edges; the same size as BC3, twice BC1's) |
 | **Static model LODs** | Simpler versions for far distances, with their triangle counts |
 | **Collision** | Makes the object solid so players cannot walk through it |
 
@@ -76,4 +76,5 @@ import as its first step.
   clip's foot contacts kept) and the copy distant characters play, as every game animation has them.
 
 Use it to edit a game model in Blender and import it again. An edited cloak or other cloth piece keeps the game's cloth
-simulation: its new vertices are attached to the simulation as the game's own are (not tried in the game yet).
+simulation: its new vertices are attached to the simulation as the game's own are - hair, beards and chains to the
+strand of the part they belong to (not tried in the game yet).

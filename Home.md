@@ -23,13 +23,14 @@ adjusts to load it are recorded, so a mod can always be removed again.
 | **Data** | [Items Shops and Loot](Items-Shops-and-Loot) · [Data tables](Data-Tables) · [More editors](More-Editors) (skills, knowledge) |
 | **Characters** | [Characters and NPCs](Characters-and-NPCs) · [New characters](New-Characters) · [Importing models](Importing-Models) |
 | **Assets** | [Game files](Game-Files) · [Effect preview](Effect-Preview) · [Virtual drive](Virtual-Drive) |
-| **Project** | [Projects and version control](Projects-and-Version-Control) · [Building and installing](Building-and-Installing) |
+| **Project** | [Projects and version control](Projects-and-Version-Control) · [Building and installing](Building-and-Installing) · [Sharing and combining mods](Sharing-and-Combining-Mods) |
 
 ## Background and tools
 
 - [How mods work](How-Mods-Work) – what CDKit writes, what survives a game update, what is confirmed in the game
 - [Save editor](Save-Editor) – edit a save game: quests, items, equipment, pets, mercenaries, skills and more
 - [Game file integrity and rollback](Game-File-Integrity-and-Rollback) – check and repair the game files, roll back a game update
+- [Game updates](Game-Updates) – what a new game version changed, for CDKit and for your projects
 - [Keyboard shortcuts](Keyboard-Shortcuts) – every shortcut on one page
 - [Automatic translation](Translation) – translate visible file names and table text
 - [AI assistants (MCP)](AI-Assistants-MCP) – let an AI assistant operate CDKit for you

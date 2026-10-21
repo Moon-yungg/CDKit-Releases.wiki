@@ -71,6 +71,10 @@ are in the context menu of a selected entry:
 - **Several side by side.** Drag a tab to the edge of the editor area to split it, e.g. two quests or an item next to
   its shop.
 - **Per project.** CDKit remembers the open tabs of each project and opens them again with the project.
+- **Side panels can be resized.** Drag the line beside a side panel (an item's or NPC's side panel, a model's info, the
+  character import's settings, the world map's places) or focus it and use the arrow keys. The width is kept.
+- **Views stay as you left them.** After a restart, a table keeps its sort and column widths, a quest or NPC opens on
+  the page you used last, and the Outliner keeps its filter (per project), sort and *Favorites only* switch.
 - **Ctrl+Tab** / **Ctrl+Shift+Tab** switch tabs, **Ctrl+W** closes one.
 
 ### Back and forward
@@ -91,7 +95,10 @@ an item*) has an open button next to it. **Advanced row** still opens the raw da
 ![The command palette](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/command-palette.png)
 
 - **Command palette** – **Ctrl+K** (or **Ctrl+Shift+P**): every menu command, area, panel and settings section, with its
-  shortcut. Type a few letters, press **Enter**. The commands you used last come first.
+  shortcut. Type a few letters, press **Enter**. The commands you used last come first, also after a restart. Each area
+  adds its own: **New quest…**, **New letter**, **New item…**, **Duplicate as new item**, **Create knowledge…**,
+  **New NPC**, and **Go to quest… / item… / NPC… / level… / prefab… / game file…**, **Open table…**, which open the quick
+  search with the matching prefix.
 - **Quick search** – **Ctrl+P**: one search box for game files, project files, quests, items, NPCs, prefabs, levels and
   places. Narrow it down with a prefix:
 
@@ -103,7 +110,8 @@ an item*) has an open button next to it. **Advanced row** still opens the raw da
 | `@` | places – `@hernand` flies the world camera there |
 | `>` | commands (the command palette) |
 
-You can also paste a game path (with quotes or backslashes) – Enter opens the file.
+You can also paste a game path (with quotes or backslashes) – Enter opens the file. With nothing typed (or only a
+prefix), the quick search lists the results you opened last, kept across restarts.
 
 ![Quick search](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quick-search.png)
 
@@ -172,6 +180,10 @@ CDKit never writes into your project behind your back:
   adding a table row or editing a [data table](Data-Tables) cell, adding or removing shop rows, changing spawn rules,
   placing a letter, creating knowledge, terrain tiles on the world map, Git staging and commits. A small message
   ("Saved") appears, usually with **Undo**.
+- **Deleting does not ask first**: deleting or renaming a project file, deleting an NPC or a letter, editing a prefab's
+  structure and replacing a linked prefab happen at once, and the message that follows has **Undo**. **Ctrl+Z** takes it
+  back too – in the list it came from (Project files, NPCs, Letters) or the prefab's tab. Deleting a quest does not ask
+  either, but it is a pending quest edit like any other.
 - **The quest designer** keeps one set of pending edits for all quests (they can touch several quests at once); saving
   any quest tab saves them all.
 
@@ -183,6 +195,10 @@ There is no auto save: the crash recovery below protects your unsaved work inste
 table, a model, an action chart, the spawns, the General page …). The **History** tab of the bottom panel lists the
 steps by name – click one to jump back (or forward) to it. Text fields keep their own undo while you
 type in them.
+
+Actions written into the project at once (a deleted file, NPC or letter, a prefab edit) are undone in the section or
+tab they were made in, and only while their files are unchanged: if something else changed them since, CDKit says so
+and leaves the files alone. Opening another project ends these undo steps.
 
 ## Crash recovery
 

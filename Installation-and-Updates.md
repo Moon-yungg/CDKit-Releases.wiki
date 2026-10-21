@@ -18,7 +18,8 @@
    - **Not** into the game folder: Steam's file check deletes unknown files there.
    - Not into `C:\Program Files`: CDKit keeps its settings next to `CDkit.exe` and updates itself in that folder, so the
      folder must be writable.
-3. Start **`CDkit.exe`**.
+3. Start **`CDkit.exe`**. On the first start Windows may show "Windows protected your PC": click **More info** and
+   **Run anyway**.
 
 On the very first start CDKit asks you to accept its **license**: CDKit is free and may be shared unchanged; it may not
 be sold or shared in changed versions. What you make with CDKit belongs to you, and what you do with it is up to you.
@@ -31,8 +32,9 @@ Then the **setup** opens: language and appearance, the game folder, and your fir
 `bin64\CrimsonDesert.exe` (usually `...\steamapps\common\Crimson Desert`). You can change it any time in
 **Settings > Game folder** – **Apply now** takes effect without a restart.
 
-> CDKit only **reads** the game folder until you install a mod. Installing writes your mod as an extra package and adds
-> one entry to the game's package list – see [How mods work](How-Mods-Work).
+> CDKit never changes the game's own files. Installed mods are kept by CDKit and shown to the game when it starts (the
+> `cdkit.asi` runtime in `bin64`), so Steam's file check and game updates leave them alone – see
+> [How mods work](How-Mods-Work).
 
 ## Updates
 
@@ -48,7 +50,8 @@ To update:
 2. Click **Restart now**. If anything is unsaved, CDKit asks first (Save all / Discard all / Cancel).
 3. CDKit closes, replaces its files and starts again – done.
 
-If something goes wrong while the files are replaced, CDKit puts the old files back and starts the old version.
+If something goes wrong while the files are replaced, CDKit puts the old files back, starts the old version and tells
+you in **Settings > Updates**.
 
 - **Check by hand:** **Help > Check for updates**, or **Check now** in **Settings > Updates**.
 - **Turn automatic checks off:** untick **Look for updates automatically** in **Settings > Updates**.
@@ -58,6 +61,8 @@ If something goes wrong while the files are replaced, CDKit puts the old files b
 - *CDKit cannot write to its own folder* – it is installed in a protected folder. Move it to a folder of your own, or
   unpack the zip from the release page over the old version yourself.
 - *The update server could not be reached* – check your internet connection; CDKit tries again later.
+- *The last update could not be installed; CDKit kept the previous version* – a file of CDKit was in use (for example by
+  a virus scanner). Try again, or unpack the zip from the release page over your installation.
 - You can always download `CDKit.zip` from the release page and unpack it over your installation.
 
 ## Editions

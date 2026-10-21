@@ -39,8 +39,10 @@ it:
 
 - `meta\0.papgt`, the package list: your mod's entry. CDKit keeps a backup of the list in `%LOCALAPPDATA%\CDKit\backups`
   on every change.
-- `meta\0.pathc`, the texture header list: only for replaced textures that need other values. The game's values are kept
-  in `<game>\<your group>\pathc_restore.txt` (and the unchanged file once as `0.pathc.clean` in the backups folder).
+- `meta\0.pathc`, the texture header list: entries for your own textures, and new values for replaced textures that
+  have another size, format or mip count or do not fit the game's compressed blocks. What the game had (or that an
+  entry was added) is kept in `<game>\<your group>\pathc_restore.txt`, and uninstall puts the list back exactly as it
+  was (the unchanged file is also kept once as `0.pathc.clean` in the backups folder).
 - A base package's index (for example `0015\0.pamt`): only when your project changes a sector root level. One letter of
   the name of the game's copy is changed so the game loads your copy instead of both
   ([Sector levels](World-Editor#sector-levels)); the original letter is kept in `<game>\<your group>\pamt_restore.txt`.
@@ -56,6 +58,9 @@ replace the package list or a base package index on its own. CDKit checks this e
 the game files no longer match what it installed, it lists what is wrong and offers **Reinstall mods** (put them back as
 installed) or **Remove mods** (take them out and restore the game's files). Until then the game may not load all of its
 files. Quit the game first. `cdkit-cli game-check` does the same from the command line.
+
+Whether CDKit still reads the new version's files correctly, and which of your projects use files the update changed,
+is a separate check: [Game updates](Game-Updates).
 
 ## Changes, not copies
 
@@ -80,7 +85,8 @@ half.
 - **Animations per character**: your character's own clips get their own copy of the action charts, other characters
   keep theirs.
 - **Start screens**: your clips, images and music in the formats the game needs.
-- **Textures** that do not fit the game's compressed blocks are shipped uncompressed and registered accordingly.
+- **Textures**: your own textures are stored compressed like the game's and get their own entry in the texture header
+  list; textures that do not fit the game's compressed blocks are shipped uncompressed and registered accordingly.
 
 ## New rows and their keys
 
@@ -111,7 +117,7 @@ on its own.
 
 ## Known limits
 
-- Textures must keep the size, mip count and format of the original.
+- Own texture entries and replacements of another size or format are not tried in the game yet.
 - Scenes (cutscenes) cannot be edited, only swapped for other existing scenes.
 - A conversation can complete a quest step but never start a quest.
 - Play mode and live preview need the World Builder plugin; live preview cannot move the game's own objects.

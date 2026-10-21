@@ -36,7 +36,9 @@ An NPC needs a look. On **General > Appearance** there are four ways:
 | **Loot** | What it drops (item, chance, minimum, maximum) and which weapons it carries – rows open in the inspector's **Loot** part |
 | **AI** | Its behaviour tree, and with a project its values: see [The AI](#the-ai) below |
 
-**Ctrl+S** saves the NPC into the project. **Delete NPC…** removes it together with its texts and loot.
+**Ctrl+S** saves the NPC into the project. **Delete NPC** (in the tab or by right-clicking it in the NPCs list) removes
+it together with its texts and loot; **Undo** in the message that follows, or **Ctrl+Z** in the NPCs list, brings it
+back.
 
 > An NPC the player should **talk to in a quest** must behave like a **unique** character (a merchant, a quest giver):
 > CDKit takes the *unique* setting from that character, and the game only offers quest conversations with unique
@@ -81,8 +83,10 @@ variation, scale, faction, AI chart, groups and drop sets, and:
   its body type, skeleton and variation),
 - **More details** – values of its row by name, saved into your project at once: **Combat and senses** (reaction
   overrides, weak points, ammunition, maximum aggro), **Trade** (prices, bounty, inventories, liked gifts), **Talking and
-  interaction** (interactions, AI dialogue overrides, talk tree) and **Look and parts** (docked parts, buff colors). An
-  NPC shows the same page read-only: saving the NPC builds these values again from the character it behaves like.
+  interaction** (interactions, AI dialogue overrides, talk tree) and **Look and parts** (docked parts, docked part events,
+  buff colors). A value inside a condition or another typed object is named with its type (a condition's item, a
+  reaction override's own and target condition). An NPC shows the same page read-only: saving the NPC builds these
+  values again from the character it behaves like.
 
 ![A game character's outfit in the appearance preview](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/appearance.png)
 
@@ -97,7 +101,8 @@ Equipment items and NPC clothing prefabs, with pictures (chips **Equipment** and
 - **Structure & Edit** – the prefab's parts: remove, duplicate, add a model part or a child prefab,
 - **3D Models** – the meshes it uses.
 
-Prefab changes are written into the project at once.
+Prefab changes are written into the project at once, each with **Undo** in its message; **Ctrl+Z** / **Ctrl+Y** in the
+clothing tab undo and redo them.
 
 ## Action charts
 
@@ -131,12 +136,24 @@ To give **one** character its own animations without touching the others, use st
 A package's attacks live in its attack info file (`actionchart/bin__/attackinfo/<the package's path>.paatt`), its
 projectiles in the projectile files (`actionchart/bin__/projectileinfo/*.paproj`). Their tabs:
 
-- **Attacks** – every attack with its type (attack, thrown attack, catch, catch release), key, **hit arc** (360 degrees
-  all around, 90 ahead ...) and the effects, sounds, camera shakes and hit stops it plays. Pick one to see all its
-  values; change a value and it is written into your project at once. Only the hit arc is known for sure; the meaning of
-  the other values is still open, so change them one at a time and try in game.
-- **Projectiles** – every projectile with its shot data (the third value is 9.81, like gravity, unless changed) and its
-  effects; the shot table of `projectileshotinfo.paproj` too. Shot values are changeable the same way.
+- **Attacks** – the **attack tuning** list of a weapon's or creature's attacks: for every attack where it plays (the
+  package's animations with the moment of the hit, or the projectiles that fire it), its **damage** and **stagger** (a
+  skill at a level, for example `Damage_Percent level 4` and `CC_PushLight level 1`), **hit arc** (360 degrees all
+  around, 90 ahead ...), **impulse level** and **attack names** (Slash, Kick, Arrow ...). Type in the filter to find an
+  animation, a skill or a name. Pick one to see all its fields with their meaning (hover a field) and how sure that
+  meaning is (high, medium, low): raise the **damage level** for a harder hit, choose **CC_KnockDown** as the stagger
+  skill to knock down, change the **hit material** for another hit sound and effect. Skills are chosen from a
+  searchable list, names from the game's lists; every change is written into your project at once. Every value of a
+  record has a name (for example **hit bone** and **hit socket**, picked from the file's own lists, and a thrown
+  attack's **throw distance**); fields marked low are guesses: change them one at a time and try in game.
+- **Projectiles** – every projectile with its shot data by name (**speed**, **gravity**, **life time** ...) and its
+  effects; the shot table of `projectileshotinfo.paproj` too. A *selector* (type 10) picks the projectile by the
+  equipped ammunition: it lists which projectile each arrow fires. Pick a projectile to see the attacks its hit plays
+  with their damage and stagger; click one to open it (the damage of an arrow is set there, in
+  `attackinfo/projectileinfo/`). Shot values are changeable the same way. Each projectile also shows its kind (arrow-like
+  shot, guided shot, laser, wave, repeated, attached to a character ...) and its values: **hit radius** and hit box,
+  flight and start sound, the ammunition item; below them its **effect slots** (start, flight, trail, hit, landing ...)
+  with their effect and delay. Pick a slot to change its effect, offset, rotation, scale, colour or opacity.
 
 Two more tabs belong to the characters' bodies: `character/bin__/characterproxymatchingtable.pacpmt` opens on
 **Character proxies** (per skeleton the movement capsule's height, width and depth, mass, obstacle box and swim heights;

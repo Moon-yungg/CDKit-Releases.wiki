@@ -26,7 +26,7 @@ file:
 
 | File | Views |
 | --- | --- |
-| Models (`.pam`, `.pamlod`, `.pac`, `.pat`) | **Model** (3D, with size, vertices, triangles, parts; trees sway, **Wind** turns it off; **Cloth** on cloaks, armour, flags and ropes: the cloth simulation's particles - pinned ones red - their links and the collision shapes), **Edit model**, **Collision** |
+| Models (`.pam`, `.pamlod`, `.pac`, `.pat`) | **Model** (3D, with size, vertices, triangles, parts; trees sway, **Wind** turns it off; **Cloth** on cloaks, armour, flags and ropes: the cloth simulation's particles - pinned ones red - their links and the collision shapes; the **Cloth simulation** section shows and changes the simulation material's values), **Edit model**, **Collision** |
 | Prefabs | 3D and **Structure** (the prefab's parts) |
 | Levels (`.palevel`) | the level in 3D, **Tree**, **JSON** |
 | Characters' appearance (`.app_xml`) | **Appearance**: the whole outfit in 3D |
@@ -35,14 +35,15 @@ file:
 | Animation metadata (`.paa_metabin`) | **Clip data**: length, root motion keys, foot contacts, ranges |
 | Action charts (`.paac`) | the clip table ([Characters and NPCs](Characters-and-NPCs#action-charts)) |
 | Motion blending (`.motionblending`) | **Blending**: the skeleton, the blended animations (click to open), the parameter dimensions and examples |
-| Attack info (`.paatt`) | **Attacks**: every attack with its type, key, hit arc and effects; pick one to see and change its values ([Characters and NPCs](Characters-and-NPCs#attacks-and-projectiles)) |
-| Projectile info (`.paproj`) | **Projectiles**: every projectile with its shot data and effects, the shot table; shot values changeable |
+| Attack info (`.paatt`) | **Attacks**: the attack tuning list (where each attack plays, damage and stagger skill with level, hit arc, impulse level, attack names); pick one to change its fields ([Characters and NPCs](Characters-and-NPCs#attacks-and-projectiles)) |
+| Projectile info (`.paproj`) | **Projectiles**: every projectile with its named shot data (speed, gravity, life time), what each arrow fires, the attacks a hit plays; shot values changeable |
 | Character proxies (`characterproxymatchingtable.pacpmt`) | **Character proxies**: every skeleton's movement capsule (height, width, mass, obstacle box, swim heights), changeable |
 | Animation constraints (`.papr`) | **Constraints**: the bones driven by constraints and expressions (jiggle bones, look-at helpers), weights and expressions changeable |
 | AI share values (`.pashv`) | **Share values**: every value with its kind, override set and value, filterable |
 | Character customization (`.paccd`) | **Customization**: the decoration parameters by name, editable ([Characters and NPCs](Characters-and-NPCs#customization-and-proportions)) |
 | Skeleton variations (`.pabc`) | **Proportions**: each bone's segment scale and length, editable ([Characters and NPCs](Characters-and-NPCs#customization-and-proportions)) |
 | Shaders (`.padxil`) | **Contents**: the render pass and pipeline the shader belongs to, its stage, inputs and outputs, resources; **Disassembly**: its compiled code ([Shaders](#shaders)) |
+| Game XML: fracture settings (`_fractureconfig.xml`), sockets (`.sockets.xml`), animation sets (`.animset.xml`), physics flags (`.hkt.xml`), material instances (`.pami`, `.pac_xml`), materials (`.material`), skinned decals (`.mi`), customization (`.paccd_xml`), cloth parameters, UI atlases | **Data**: what the file holds in plain words; fracture settings, sockets, animation sets and material values editable ([Sockets, breakable models, materials](#sockets-breakable-models-and-material-parameters)) |
 | Textures | image with channels and mip levels |
 | Sounds (`.wem`, `.bnk`) | **Audio** player; a bank shows its events, containers and media, each playable and replaceable ([More editors](More-Editors#audio)) |
 | Data tables | the table ([Data tables](Data-Tables)) |
@@ -69,7 +70,7 @@ are exported as normal `.dds` files. **Export a path list** writes the paths of 
 - **Replace from external file(s)…** replaces a file with one of yours (an edited texture, for example); for several
   files at once the names must match the game's.
 - Right-click a folder: **Create file here…**, **Import files here…**, **Import folder here…**; **Rename** a project
-  file (this hides the game's file at the old path).
+  file (this hides the game's file at the old path; **Undo** in the message, or **Ctrl+Z** here, renames it back).
 - **Package versions:** right-click > open the version of a file from a specific package (read-only), e.g. to compare
   the original with another mod's.
 
@@ -82,12 +83,43 @@ are exported as normal `.dds` files. **Export a path list** writes the paths of 
   **G** (**X/Y/Z** lock an axis), paint vertex colour, sculpt, smooth, delete, recompute normals, simplify, generate
   levels of detail, take over an OBJ as a new mesh, and change colour, texture and visibility per material. **Save**
   writes the model into your project.
-- **Collision** (a `.pam` or `.hkx`): the collision pieces over the model; **Generate collision** decomposes the model
-  anew (resolution, number of pieces, concavity); move, rotate and scale single pieces.
+- **Collision** (a `.pam` or `.hkx`): the collision over the model, each part with its shape type (convex, box,
+  cylinder, capsule, triangle mesh, ...) and its **Surface** (what the game plays and shows when something touches it:
+  stone, wood, ice, cloth, ... or any number). **Generate collision** builds a new one from the model: **Automatic**
+  (what the game would use: one hull for solid shapes, the exact triangle mesh for large or open ones such as floors,
+  walls and stairs, convex pieces for the rest), **One convex hull**, **Convex pieces** (resolution, number of pieces,
+  concavity) or **Exact triangle mesh**; move, rotate and scale single pieces. A surface change alone is saved into the
+  file as it is, nothing else in it changes.
+- **Physics files** (characters, vehicles and ragdolls, `character/bin__/havokphysics`) open in the same tab with their
+  bodies, materials and joints: set a body's motion (static, keyframed, dynamic), material, mass, damping, gravity and
+  switches (does not collide, trigger events, bounces, soft contacts, back faces), and a material's friction, static
+  friction and bounciness (restitution). The game's own per-body settings from the `.hkt.xml` beside the file
+  (BlockWallUp, IsPhantom, UseFreeClimb, ...) are shown with them. Their shapes cannot be regenerated.
 - **File > Compare game and project models...** shows the game's model and your project's side by side.
 - **Shaders of a material**: in the **Model** panel the code button beside a part lists the compiled shaders its
   material draws with, per render pass and stage, with how many variants agree with the material's settings (for
   example **AlphaTest**); a click opens the shader.
+
+## Sockets, breakable models and material parameters
+
+The **Model** panel shows more of a model than its geometry:
+
+- **Sockets**: the named points other things attach to (weapons in the hand, items on the back, effect trails). The
+  **Sockets** toggle draws them on the skeleton as small axes (x red, y green, z blue), moving with the animation.
+  Below **Sockets** in the side pane, pick a socket to change its name, parent bone, position and rotation, add a copy
+  under a new name or remove it. The changes go into your project's copy of the socket file.
+- **Breakable**: a mesh that breaks in the game comes with a broken copy (`_breakable.pam`) and the settings the
+  fracture tool cut it with (`_fractureconfig.xml`). The section shows them per mesh node: fracture type (wood,
+  concrete, metal, glass, tree), smallest debris size, split into parts, do not break, no collision and more. The game
+  breaks the precomputed copy, so a change here shows in the game only once the copy is made again; CDKit does not
+  make it yet.
+- **Material parameters**: the settings button beside a part lists its material's parameters by name with value,
+  type, default and range (the description from the game's material file in the tooltip), also the ones left at their
+  default. Typing a value saves it into the project's `.pami` / `.pac_xml`.
+
+The **Animation** tab of a clip and a chosen clip in an action chart list the **Animation sets** it belongs to: an
+attachment (a tail, a cloak, a weapon part) plays its own clip while its parent plays this one. Open an
+`.animset.xml` to change those pairs, its suffix and default clip on its **Data** tab.
 
 ## Shaders
 

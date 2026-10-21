@@ -13,6 +13,10 @@ create new quests.
    something in.
 2. Click a quest to preview it, double-click to keep the tab. Several quests can be open side by side.
 3. **Ctrl+P** with `q:` finds a quest from anywhere: `q: face behind`.
+4. Right-click a quest (or open **More** in its tab) for **Duplicate quest** – a copy with all its objectives, named
+   `<internal name>_Copy`, opened in its own tab – and **Delete quest** for a quest your project added (the game's own
+   quests stay). Both are quest edits like any other: pending until **Save**, and the message that follows has
+   **Undo** (also **Ctrl+Z**).
 
 Without an open project the designer is read-only; a banner offers **New project…** and **Open project…**.
 
@@ -94,8 +98,9 @@ An objective is done through its **steps** (the inspector lists them under **Don
 - The **time limit** belongs to the step; optional and the repeat condition show with **Technical details**.
 - **Map marker** – where the map and the compass point while the step runs: **none**, **at a place…** (picked on the world
   map), **where a character stands…**, or as the game data sets it. A step copied from a game objective still points at
-  its template's place – the designer warns about that. **Marker data** below it lists every part of the marker by name
-  (icon, guide text, target stages, route guidance …), for reading.
+  its template's place – the designer warns about that. **Marker and trigger data** below it lists every part of the
+  marker by name (icon, guide text, target stages, route guidance …) and the step's trigger shape (shape type, position,
+  rotation, size), for reading.
 - **Trigger area** – for "Reach the objective's area": **Pick on the world map** with a size, or **Copy from an
   objective…**.
 - A "Finish a conversation" goal offers the quest's **Conversation** keys or a new one, and **New conversation…** creates
@@ -156,8 +161,12 @@ handle of one box onto another to link them; **Delete** removes a selected link.
   A stage you copied shows its **Stage chart**: the states its scene runs (the start state marked), what each state
   waits for before it moves on, and the calls it makes on entering, while it runs and on leaving (camera, letter box,
   fades, guide texts, triggers ...). Change a call's values in place; **Add state…** adds a state (a copy of the open
-  one, without its branches and calls), **Add branch…** lets a state go to another one when a button is pressed
-  (*KeyGuidePanel* / *UiCommonB2* by default), **Add call…** adds a call on entering, while it runs or on leaving;
+  one, without its branches and calls), **Add branch…** lets a state go to another one and asks what it waits for: a
+  button press (*KeyGuidePanel* / *UiCommonB2* by default), the end of the target state's timeline, a condition (for
+  example `Player.CheckEnterTrigger(Trigger_00)`), or what the copied branch waited for; **Leads into another stage**
+  hands the scene over to another stage (its key and the state it starts in there). **Add value…** adds a value the
+  stage's conditions can test (yes / no or a whole number, with its starting value); the stage's values are listed under
+  the buttons. **Add call…** adds a call on entering, while it runs or on leaving;
   branches and calls are removed with their delete buttons. The scene copy is saved into your project. Not tried in
   the game yet.
 - **Dialogue** – every spoken line, filterable by speaker, with **文A** per line. **New conversation…** creates a whole
@@ -254,7 +263,9 @@ by step – also steps already saved. Covers and voice files are written into th
 ## Limits
 
 - Scenes (cutscenes) themselves cannot be edited; a stage can point to another existing scene. Of a copied stage's
-  chart, the values of its calls can be changed and calls removed; new states, branches or calls cannot be added yet.
+  chart, states, branches (on a button, the timeline's end, a condition, into another stage), values and calls can be
+  added and changed; conditions that use the stage-only functions (`Timeline.…` other than the end, `Player.Macro`)
+  cannot be typed in.
 - New dialogue lines have no voice until you add one with **Replace from MP3…**; the game keeps its own recordings for
   its own lines.
 - Changing a shared cover image changes it for every quest that uses it – use **Own cover image…** instead.

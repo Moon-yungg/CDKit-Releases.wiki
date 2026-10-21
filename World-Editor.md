@@ -127,6 +127,7 @@ cells**. You can change both:
 | Ground cover | V | grass and small objects near the camera |
 | Far trees | | the trees, bushes and crops the game draws far away (its far-distance view) within 500 m: a box around the nearest, a line up the others – see below |
 | Wind | | trees sway in the wind (from the game's tree files; their shadows stay still) |
+| Wind | | trees sway in the wind (from the game's tree files; their shadows stay still) |
 | Show NPC routes | | the routes characters walk |
 | Mini map | M | the world map in the corner of the view, following the camera – see below |
 | Show compass, FPS | | overlays |

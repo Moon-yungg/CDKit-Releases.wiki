@@ -26,6 +26,14 @@ Click the arrow in front of your gimmick. Every state shows:
 - **End (frames, 30 per second)** – when the state's time is up. A branch on `OnBranchEndFrame` leaves the state then.
 - **Keep the game's branches** – the branches the state inherits from the game's chart. Untick it and only the branches
   you add lead out of the state.
+- Its settings, as checkboxes:
+  - **Kept in the save** – after loading a save the gimmick is in this state again (an opened gate stays open). A new
+    state is not kept unless you tick it.
+  - **Can be interacted with** – the player gets the gimmick's prompt in this state (the game turns it off on broken and
+    deactivated states).
+  - **Uses the link signal** / **Ignores link signals** – how the state takes part in the signal of linked gimmicks.
+  - **Uses the equipped item on entering** – the gimmick uses the item it is equipped with when the state begins.
+  A state with a UI text or an input group shows them below.
 - Your own frame events and branches, each with a remove button.
 
 **Show the game's lines** adds what the states inherit from the game, dimmed: each frame event with when it runs (*on

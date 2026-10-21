@@ -40,11 +40,13 @@
 **Project**
 - [Projects and version control](Projects-and-Version-Control)
 - [Building and installing](Building-and-Installing)
+- [Sharing and combining mods](Sharing-and-Combining-Mods)
 
 **Tools**
 - [Search](Search)
 - [Save editor](Save-Editor)
 - [Game file integrity and rollback](Game-File-Integrity-and-Rollback)
+- [Game updates](Game-Updates)
 - [Automatic translation](Translation)
 - [AI assistants (MCP)](AI-Assistants-MCP)
 - [Command line](Command-Line)

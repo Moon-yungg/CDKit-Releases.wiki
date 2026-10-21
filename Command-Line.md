@@ -28,19 +28,27 @@ cdkit-cli schedule <name>                 an NPC's daily routine: who stands whe
 cdkit-cli schedule <name> set <entry> <node> time 09:30 --project <dir>   change a stop (time, stay, type, pos, character)
 cdkit-cli pastage <name> [--json]         a stage chart: its states, branches and function calls (--check: every chart)
 cdkit-cli verify                          read-only self test against your game
-cdkit-cli formats <path>                  a small game format read out (.pampg, .imp, .seqmt, .pasound, .spline ...)
+cdkit-cli formats <path>                  a small game format read out (.pampg, .imp, .seqmt, .pasound, .spline, .staticinfomisc ...)
+cdkit-cli pathc <texture>                 a texture's entry in the texture header list (size, format, mips, block sizes)
+cdkit-cli texture encode pic.png out.dds --like <game texture>   a picture as a DDS in that texture's size and format (BC1-BC7, BC6H)
 cdkit-cli formats pampg-clear <level .pampg> --at x,z --radius 50 --project <dir>   far trees around a spot out
 cdkit-cli formats far-trees --at x,z [--radius 25]                                 the far trees of every level around a spot
 cdkit-cli formats far-trees-clear --at x,z --radius 25 --project <dir>             ... taken out of all of them
 cdkit-cli formats seqmt-grid <.seqmt> --size 8x8 --project <dir>                     a flip-book table for a new grid
 cdkit-cli shader 3455b3f4 --disasm        a compiled shader: what it belongs to, inputs / outputs, resources, its code
 cdkit-cli shader --material Standard      the compiled shaders a material draws with
+cdkit-cli xml <path>                      a game XML file read out (fracture settings, sockets, animation set, materials ...)
+cdkit-cli xml socket <file> set RHand_Socket --at 0,0.05,0 --project D:\Mods\EmberHollow   a socket moved
+cdkit-cli xml material <path.pami> <part> _tintColor "1 0.5 0.5" --project <dir>   a material value of a model part
 cdkit-cli pac <path.pac> --cloth          a character mesh's cloth simulation, collision shapes and how its vertices follow
 cdkit-cli pbd <path.pbd>                  the cloth data of a flag, tent or rope mesh
 cdkit-cli bnk ui_start_loading_start --hierarchy   a sound bank (path, file or one of its events): events, containers, media
 cdkit-cli bnk replace <bank> <media id> new.wav --project D:\Mods\EmberHollow   one sound replaced in the project's bank
 cdkit-cli game-check                      the game files CDKit's installs changed, after a game update
 cdkit-cli game-check --repair reinstall   put the mods back (--repair remove: take them out); writes the game folder
+cdkit-cli game-update [--check] [--recent] [<project dir> ...]   the game version against the recorded one: what changed,
+                                          every check that depends on it, projects' game files the update changed
+cdkit-cli game-update --accept            the installed game version becomes the reference
 ```
 
 ## Projects
@@ -68,7 +76,15 @@ cdkit-cli mods conflicts                             what the mods change in com
 cdkit-cli mods choose "<conflict id>" ember_hollow   another winner for one conflict (default: back to the order)
 cdkit-cli mods deploy                                build and install the load order (game closed)
 cdkit-cli mods undeploy                              uninstall it: the game reads only its own files
+cdkit-cli mods import D:\Downloads\ember_hollow-1.2.zip  import a shared mod (.cdpkg or mod-site ZIP); updates its entry
+cdkit-cli mods update 2 D:\Downloads\ember-1.3.cdpkg    entry 2 from a newer package of the same mod
+cdkit-cli mods info 2                                details of a mod or a package file
+cdkit-cli mods uninstall 2                           take one mod out, install the others again
+cdkit-cli project publish D:\Mods\EmberHollow          .cdpkg + mod-site ZIP with README, screenshots, game build
 ```
+
+`cdkit-cli mods list` shows each mod's state (installed, not installed yet, changed since the install, disabled,
+missing). See [Sharing and combining mods](Sharing-and-Combining-Mods).
 
 ## Changing content
 
@@ -91,8 +107,13 @@ cdkit-cli anim <clip.paa> --lod <skeleton.pab> -o clip_lod.paa      the distant-
 cdkit-cli anim-files <file>                                          an animation side file decoded (metadata, share values ...)
 cdkit-cli combat <file.paatt | .paproj | .papr | .pacpmt>            attacks, projectiles, constraints, character proxies
 cdkit-cli combat chart <package.paac>                                the attacks and projectiles a package plays, per clip
-cdkit-cli combat attack <file.paatt> 0 +0x2c=1.5708 --project <dir>  an attack's value (here its hit arc: 90 degrees)
+cdkit-cli combat tuning <package.paac>                               a package's attacks per clip: damage, stagger, arc, impulse
+cdkit-cli combat fields                                              the named attack, projectile, effect slot and shot fields with their confidence
+cdkit-cli combat projectile <file.paproj> 0xdc2ac826 collision_radius=0.3 start.delay=0.1 --project <dir>   a projectile's fields and effect slots
+cdkit-cli combat attack <file.paatt> 0 damage_level=6 arc=90 --project <dir>   an attack's fields (damage level, hit arc in degrees)
 cdkit-cli combat proxy character/model/1_pc/1_phm/phm_01.pab characterMass=90 --project <dir>   a character proxy value
+cdkit-cli xml character/descriptors/pbd/material/armor/cloak.xml        a cloth simulation material's values with defaults and meaning
+cdkit-cli xml cloth character/descriptors/pbd/material/armor/cloak.xml Gravity=-20 --project <dir>   change them (every model with that material)
 cdkit-cli letter-new Letter_Ember_Hello --title "Hello" --text letter.txt --all-langs --project <dir>
 cdkit-cli letter --choices looks                                    looks, kinds, icons, map pins, knowledge to choose
 cdkit-cli letter-new Book_Ember_Diary --title "Diary" --text p1.txt --page2 p2.txt --look 1000336 --kind 1004393 \
@@ -121,6 +142,10 @@ cdkit-cli action-chart <package> add-state my_wave --like <state> --clip <animat
 cdkit-cli action-chart <package> add-transition <from> my_wave --project <dir>
 cdkit-cli pastage <chart> add-state MY_STATE --project <dir>        a stage chart state (a copy of the first)
 cdkit-cli pastage <chart> add-branch MY_STATE PLAY_0 --ui KeyGuidePanel,UiCommonB2 --project <dir>
+cdkit-cli pastage <chart> add-branch PLAY_0 MY_STATE --timeline-end --project <dir>     when PLAY_0's timeline ends
+cdkit-cli pastage <chart> add-branch MY_STATE PLAY_0 --condition "Player.CheckEnterTrigger(Trigger_00)" --project <dir>
+cdkit-cli pastage <chart> add-branch MY_STATE Loading --ui KeyGuidePanel,UiCommonB2 --stage 1019223 --stage-state SCENE_2 --project <dir>
+cdkit-cli pastage <chart> add-value _myFlag Bool 0 --project <dir>                       a value the conditions can test
 cdkit-cli pastage <chart> add-call MY_STATE functions_48 LetterBox --project <dir>
 cdkit-cli skill-edit 10156 --tree 50                                a skill's values, costs and node, numbered
 cdkit-cli skill-edit 10156 set 0 1500 --project <dir>               one of them
@@ -178,6 +203,7 @@ cdkit-cli gimmick-edit <key> add-state Hold --end-frame 60 --project <dir>
 cdkit-cli gimmick-edit <key> branch-add Hold OnBranchEndFrame PreWait --project <dir>
 cdkit-cli gimmick-edit <key> templates --project <dir>                     the frame events a new one can copy
 cdkit-cli gimmick-edit <key> frame-add Hold 5 GimmickEvent=OnSwitchOff_FromChild --project <dir>
+cdkit-cli gimmick-edit <key> state-attr Hold SaveState=True Interactionable=False --project <dir>   a state's settings
 cdkit-cli gimmick-remove <key> --project <dir>
 ```
 

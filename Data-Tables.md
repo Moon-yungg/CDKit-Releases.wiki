@@ -15,7 +15,7 @@ all 134 of them.
 2. Double-click one. It opens as a tab: every row with its key, in-game name, internal name and all fields as columns.
    `iteminfo` has 6,818 rows and 115 fields – they load as you scroll.
 3. **Search rows** filters by key, name or any value. Click a column header to sort (numbers as numbers), drag a border
-   to resize.
+   to resize. Each table keeps its sort and column widths, also after a restart.
 
 You can also search table contents from anywhere: use **Ctrl+P** with `t:` (for example, `t: sword`) or open the
 **Search** activity area with **Ctrl+8**. Select a result to open that row in the table editor.
@@ -66,3 +66,8 @@ Work on a table in Excel, LibreOffice or Google Sheets:
 The Items section has its own **Import items CSV…** for the same purpose. On the command line: `cdkit-cli table <name>
 --csv` and `cdkit-cli table-import`. `cdkit-cli table <name> --csv <file> --members` writes each value of a list or
 struct as `<part>=<value>` (`_price=300`), so the cells say what they hold; the import reads both kinds of file.
+
+Inside a condition, a buff or an item use, the part names start with the object's type as the game calls it
+(`DamageBuffData._minValue`, `ConditionData_CheckHaveItem.iteminfo`), so you can see which kind of buff or condition a
+value belongs to. Positions, sizes and offsets (three numbers stored together) show as `x y z` in the row inspector and
+the editors' detail pages; they are read-only there.

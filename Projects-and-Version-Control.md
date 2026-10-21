@@ -20,8 +20,10 @@ The buttons above the tree and the right-click menu:
 
 - **New project…** (**Ctrl+N**), **Open project…** (**Ctrl+O**), **Open project folder**,
 - create a file or folder, import external files,
-- per file: info, export, export a model, compare with the game's model, **remove** (with a question), and for an
-  imported character **Remove character …** with all its files,
+- per file: info, export, export a model, compare with the game's model, **Rename project file…**, **Delete file**
+  (several selected files at once), and for an imported character **Delete character …** with all its files. Deleting
+  and renaming do not ask: the message that follows has **Undo**, and **Ctrl+Z** in Project files takes it back
+  (only very large deletions ask, because they cannot be kept for undo),
 - **…** menu: **create a variant** (a copy of the project under another pack group), **import an installed pack** as a
   new project (CDKit only reads the game for this), **export / restore a project archive** (`.cdkitback`).
 

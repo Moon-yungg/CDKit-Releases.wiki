@@ -63,10 +63,13 @@ have no names in the game, they show their id. Select a media entry, a sound or 
 media play from their own file).
 
 With a project open, **Replace sound** (the icon next to Stop) asks for an audio file (WAV, MP3, M4A, WMA, or a ready
-`.wem`) and puts it in place of the selected media: it is encoded to PTADPCM at the original's sample rate and
-channels, and the project gets its own copy of the bank. Music tracks keep their timing, so a longer file is cut
-where the original ended. A looping sound gets a warning: the game has no looping PTADPCM sound of its own, so try it
-in game. Replacements have not been tried in game yet.
+`.wem`) and puts it in place of the selected media: it is encoded at the original's sample rate and channels, and the
+project gets its own copy of the bank. Banks under `soundcommon` (menus, the map, the title screen) play only Vorbis
+sounds, so there your file is encoded to Wwise Vorbis (a banner says so) and a PTADPCM `.wem` is refused; in the other
+banks (`sound`) it is encoded to PTADPCM, which plays in game. Music tracks keep their timing, so a longer file is cut
+where the original ended. A looping PTADPCM sound gets a warning: the game has no looping PTADPCM sound of its own, so
+try it in game. The same from the command line: `cdkit-cli bnk replace <bank or event> <media id> <file>`, and
+`cdkit-cli bnk encode <file.wav> <out.wem>` makes a Vorbis `.wem` on its own.
 In the quest designer, **Dialogue > Voice files** plays every line in every voice language and **Replace from MP3…** puts
 in your own recording.
 
