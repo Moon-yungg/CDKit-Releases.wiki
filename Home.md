@@ -23,7 +23,7 @@ adjusts to load it are recorded, so a mod can always be removed again.
 | **Data** | [Items Shops and Loot](Items-Shops-and-Loot) · [Data tables](Data-Tables) · [More editors](More-Editors) (skills, knowledge) |
 | **Characters** | [Characters and NPCs](Characters-and-NPCs) · [New characters](New-Characters) · [Importing models](Importing-Models) |
 | **Assets** | [Game files](Game-Files) · [Effect preview](Effect-Preview) · [Virtual drive](Virtual-Drive) |
-| **Project** | [Projects and version control](Projects-and-Version-Control) · [Building and installing](Building-and-Installing) |
+| **Project** | [Projects and version control](Projects-and-Version-Control) · [Building and installing](Building-and-Installing) · [Sharing and combining mods](Sharing-and-Combining-Mods) |
 
 ## Background and tools
 

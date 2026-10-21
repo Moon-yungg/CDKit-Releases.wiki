@@ -40,6 +40,7 @@
 **Project**
 - [Projects and version control](Projects-and-Version-Control)
 - [Building and installing](Building-and-Installing)
+- [Sharing and combining mods](Sharing-and-Combining-Mods)
 
 **Tools**
 - [Search](Search)

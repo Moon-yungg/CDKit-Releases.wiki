@@ -73,7 +73,15 @@ cdkit-cli mods conflicts                             what the mods change in com
 cdkit-cli mods choose "<conflict id>" ember_hollow   another winner for one conflict (default: back to the order)
 cdkit-cli mods deploy                                build and install the load order (game closed)
 cdkit-cli mods undeploy                              uninstall it: the game reads only its own files
+cdkit-cli mods import D:\Downloads\ember_hollow-1.2.zip  import a shared mod (.cdpkg or mod-site ZIP); updates its entry
+cdkit-cli mods update 2 D:\Downloads\ember-1.3.cdpkg    entry 2 from a newer package of the same mod
+cdkit-cli mods info 2                                details of a mod or a package file
+cdkit-cli mods uninstall 2                           take one mod out, install the others again
+cdkit-cli project publish D:\Mods\EmberHollow          .cdpkg + mod-site ZIP with README, screenshots, game build
 ```
+
+`cdkit-cli mods list` shows each mod's state (installed, not installed yet, changed since the install, disabled,
+missing). See [Sharing and combining mods](Sharing-and-Combining-Mods).
 
 ## Changing content
 

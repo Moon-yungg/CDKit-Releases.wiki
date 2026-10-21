@@ -57,13 +57,15 @@ appear in **Problems** (**Ctrl+J**) with a link to the cause.
 
 ![Manage installed mods](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/mods-load-order.png)
 
-- Move entries up and down (higher wins), switch them on or off, remove them, and add the current project, another
-  project folder or a `.cdpkg`.
+- Drag entries (or move them up and down; higher wins), switch them on or off, remove them, **Import mod…** a shared
+  `.cdpkg` or mod-site ZIP, and add the current project or another project folder. Each mod shows its version and
+  whether it is installed; Undo / Redo (Ctrl+Z / Ctrl+Y) take back changes to the list. Details:
+  [Sharing and combining mods](Sharing-and-Combining-Mods).
 - **Check conflicts** lists where mods change the same thing: the kind (same file, same field, removed object, same new
   ID …), the file, the change and who **wins**. Pick another winner in the list where CDKit offers a choice. Conflicts
   marked *Cannot be combined* stop the install until you change or disable one of the mods.
-- **Install load order** builds and installs the list as shown; **Uninstall mods** takes it out (the game then reads only
-  its own files).
+- **Install load order** builds and installs the list as shown; **Uninstall this mod** takes one mod out and installs
+  the rest again; **Uninstall mods** takes all of them out (the game then reads only its own files).
 
 The same from the command line: `cdkit-cli mods add|move|enable|disable|conflicts|choose|deploy|undeploy`
 ([Command line](Command-Line)).
@@ -97,7 +99,10 @@ build leaves that row out and warns you.
 
 ## Sharing your mod
 
-- **Best: share the project.** **Project > Export .cdpkg…** writes one file with your project's sources. Others open it
+- **Best: publish it.** **Project > Publish mod…** writes a `.cdpkg` with your README, screenshots and the game build,
+  plus a ZIP for mod sites; players import either in **Manage installed mods > Import mod…**
+  ([Sharing and combining mods](Sharing-and-Combining-Mods)).
+- **Share the project.** **Project > Export .cdpkg…** writes one file with your project's sources. Others open it
   with **Project > Open .cdpkg…**, then click **Build** and **Install** – CDKit rebuilds it for *their* game version.
   (Sharing the project folder without its `build` folder works the same way.)
 - **For players without CDKit:** share the built package from `build\<group>\` (`0.pamt` and `0.paz`); they need a way to
