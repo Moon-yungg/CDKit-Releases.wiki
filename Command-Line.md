@@ -142,6 +142,10 @@ cdkit-cli action-chart <package> add-state my_wave --like <state> --clip <animat
 cdkit-cli action-chart <package> add-transition <from> my_wave --project <dir>
 cdkit-cli pastage <chart> add-state MY_STATE --project <dir>        a stage chart state (a copy of the first)
 cdkit-cli pastage <chart> add-branch MY_STATE PLAY_0 --ui KeyGuidePanel,UiCommonB2 --project <dir>
+cdkit-cli pastage <chart> add-branch PLAY_0 MY_STATE --timeline-end --project <dir>     when PLAY_0's timeline ends
+cdkit-cli pastage <chart> add-branch MY_STATE PLAY_0 --condition "Player.CheckEnterTrigger(Trigger_00)" --project <dir>
+cdkit-cli pastage <chart> add-branch MY_STATE Loading --ui KeyGuidePanel,UiCommonB2 --stage 1019223 --stage-state SCENE_2 --project <dir>
+cdkit-cli pastage <chart> add-value _myFlag Bool 0 --project <dir>                       a value the conditions can test
 cdkit-cli pastage <chart> add-call MY_STATE functions_48 LetterBox --project <dir>
 cdkit-cli skill-edit 10156 --tree 50                                a skill's values, costs and node, numbered
 cdkit-cli skill-edit 10156 set 0 1500 --project <dir>               one of them
@@ -199,6 +203,7 @@ cdkit-cli gimmick-edit <key> add-state Hold --end-frame 60 --project <dir>
 cdkit-cli gimmick-edit <key> branch-add Hold OnBranchEndFrame PreWait --project <dir>
 cdkit-cli gimmick-edit <key> templates --project <dir>                     the frame events a new one can copy
 cdkit-cli gimmick-edit <key> frame-add Hold 5 GimmickEvent=OnSwitchOff_FromChild --project <dir>
+cdkit-cli gimmick-edit <key> state-attr Hold SaveState=True Interactionable=False --project <dir>   a state's settings
 cdkit-cli gimmick-remove <key> --project <dir>
 ```
 
