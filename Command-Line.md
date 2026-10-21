@@ -46,6 +46,9 @@ cdkit-cli bnk ui_start_loading_start --hierarchy   a sound bank (path, file or o
 cdkit-cli bnk replace <bank> <media id> new.wav --project D:\Mods\EmberHollow   one sound replaced in the project's bank
 cdkit-cli game-check                      the game files CDKit's installs changed, after a game update
 cdkit-cli game-check --repair reinstall   put the mods back (--repair remove: take them out); writes the game folder
+cdkit-cli game-update [--check] [--recent] [<project dir> ...]   the game version against the recorded one: what changed,
+                                          every check that depends on it, projects' game files the update changed
+cdkit-cli game-update --accept            the installed game version becomes the reference
 ```
 
 ## Projects

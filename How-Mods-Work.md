@@ -57,6 +57,9 @@ the game files no longer match what it installed, it lists what is wrong and off
 installed) or **Remove mods** (take them out and restore the game's files). Until then the game may not load all of its
 files. Quit the game first. `cdkit-cli game-check` does the same from the command line.
 
+Whether CDKit still reads the new version's files correctly, and which of your projects use files the update changed,
+is a separate check: [Game updates](Game-Updates).
+
 ## Changes, not copies
 
 The game always loads whole files – it has no idea of "changes". CDKit keeps the changes **in your project** and applies

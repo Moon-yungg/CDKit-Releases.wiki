@@ -97,6 +97,9 @@ your changes for the new game version, open your project, **Build** and **Instal
 they carry over to the new game version in almost all cases. If the update took a key one of your new rows used, the
 build leaves that row out and warns you.
 
+The **Game updated** notice in the status bar opens a check of the new game version and lists which of your projects
+use game files the update changed, see [Game updates](Game-Updates).
+
 ## Sharing your mod
 
 - **Best: publish it.** **Project > Publish mod…** writes a `.cdpkg` with your README, screenshots and the game build,
