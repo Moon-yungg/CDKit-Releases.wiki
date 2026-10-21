@@ -95,7 +95,10 @@ an item*) has an open button next to it. **Advanced row** still opens the raw da
 ![The command palette](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/command-palette.png)
 
 - **Command palette** – **Ctrl+K** (or **Ctrl+Shift+P**): every menu command, area, panel and settings section, with its
-  shortcut. Type a few letters, press **Enter**. The commands you used last come first.
+  shortcut. Type a few letters, press **Enter**. The commands you used last come first, also after a restart. Each area
+  adds its own: **New quest…**, **New letter**, **New item…**, **Duplicate as new item**, **Create knowledge…**,
+  **New NPC**, and **Go to quest… / item… / NPC… / level… / prefab… / game file…**, **Open table…**, which open the quick
+  search with the matching prefix.
 - **Quick search** – **Ctrl+P**: one search box for game files, project files, quests, items, NPCs, prefabs, levels and
   places. Narrow it down with a prefix:
 
@@ -107,7 +110,8 @@ an item*) has an open button next to it. **Advanced row** still opens the raw da
 | `@` | places – `@hernand` flies the world camera there |
 | `>` | commands (the command palette) |
 
-You can also paste a game path (with quotes or backslashes) – Enter opens the file.
+You can also paste a game path (with quotes or backslashes) – Enter opens the file. With nothing typed (or only a
+prefix), the quick search lists the results you opened last, kept across restarts.
 
 ![Quick search](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/quick-search.png)
 
