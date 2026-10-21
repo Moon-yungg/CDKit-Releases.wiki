@@ -57,7 +57,10 @@ sell factor).
 
 A **drop set** is what something hands out: a chest, an enemy, a quest reward, a gathering spot. Each row has a **reward
 type** (item, knowledge, reputation, affinity), the **target** (with a search picker), a **chance %** and a
-**minimum** / **maximum** amount. **Add drop row**, **Remove drop row**, **Ctrl+S**.
+**minimum** / **maximum** amount. **Add drop row**, **Remove drop row**, **Ctrl+S**. Rows of the game's other reward
+types show their name (mercenary, dead body, character, knowledge group, faction affinity, gimmick, faction change,
+experience, skill, game variable change, global game event, registered resident, management) and keep their type;
+only the four above can be chosen for a row.
 
 Under the rows, **Roll** shows how the set draws (**Roll type**: 0 every row on its own, 2 the chances are weights of
 one draw; **Rolls**, needed slots, skip chance …) and, for the selected row, **Selected drop row** lists its other values

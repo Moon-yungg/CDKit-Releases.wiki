@@ -98,8 +98,9 @@ An objective is done through its **steps** (the inspector lists them under **Don
 - The **time limit** belongs to the step; optional and the repeat condition show with **Technical details**.
 - **Map marker** – where the map and the compass point while the step runs: **none**, **at a place…** (picked on the world
   map), **where a character stands…**, or as the game data sets it. A step copied from a game objective still points at
-  its template's place – the designer warns about that. **Marker data** below it lists every part of the marker by name
-  (icon, guide text, target stages, route guidance …), for reading.
+  its template's place – the designer warns about that. **Marker and trigger data** below it lists every part of the
+  marker by name (icon, guide text, target stages, route guidance …) and the step's trigger shape (shape type, position,
+  rotation, size), for reading.
 - **Trigger area** – for "Reach the objective's area": **Pick on the world map** with a size, or **Copy from an
   objective…**.
 - A "Finish a conversation" goal offers the quest's **Conversation** keys or a new one, and **New conversation…** creates

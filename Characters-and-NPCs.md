@@ -83,8 +83,10 @@ variation, scale, faction, AI chart, groups and drop sets, and:
   its body type, skeleton and variation),
 - **More details** – values of its row by name, saved into your project at once: **Combat and senses** (reaction
   overrides, weak points, ammunition, maximum aggro), **Trade** (prices, bounty, inventories, liked gifts), **Talking and
-  interaction** (interactions, AI dialogue overrides, talk tree) and **Look and parts** (docked parts, buff colors). An
-  NPC shows the same page read-only: saving the NPC builds these values again from the character it behaves like.
+  interaction** (interactions, AI dialogue overrides, talk tree) and **Look and parts** (docked parts, docked part events,
+  buff colors). A value inside a condition or another typed object is named with its type (a condition's item, a
+  reaction override's own and target condition). An NPC shows the same page read-only: saving the NPC builds these
+  values again from the character it behaves like.
 
 ![A game character's outfit in the appearance preview](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/appearance.png)
 
