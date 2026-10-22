@@ -1,6 +1,6 @@
 # Play mode and live preview
 
-Testing a change normally means: build, install, start the game, load a save, travel there. Play mode and live preview
+Testing a saved change normally means: enable the project, start the game, load a save, travel there. Play mode and live preview
 make this much faster.
 
 Both need the **World Builder plugin** (`cdmodkit.asi` in the game's `bin64` folder). The start page shows under
@@ -18,20 +18,18 @@ the editor camera looks.
    inspector and shows exactly what will happen: the scene (e.g. *World map: 9 sectors around sector -42, -16*), where you
    spawn, and every level that will be loaded.
 3. Check the options:
-   - **Install project … before playing** – on by default when your project changes something; it lists how many files.
-   - **Uninstall the project after play mode** – removes the mod again when the game closes.
+   - **Enable project … for playing** – on by default when your project changes something; it lists how many files.
+   - **Disable the project after play mode** – disables its source once the game closes.
    - **Only these sectors** – the rest of the world stays empty (faster, and nothing else gets in the way).
    - **World Builder HTTP port** – *Auto* reads it from the plugin's settings.
-4. Click **Play here**. CDKit **always asks first** and lists what it will write into the game folder; then it builds,
-   installs and starts the game through Steam.
+4. Click **Play here**. CDKit asks first, registers the saved project folder, updates its runtime if needed, and starts the game through Steam. The game-start runtime builds the enabled sources against the currently installed game and other mounted mod groups.
 
 While in play mode, other places, NPCs and animals are not loaded and **saving the game is blocked**, so your normal
 saves are safe. It does not work while the game is already running (the packages are locked).
 
 **Leave play mode:** **Stop play mode** in the panel or **Game > Stop play mode**, or **Ctrl+Shift+End** in the game.
 
-> Your mod **stays installed** after play mode unless you ticked *Uninstall the project after play mode*. Uninstall it
-> in the **Project** area > **Build** when you want the original game back.
+> Your project stays enabled after play mode unless you ticked **Disable the project after play mode**. You can also disable it in **Manage installed mods**, then restart the game.
 
 ## Live preview
 

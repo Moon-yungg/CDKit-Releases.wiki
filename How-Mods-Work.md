@@ -14,7 +14,7 @@ version of a file first.
 ### The load order (default): game pack files stay unchanged
 
 **Install current mod** and **Manage installed mods** work with a **load order**: your projects and `.cdpkg` packages,
-highest priority first. Installing it builds all enabled mods together into **one** package in `bin64\CDKit`, beside
+sorted by source file or folder name (first wins). At game start the runtime builds all enabled mods together into **one** package in `bin64\CDKit`, beside
 `cdkit.asi`. The small runtime in `bin64` (loaded by an ASI loader) shows the game, when it starts, a package list with
 that package on top and the texture headers and level index entries it needs – it reads the game's current files each
 time and leaves the game's pack files unchanged. Imported `.cdpkg` files and the load order are kept in this same
@@ -32,32 +32,9 @@ time and leaves the game's pack files unchanged. Imported `.cdpkg` files and the
   `bin64\CDKit` are alongside the game). **Uninstall mods** takes the load order out; the game then reads only its own
   files.
 
-### Game-native install (Project > Game-native package tools)
+### After a game or mod-manager update
 
-The earlier way puts the package into the game folder (`<game>\<your group>\`) and changes a few small game files to load
-it:
-
-- `meta\0.papgt`, the package list: your mod's entry. CDKit keeps a backup of the list in `%LOCALAPPDATA%\CDKit\backups`
-  on every change.
-- `meta\0.pathc`, the texture header list: entries for your own textures, and new values for replaced textures that
-  have another size, format or mip count or do not fit the game's compressed blocks. What the game had (or that an
-  entry was added) is kept in `<game>\<your group>\pathc_restore.txt`, and uninstall puts the list back exactly as it
-  was (the unchanged file is also kept once as `0.pathc.clean` in the backups folder).
-- A base package's index (for example `0015\0.pamt`): only when your project changes a sector root level. One letter of
-  the name of the game's copy is changed so the game loads your copy instead of both
-  ([Sector levels](World-Editor#sector-levels)); the original letter is kept in `<game>\<your group>\pamt_restore.txt`.
-
-**Uninstall** puts all of it back. Steam's **Verify integrity of game files** restores the original files and removes all
-mods.
-
-### After a game update
-
-With the load order nothing needs repairing: the runtime reads the updated game files at the next start (rebuild with
-**Install load order** to bring your changes onto the new game version). For the game-native install: an update can
-replace the package list or a base package index on its own. CDKit checks this every time it starts: when
-the game files no longer match what it installed, it lists what is wrong and offers **Reinstall mods** (put them back as
-installed) or **Remove mods** (take them out and restore the game's files). Until then the game may not load all of its
-files. Quit the game first. `cdkit-cli game-check` does the same from the command line.
+The runtime checks the current game packages and mounted external groups at the next start, rebuilding enabled sources when their content changed. This includes named groups such as `dmmma`. Project folders stay linked to their saved sources; imported packages use the current imported version. The editor no longer offers prebuilt PAZ/PAMT installation.
 
 Whether CDKit still reads the new version's files correctly, and which of your projects use files the update changed,
 is a separate check: [Game updates](Game-Updates).
@@ -72,7 +49,7 @@ them to the game's current file **when you build**:
 | `patches/<path>.cdpatch` | table rows (items, quests, NPCs …), texts, objects in levels, small byte ranges – a readable list of *what* changed |
 | `files/<path>` | new files and whole replacements: models, textures, terrain tiles, scenes |
 
-After a game update you **build again**: the patches are applied to the *new* game files, so your item still has its new
+After a game update the runtime **builds again**: the patches are applied to the *new* game files, so your item still has its new
 price even if the update changed other columns of the same table. A patch that no longer fits is reported, never applied
 half.
 

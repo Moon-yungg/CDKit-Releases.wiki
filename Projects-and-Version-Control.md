@@ -7,7 +7,7 @@ The navigator has three sections:
 
 - **Project files** – the files of your project as a tree,
 - **Changes** – Git: what changed since the last commit, commits, branches, history,
-- **Build** – built / installed state and the buttons to build, install and uninstall ([Building and installing](Building-and-Installing)).
+- **Mods** – source registration, runtime state and installed-mod management ([Installing and testing](Building-and-Installing)).
 
 ## Project files
 
@@ -87,5 +87,5 @@ passwords.
 
 **Project > Export .cdpkg…** packs the project's source – `project.cdkit`, `files/`, `patches/`, `branding/` – into one
 file. **Project > Open .cdpkg…** unpacks such a file into a new project under `%LOCALAPPDATA%\CDKit\projects\<name>` and
-opens it (an existing project is never overwritten). The receiver then builds and installs it – see
+opens it (an existing project is never overwritten). The receiver then imports and enables it; CDKit builds it at the next game start – see
 [Building and installing](Building-and-Installing#sharing-your-mod).

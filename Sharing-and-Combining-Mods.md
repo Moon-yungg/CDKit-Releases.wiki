@@ -34,7 +34,7 @@ table rows, texts, level objects) land on the game version they have.
 - CDKit checks the file completely before it keeps anything: a broken or tampered download, a ZIP with several or no
   packages, or unsafe paths are refused with a message.
 - The mod is copied into CDKit's mod library, so you can delete the download afterwards.
-- A new mod goes to the **top** of the load order. A mod that is **already in the list** (same pack group) is
+- A new mod is sorted by its source file or folder name. A mod that is **already in the list** (same pack group) is
   **updated** where it stands: its place, its on/off switch and your conflict choices stay.
 - **Other game build** next to a mod means it was made for another version of the game. It often still works; if not,
   wait for an update from its author.
@@ -44,7 +44,7 @@ table rows, texts, level objects) land on the game version they have.
 
 ![Manage installed mods](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/mods-load-order.png)
 
-- **Drag** a mod to change its place (or use the arrows). **Higher wins** where two mods change the same thing.
+- Sources are sorted by file or folder name. The first name wins where two mods change the same thing, unless you choose a different winner under **Check conflicts**.
 - Switch mods **on or off**, or remove them from the list. You can also add your own project or a project folder.
 - Every change to the list can be undone: **Undo / Redo** below the list, or **Ctrl+Z** / **Ctrl+Y**.
 - **Check conflicts** lists what the mods change in common: the same file, the same table field or text, a removed
@@ -55,16 +55,14 @@ table rows, texts, level objects) land on the game version they have.
 
 ## Install, update, uninstall
 
-- **Install load order** (game closed) builds the enabled mods together and installs them. You need an ASI loader in
+- **Install runtime and save mod list** (game closed) saves the enabled sources and updates the runtime. The game builds them together at the next start. You need an ASI loader in
   `bin64` (for example Ultimate ASI Loader) so the game loads `cdkit.asi`.
 - Each mod shows its **state**: *Installed*, *Not installed yet* (new, or an update waiting – the row shows the
   installed version), *Changed since the install* (a project you edited), *Disabled* or *Missing*. Above the list,
   CDKit says when the list differs from what is in the game, which mods **leave the game at the next install**, and
   when the **game was updated** since the last install (then install again).
-- **Update a mod:** import the newer download, or click **Update from a newer package…** on its row; then **Install
-  load order**.
-- **Uninstall one mod:** **Uninstall this mod** on its row – it leaves the list and the other mods are installed again
-  without it. **Uninstall mods** takes all of them out; the game then reads only its own files.
+- **Update a mod:** import the newer download, or click **Update from a newer package…** on its row; then save the list and restart the game. A project folder stays linked to its original location, so saved edits there apply at the next start without exporting a copy.
+- **Uninstall one mod:** remove or disable its source and save the list. The next game start rebuilds the remaining mods. Disable all sources to restore the game's usual files at the next start.
 
 ## From the command line
 
