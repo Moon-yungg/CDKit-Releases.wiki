@@ -53,6 +53,8 @@ The runtime rebuilds only when something changed: a mod's saved content, the loa
 game's own packages (a game update, or another mod manager's groups such as `dmmma`). Otherwise it starts from the
 cache in about two seconds.
 
+![The runtime's loading screen while it builds the mods](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/asi-loading-building.png)
+
 While it builds, a **loading screen** of its own appears before the game window: the current step (reading the game's
 indexes, merging mods, building tables, texts and files, generating world data and navigation, packing), a progress
 bar with percent, the time so far and the time left, each mod of the list with its state, and the build's warnings.
