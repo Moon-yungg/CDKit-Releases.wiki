@@ -44,8 +44,8 @@ cdkit-cli pac <path.pac> --cloth          a character mesh's cloth simulation, c
 cdkit-cli pbd <path.pbd>                  the cloth data of a flag, tent or rope mesh
 cdkit-cli bnk ui_start_loading_start --hierarchy   a sound bank (path, file or one of its events): events, containers, media
 cdkit-cli bnk replace <bank> <media id> new.wav --project D:\Mods\EmberHollow   one sound replaced in the project's bank
-cdkit-cli game-check                      the game files CDKit's installs changed, after a game update
-cdkit-cli game-check --repair reinstall   put the mods back (--repair remove: take them out); writes the game folder
+cdkit-cli game-check                      game files that installs of older CDKit versions changed, after a game update
+cdkit-cli game-check --repair reinstall   put those mods back (--repair remove: take them out); writes the game folder
 cdkit-cli game-update [--check] [--recent] [<project dir> ...]   the game version against the recorded one: what changed,
                                           every check that depends on it, projects' game files the update changed
 cdkit-cli game-update --accept            the installed game version becomes the reference
@@ -56,30 +56,34 @@ cdkit-cli game-update --accept            the installed game version becomes the
 ```
 cdkit-cli project new D:\Mods\EmberHollow "Ember Hollow" ember_hollow    create a project
 cdkit-cli project status D:\Mods\EmberHollow                            what it changes
-cdkit-cli project build D:\Mods\EmberHollow                             build it
-cdkit-cli project install D:\Mods\EmberHollow                           install it (game closed)
-cdkit-cli project uninstall D:\Mods\EmberHollow                         remove it from the game
+cdkit-cli project install D:\Mods\EmberHollow                           add it to the load order, switched on
+cdkit-cli project uninstall D:\Mods\EmberHollow                         switch it off for the next game start
+cdkit-cli project build D:\Mods\EmberHollow                             a local test build into build\<group> (not used by the game)
+cdkit-cli project export-cdpkg D:\Mods\EmberHollow ember.cdpkg          the project's sources as one .cdpkg
 ```
 
 A line `navigation = 0` in the project's `project.cdkit` skips the NPC navigation step of the build (for projects that
 empty whole regions, where it would take hours).
 
-`project install` / `uninstall` are the game-native install into the game folder. The load order (the editor's
-**Install current mod**) is `cdkit-cli mods`; it stores mod packages and deployment files in `bin64\CDKit` beside the ASI:
+`project install` / `uninstall` are the editor's **Install current mod** / **Disable current mod**. The whole load order
+is `cdkit-cli mods`; it keeps mod packages, the list and the runtime's build in `bin64\CDKit` beside `cdkit.asi`. The
+runtime builds the enabled mods at the next game start:
 
 ```
-cdkit-cli mods                                       the load order and whether it is installed
-cdkit-cli mods add D:\Mods\EmberHollow               add a project (or a .cdpkg) on top; --at N, --off
+cdkit-cli mods                                       the load order with each mod's state and kept packages
+cdkit-cli mods add D:\Mods\EmberHollow               add a project (or a .cdpkg) at the end; --off: switched off
 cdkit-cli mods move 2 1                              entry 2 to the top (higher wins)
+cdkit-cli mods sort                                  the order back to file / folder names
 cdkit-cli mods disable 3                             keep it in the list, leave it out (enable, remove)
 cdkit-cli mods conflicts                             what the mods change in common, and who wins
 cdkit-cli mods choose "<conflict id>" ember_hollow   another winner for one conflict (default: back to the order)
-cdkit-cli mods deploy                                build and install the load order (game closed)
-cdkit-cli mods undeploy                              uninstall it: the game reads only its own files
+cdkit-cli mods deploy                                check conflicts and save the list for the next game start
+cdkit-cli mods undeploy                              switch every mod off: the game reads only its own files
 cdkit-cli mods import D:\Downloads\ember_hollow-1.2.zip  import a shared mod (.cdpkg or mod-site ZIP); updates its entry
 cdkit-cli mods update 2 D:\Downloads\ember-1.3.cdpkg    entry 2 from a newer package of the same mod
+cdkit-cli mods revert ember_hollow                   undo the last update (again: redo)
 cdkit-cli mods info 2                                details of a mod or a package file
-cdkit-cli mods uninstall 2                           take one mod out, install the others again
+cdkit-cli mods uninstall 2                           switch one mod off, keep the others
 cdkit-cli project publish D:\Mods\EmberHollow          .cdpkg + mod-site ZIP with README, screenshots, game build
 ```
 
@@ -205,6 +209,19 @@ cdkit-cli gimmick-edit <key> templates --project <dir>                     the f
 cdkit-cli gimmick-edit <key> frame-add Hold 5 GimmickEvent=OnSwitchOff_FromChild --project <dir>
 cdkit-cli gimmick-edit <key> state-attr Hold SaveState=True Interactionable=False --project <dir>   a state's settings
 cdkit-cli gimmick-remove <key> --project <dir>
+```
+
+## Weather
+
+The [weather](Weather) editor's edits on the command line:
+
+```
+cdkit-cli weather                                    the weather stages: chance, interval, condition, regions
+cdkit-cli weather show Weather_Rainy_Normal          a stage's sequence by named fields
+cdkit-cli weather set Weather_Cloudy_45 cloudiness 1 --project <dir>     one weather value
+cdkit-cli weather stage Weather_Rainy_Jungle chance 50 --project <dir>   when and where a stage plays (every, reset, time, regions, exclude, condition)
+cdkit-cli weather new My_Storm --like Weather_Rainy_Normal --project <dir>   an own weather
+cdkit-cli weather sky _starRatio 2 --project <dir>   the night sky
 ```
 
 ## Play mode
