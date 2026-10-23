@@ -1,6 +1,7 @@
 **[Home](Home)**
 
 **Start**
+- [Playing CDKit mods](Playing-CDKit-Mods) (no CDKit needed)
 - [Installation and updates](Installation-and-Updates)
 - [Getting started](Getting-Started)
 - [Editor overview](Editor-Overview)

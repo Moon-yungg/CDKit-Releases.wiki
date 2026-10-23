@@ -6,6 +6,11 @@ CDKit runtime (`bin64\cdkit.asi`) builds the enabled mods together when the game
 
 > Press **F1** in the mod manager or the publish dialog to open this page.
 
+> **Your players do not need CDKit.** Tell them to get the small **CDKit Runtime** download
+> (`CDKit-Runtime-<version>.zip` on the [releases page](https://github.com/Moon-yungg/CDKit-Releases/releases/latest))
+> and to put your `.cdpkg` into `bin64\CDKit\mods`; [Playing CDKit mods](Playing-CDKit-Mods) explains the rest.
+> Name the CDKit version you published with ("needs CDKit Runtime 0.3.0 or newer").
+
 ## Publish your mod
 
 1. Fill in your mod's **name, version, author and description** under **Project > Mod & start screens…**. Players see

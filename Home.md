@@ -8,6 +8,9 @@ switched off again.
 
 ![The CDKit start page](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/start-page.png)
 
+> **Just want to play mods made with CDKit?** You do not need CDKit: see [Playing CDKit mods](Playing-CDKit-Mods)
+> for the small CDKit Runtime download.
+
 ## New here? Start with these
 
 1. [Installation and updates](Installation-and-Updates) – download CDKit and keep it up to date
@@ -28,6 +31,7 @@ switched off again.
 
 ## Background and tools
 
+- [Playing CDKit mods](Playing-CDKit-Mods) – for players: play CDKit mods without CDKit (the CDKit Runtime)
 - [How mods work](How-Mods-Work) – what CDKit writes, what survives a game update, what is confirmed in the game
 - [Save editor](Save-Editor) – edit a save game: quests, items, equipment, pets, mercenaries, skills and more
 - [Game file integrity and rollback](Game-File-Integrity-and-Rollback) – check and repair the game files, roll back a game update
