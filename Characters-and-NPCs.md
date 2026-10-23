@@ -130,6 +130,11 @@ plays, already selected.
 
 Edits are pending until **Ctrl+S** writes the package into your project; **Ctrl+Z** / **Ctrl+Y** undo and redo.
 
+The two `commonactioninfo` packages under `actionchart/xml/description/` are no action charts: they open on an **On-hit
+and detection** view – the events a hit triggers per character or character group (skill, level, damage, AI event)
+and the attack detection events (distance, reaction, condition). Select a row to change its values; each change is
+saved into the project at once. Not tried in the game yet.
+
 To give **one** character its own animations without touching the others, use step 3 of the
 [New character assistant](New-Characters#step-3--animations).
 
