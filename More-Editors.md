@@ -46,11 +46,11 @@ yet.
 
 ## Mod and start screens
 
-**Project** area > **Build** > **Mod & start screens...** (or the start page). Your mod's name, author, version, URL and
+**Project > Mod & start screens…** (also in the **Project** area > **Mods**, or on the start page). Your mod's name, author, version, URL and
 description, and your own **start screens**: boot splash, the intro clips, the title screen, the loading logo and
 background, title and loading music, the portal at the end of the loading scene and a voice over it, plus the colours
 and fog of the world-entry scene. Each slot shows whether it uses the game's own content or your file, with **Choose…**,
-**Play back** / **Show** and **Reset**. The build turns them into game files. See
+**Play back** / **Show** and **Reset**. They become game files when the mod is built at game start. See
 [Projects and version control](Projects-and-Version-Control#mod--start-screens).
 
 ## Audio

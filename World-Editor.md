@@ -179,8 +179,8 @@ draws no level boxes by default; the selected object's level (or the focused one
 
 ## Saving
 
-World edits are collected until you save: the World tab shows `World *`. Press **Ctrl+S** (or **File > Save**), then
-[build and install](Building-and-Installing). **Ctrl+Z** / **Ctrl+Y** undo and redo; the **History** tab lists every
+World edits are collected until you save: the World tab shows `World *`. Press **Ctrl+S** (or **File > Save**); with
+the project [installed](Building-and-Installing) the change is in the game at the next start. **Ctrl+Z** / **Ctrl+Y** undo and redo; the **History** tab lists every
 step and jumps back to one.
 
-> Objects you delete stay hidden in the level until the build, so undo always works.
+> Objects you delete stay hidden in the level until the mod is built at game start, so undo always works.

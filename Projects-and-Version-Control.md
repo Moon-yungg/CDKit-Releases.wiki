@@ -1,19 +1,20 @@
 # Projects and version control
 
 Your mod is a **project**: a folder that holds everything you changed. The **Project** area (**Ctrl+4**) shows it, keeps
-its history with Git, and builds it.
+its history with Git, and puts it into the game.
 
 The navigator has three sections:
 
 - **Project files** – the files of your project as a tree,
 - **Changes** – Git: what changed since the last commit, commits, branches, history,
-- **Mods** – source registration, runtime state and installed-mod management ([Installing and testing](Building-and-Installing)).
+- **Mods** – whether everything is saved, the CDKit runtime and your mod are installed, with **Install current mod**,
+  **Manage installed mods…** and **Mod & start screens…** ([Installing and testing](Building-and-Installing)).
 
 ## Project files
 
 ![Project files](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/project-files.png)
 
-At the top: the project's name, mod group, how many files it contains, changes and adds, and whether it is built and
+At the top: the project's name, mod group, how many files it contains, changes and adds, and whether it is
 installed. Then the files as a tree with filter; a single click previews a file, a double click opens it.
 
 The buttons above the tree and the right-click menu:
@@ -36,15 +37,15 @@ patches/<game path>.cdpatch   changes to a game file: table rows, texts, level o
 branding/                your own start screens
 blueprints/              your blueprints (.cdkitbp)
 editor/                  editor notes: object groups, locks, notes
-build/<group>/           the result of the build (0.pamt + 0.paz) – can always be deleted
+build/<group>/           only from `cdkit-cli project build` (0.pamt + 0.paz) – can always be deleted
 ```
 
-The patches are small text files that describe *what* changed – they are applied to the game's current file at build
-time. That is why most changes survive a game update ([How mods work](How-Mods-Work)).
+The patches are small text files that describe *what* changed – the runtime applies them to the game's current file
+when it builds the mods at game start. That is why most changes survive a game update ([How mods work](How-Mods-Work)).
 
 ## Mod & start screens
 
-**Project > Mod & start screens...** (or the Build section, or the start page) opens a tab with your mod's details and
+**Project > Mod & start screens…** (or the Mods section, or the start page) opens a tab with your mod's details and
 your own start screens.
 
 ![Mod & start screens](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/mod-and-start-screens.png)
@@ -58,7 +59,7 @@ your own start screens.
   **Reset**.
 - **World entry scene**: the colour of the misty void, the tunnel and the abyss, and the fog density.
 
-Choosing and resetting can be undone (**Ctrl+Z** in the tab). The build turns everything into game files.
+Choosing and resetting can be undone (**Ctrl+Z** in the tab). They become game files when the mod is built at game start.
 
 ## Changes (Git)
 
@@ -87,5 +88,6 @@ passwords.
 
 **Project > Export .cdpkg…** packs the project's source – `project.cdkit`, `files/`, `patches/`, `branding/` – into one
 file. **Project > Open .cdpkg…** unpacks such a file into a new project under `%LOCALAPPDATA%\CDKit\projects\<name>` and
-opens it (an existing project is never overwritten). The receiver then imports and enables it; CDKit builds it at the next game start – see
-[Building and installing](Building-and-Installing#sharing-your-mod).
+opens it (an existing project is never overwritten). To play a shared mod without editing it, import it in **Manage
+installed mods** instead; the runtime builds it at the next game start – see
+[Sharing and combining mods](Sharing-and-Combining-Mods).

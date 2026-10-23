@@ -36,7 +36,8 @@ Each point of the project is listed with its slot and position. **Show in the wo
 
 ## In the game
 
-- Build and install the project as usual ([Building and installing](Building-and-Installing)).
+- Install the project as usual (**Project > Install current mod**, see [Building and installing](Building-and-Installing))
+  and start the game.
 - Use the lantern or **Blinding Flash** near the point: it glows like any undiscovered Abyss Nexus.
 - Stand on it to activate it. From then on it is on the map and you can travel there.
 

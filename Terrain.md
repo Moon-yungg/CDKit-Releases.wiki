@@ -46,11 +46,12 @@ from the spot you click. The star marks favourites; favourites and the last eigh
 
 The same modes are in **Edit > Terrain**, with **Brush radius...** and **Brush strength...**.
 
-## Saving and building
+## Saving and what the build adds
 
 - Terrain strokes are **world edits**: the World tab shows `World *` until you press **Ctrl+S**.
-- When you build, CDKit also updates the **world map** and the **navigation** characters walk on for the changed area.
-  The first build after terrain changes can take up to a minute; later builds reuse that work.
+- When your mod is built at game start, CDKit also updates the **world map** and the **navigation** characters walk on
+  for the changed area. The first start after terrain changes takes longer (the loading screen shows the progress);
+  later starts reuse that work.
 - If the brushes do nothing, zoom in: the ground can only be edited when it is loaded in detail (the status line says
   *zoom in to edit* above 1,500 m).
 

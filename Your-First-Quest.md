@@ -70,7 +70,7 @@ if any part is refused. Afterwards:
 
 - **Open in the quest designer** – the quest with its objectives, ready to be refined
   ([Quest designer](Quest-Designer)). Its checks should report no problems.
-- **Build and play…** – the World tab flies to the giver's place and the [Play panel](Play-Mode-and-Live-Preview)
+- **Save and play** – the World tab flies to the giver's place and the [Play panel](Play-Mode-and-Live-Preview)
   opens; it asks before it writes anything into the game.
 - **Undo** – takes the whole creation back, as long as you have not changed the files since.
 
@@ -78,12 +78,13 @@ if any part is refused. Afterwards:
 
 ## Test it in the game
 
-1. Close the game, then **Build and play…** (or build and install in the **Project** area). Back up your save first.
+1. Close the game, then **Save and play** (or **Project > Install current mod** and start the game). Back up your save
+   first.
 2. At the giver's place: your character stands where the game character stood and offers a conversation ("Hear the
    request" or similar).
 3. The quest is listed under its faction; the marker points at the giver.
 4. Do the objectives – the marker moves on, the second talk shows your lines – and the reward is paid out.
-5. Uninstall the project afterwards if you want the original game back.
+5. Switch the project off afterwards (**Project > Disable current mod**) if you want the original game back.
 
 ## A door for the quest
 
