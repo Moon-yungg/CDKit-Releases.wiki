@@ -1,7 +1,7 @@
 # Getting started
 
-This page takes you from the first start to your first change in the game: the setup, a project, a change, the build
-and the install. It takes about ten minutes.
+This page takes you from the first start to your first change in the game: the setup, a project, a change and the
+install. It takes about ten minutes.
 
 ## 1. The first-start setup
 
@@ -17,14 +17,13 @@ Then CDKit opens the **Setup** tab with three short steps. Everything can be cha
 1. **Language and appearance** – the language of the editor (11 languages), the theme (System, Dark, Light), the accent
    colour and the density (*Compact*, or *Comfortable* for more room). Every choice applies at once.
 2. **Game folder** – CDKit shows the folder it found through Steam. Click **Apply** or choose another one with
-   **Browse…**. No game installed yet? Click **Later**: projects, their files and texts, the build and this wiki work
-   without it.
+   **Browse…**. No game installed yet? Click **Later**: projects, their files and texts and this wiki work without it.
 3. **First project** – see the next step.
 
 ## 2. Create a project
 
-A **project** is a folder that collects everything you change. CDKit builds your project into an extra package the
-game loads on top of its data; the few game files it adjusts to load it are put back when you uninstall
+A **project** is a folder that collects everything you change. When the game starts, the CDKit runtime builds your
+project into an extra package the game loads on top of its data; the game's own files stay unchanged
 ([How mods work](How-Mods-Work)).
 
 ![Step 3 of the setup: the first project](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/setup-project.png)
@@ -52,11 +51,11 @@ Next time, CDKit reopens your last project automatically, together with the tabs
 
 | Card | What it shows |
 | --- | --- |
-| **Project** | Your open project: mod group, version, author, how many game files it changes, whether it is installed – and **the next sensible step** as a button: *Save all* when something is unsaved, *Build…* when the project changed since the last build, *Install into game…* when it is built, *Start the game* when it is installed. Below: **Mod & start screens…**, **Switch project…** and more under **…** |
+| **Project** | Your open project: mod group, version, author, how many game files it changes, whether it is installed – and **the next sensible step** as a button: *Save all* when something is unsaved, *Install current mod* when the project is not in the mod list yet, *Start the game* when it is installed. Below: **Mod & start screens…**, **Switch project…** and more under **…** |
 | **Continue** | Reopens the tabs of your last session for this project |
 | **Recent projects** | One click to switch; projects that no longer exist are grey and can be removed from the list |
 | **Wizards and tools** | New character, new letter, quest designer, NPC manager, skill manager, world map, model and character import, Unreal import … |
-| **Getting ready** | Game folder, game data, project, the runtime plugin for play mode, the MCP server – each with the fix next to it when something is missing |
+| **Getting ready** | Game folder, game data, project, the World Builder plugin for play mode, the MCP server – each with the fix next to it when something is missing |
 | **Sample project** | Create the sample project at any time |
 | **Learn** | This wiki (one page per area), video tutorials and our Discord |
 
@@ -82,12 +81,15 @@ More: [Items, shops and loot](Items-Shops-and-Loot), [World editor](World-Editor
 
 ## 5. Put it into the game
 
-1. **Close the game** if it is running.
-2. On the start page click **Build…**, check the list of files and click **Build**. Then click **Install into game…**
-   and confirm. (Or: **Project** area > **Build**, or **Ctrl+Shift+B**.)
-3. Start Crimson Desert – your change is there.
+1. **Close the game** if it is running. You need an **ASI loader** in the game's `bin64` folder once (for example
+   Ultimate ASI Loader), see [Installing and testing](Building-and-Installing#what-you-need-once).
+2. On the start page click **Install current mod** (or **Project > Install current mod**). Your project joins the mod
+   list, and CDKit installs its runtime `cdkit.asi` into `bin64` if needed.
+3. Start Crimson Desert. The first start after a change builds your mod (a CDKit loading screen shows the progress) –
+   then your change is there.
 
-To remove the mod again: **Project > Uninstall from the game...**. Details, sharing and what to do after a game update:
+From now on the project stays linked: save an edit and it is in the game at the next start. To switch the mod off:
+**Project > Disable current mod**. Details, several mods and what happens after a game update:
 [Building and installing](Building-and-Installing).
 
 > Want to test without starting the whole game? **Game > Play here** (**F5**) starts the game with only the place you are

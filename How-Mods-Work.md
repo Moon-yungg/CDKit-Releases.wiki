@@ -8,17 +8,20 @@ CDKit – but it answers most "why" questions.
 Crimson Desert reads its data from **packages** (pack groups `0000`, `0001`, … in the game folder). A small index,
 `meta\0.papgt`, lists them in order; for every file the game takes the first package that has it.
 
-A CDKit mod is **one more package** (`0.pamt` + `0.paz`) entered at the **top** of that list. The game then finds your
-version of a file first.
+CDKit adds **one more package** (`0.pamt` + `0.paz`) at the **top** of that list, so the game finds your version of a
+file first – but it never writes it into the game's package folders or edits `meta\0.papgt`.
 
-### The load order (default): game pack files stay unchanged
+### The runtime and the load order: game pack files stay unchanged
 
-**Install current mod** and **Manage installed mods** work with a **load order**: your projects and `.cdpkg` packages,
-sorted by source file or folder name (first wins). At game start the runtime builds all enabled mods together into **one** package in `bin64\CDKit`, beside
-`cdkit.asi`. The small runtime in `bin64` (loaded by an ASI loader) shows the game, when it starts, a package list with
-that package on top and the texture headers and level index entries it needs – it reads the game's current files each
-time and leaves the game's pack files unchanged. Imported `.cdpkg` files and the load order are kept in this same
-`CDKit` folder. Older app-data mod deployments and imported packages are copied here the first time CDKit manages them.
+**Install current mod** and **Manage installed mods** work with a **load order**: your project folders and `.cdpkg`
+packages in `bin64\CDKit\mods`, in the order you set (drag, **Move up** / **Move down**; the first wins; new mods go to
+the end). The small runtime `cdkit.asi` in `bin64` (loaded by an ASI loader) does the rest when the game starts:
+
+1. it reads the mods and the order, and checks whether anything changed since the last start;
+2. if so, it builds all enabled mods together into **one** package in `bin64\CDKit` (with a
+   [loading screen](Building-and-Installing#what-happens-at-game-start) while it works), else it reuses the last one;
+3. it shows the game a package list with that package on top, plus the texture header and level index entries the
+   mods need – composed from the game's current files every time, while the files on disk stay as they are.
 
 - **Several mods at once:** where two mods change different things of the same file (two rows of one table, two
   objects of one level), both changes are kept. Where they change the *same* thing, the higher entry wins; **Check
@@ -29,12 +32,14 @@ time and leaves the game's pack files unchanged. Imported `.cdpkg` files and the
   once for all mods together.
 - Mods of other mod managers (DMM) keep working; where both change the same file, CDKit's load order wins.
 - Steam's **Verify integrity of game files** and game updates leave your mods alone (`cdkit.asi`, the ASI loader and
-  `bin64\CDKit` are alongside the game). **Uninstall mods** takes the load order out; the game then reads only its own
-  files.
+  `bin64\CDKit` are alongside the game). **Disable all mods** switches the load order off; the game then reads only its
+  own files at the next start.
 
 ### After a game or mod-manager update
 
-The runtime checks the current game packages and mounted external groups at the next start, rebuilding enabled sources when their content changed. This includes named groups such as `dmmma`. Project folders stay linked to their saved sources; imported packages use the current imported version. The editor no longer offers prebuilt PAZ/PAMT installation.
+The runtime checks the game's packages and the mounted groups of other mod managers (such as `dmmma`) at every start
+and builds the enabled mods again when they changed. Project folders stay linked to their saved sources; imported
+packages use the version you imported.
 
 Whether CDKit still reads the new version's files correctly, and which of your projects use files the update changed,
 is a separate check: [Game updates](Game-Updates).
@@ -42,21 +47,21 @@ is a separate check: [Game updates](Game-Updates).
 ## Changes, not copies
 
 The game always loads whole files – it has no idea of "changes". CDKit keeps the changes **in your project** and applies
-them to the game's current file **when you build**:
+them to the game's current file **when the mods are built** (at game start, by the runtime):
 
 | In the project | Used for |
 | --- | --- |
 | `patches/<path>.cdpatch` | table rows (items, quests, NPCs …), texts, objects in levels, small byte ranges – a readable list of *what* changed |
 | `files/<path>` | new files and whole replacements: models, textures, terrain tiles, scenes |
 
-After a game update the runtime **builds again**: the patches are applied to the *new* game files, so your item still has its new
+After a game update the runtime **builds again** at the next start: the patches are applied to the *new* game files, so your item still has its new
 price even if the update changed other columns of the same table. A patch that no longer fits is reported, never applied
 half.
 
 ## What the build adds by itself
 
 - **World map**: new land you created is painted into the map.
-- **Navigation**: where characters can walk, regenerated for changed terrain and levels (cached in `build/navgen.cache`).
+- **Navigation**: where characters can walk, regenerated for changed terrain and levels.
 - **Prefab index**: new prefabs are entered in the game's index – without the entry the game would crash as soon as a
   character wearing them appears.
 - **Animations per character**: your character's own clips get their own copy of the action charts, other characters

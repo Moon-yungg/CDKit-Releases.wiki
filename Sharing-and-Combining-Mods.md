@@ -1,8 +1,8 @@
 # Sharing and combining mods
 
 CDKit mods travel as one file. You **publish** your project as a package; other players **import** it in their mod
-manager, combine it with other mods, and install them all together. The game's own files stay unchanged: the CDKit runtime (`bin64\cdkit.asi`) builds the
-enabled mods together when the game starts and shows them to the game.
+manager, combine it with other mods, and the game loads them all together. The game's own files stay unchanged: the
+CDKit runtime (`bin64\cdkit.asi`) builds the enabled mods together when the game starts and shows them to the game.
 
 > Press **F1** in the mod manager or the publish dialog to open this page.
 
@@ -56,16 +56,25 @@ table rows, texts, level objects) land on the game version they have.
 
 ## Install, update, uninstall
 
-- **Install runtime and save mod list** (game closed) saves the enabled sources and updates the runtime. The game builds them together at the next start. You need an ASI loader in
+- **Install runtime and save mod list** (game closed) checks for blocking conflicts, saves the list and installs or
+  updates the runtime. Switching a mod on or off, reordering and choosing winners are saved as you make them. The
+  runtime builds the enabled mods at the next game start, with a
+  [loading screen](Building-and-Installing#what-happens-at-game-start) while it works. You need an ASI loader in
   `bin64` (for example Ultimate ASI Loader) so the game loads `cdkit.asi`.
+- **Without the editor:** a player can also drop a `.cdpkg` into `bin64\CDKit\mods` and start the game; it is added at
+  the end of the list, switched on ([The mods folder](Building-and-Installing#the-mods-folder)).
 - Each mod shows its **state**: *Installed*, *Not installed yet* (new, or an update waiting – the row shows the
   installed version), *Changed since the install* (a project you edited), *Disabled* or *Missing*. Above the list,
-  CDKit says when the list differs from what is in the game, which mods **leave the game at the next install**, and
-  when the **game was updated** since the last install (then install again).
-- **Update a mod:** import the newer download, or click **Update from a newer package…** on its row; then save the list and restart the game.
+  CDKit says when the sources changed since the last build, which mods **leave the game at the next game start**, and
+  when the **game changed** since the last build – in both cases the runtime builds again at the next start by itself.
+- **Update a mod:** import the newer download, or click **Update from a newer package…** on its row, then restart the
+  game.
 - **Undo an update:** **Undo update** on the mod's row brings the previous version back (CDKit keeps the last three
-  versions of each mod); clicking it again returns to the newer one. **Ctrl+Z** in the mod manager does the same. A project folder stays linked to its original location, so saved edits there apply at the next start without exporting a copy.
-- **Uninstall one mod:** remove or disable its source and save the list. The next game start rebuilds the remaining mods. Disable all sources to restore the game's usual files at the next start.
+  versions of each mod); clicking it again returns to the newer one. **Ctrl+Z** in the mod manager does the same. A
+  project folder stays linked to its original location, so saved edits there apply at the next start without exporting
+  a copy.
+- **Uninstall one mod:** **Disable mod** on its row (or its switch), or **Remove from load order**; the files stay on
+  disk. The next game start rebuilds the remaining mods. **Disable all mods** gives you the plain game at the next start.
 
 ## From the command line
 
@@ -76,8 +85,9 @@ cdkit-cli mods list                                      the load order with eac
 cdkit-cli mods move 3 1                                  move the third mod to the top
 cdkit-cli mods revert ember_hollow                       undo the last update of a mod
 cdkit-cli mods conflicts                                 conflicts and who wins (mods choose to change it)
-cdkit-cli mods deploy                                    save the list and install the runtime (game closed)
+cdkit-cli mods deploy                                    check conflicts and save the list (game closed)
 cdkit-cli mods uninstall 2                               switch one mod off, keep the others
+cdkit-cli mods sort                                      back to name order
 ```
 
 More in [Command line](Command-Line). How the load order works inside: [How mods work](How-Mods-Work) and
