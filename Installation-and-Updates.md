@@ -6,6 +6,8 @@
 - **Crimson Desert** installed through Steam
 - A graphics card with **DirectX 12** for the 3D views
 - The **Microsoft Edge WebView2 Runtime** – already part of Windows 11 and of every up-to-date Windows 10
+- An **ASI loader** in the game's `bin64` folder (for example Ultimate ASI Loader) so the game loads CDKit's runtime
+  `cdkit.asi` and with it your mods – see [Installing and testing](Building-and-Installing#what-you-need-once)
 - Optional: the **World Builder plugin** (`cdmodkit.asi`) for [play mode and live preview](Play-Mode-and-Live-Preview)
 - Optional: **Unreal Engine** (Epic Games Launcher) to [import Unreal/MetaHuman packages](Importing-Models#unreal-engine-packages)
 - Optional: the **Dokany 2.x** driver for the [virtual drive](Virtual-Drive)
@@ -32,9 +34,9 @@ Then the **setup** opens: language and appearance, the game folder, and your fir
 `bin64\CrimsonDesert.exe` (usually `...\steamapps\common\Crimson Desert`). You can change it any time in
 **Settings > Game folder** – **Apply now** takes effect without a restart.
 
-> CDKit never changes the game's own files. Installed mods are kept by CDKit and shown to the game when it starts (the
-> `cdkit.asi` runtime in `bin64`), so Steam's file check and game updates leave them alone – see
-> [How mods work](How-Mods-Work).
+> CDKit never changes the game's own files. Installed mods are kept in `bin64\CDKit`, and the `cdkit.asi` runtime in
+> `bin64` builds them and shows them to the game when it starts, so Steam's file check and game updates leave them
+> alone – see [How mods work](How-Mods-Work).
 
 ## Updates
 
@@ -93,14 +95,14 @@ say so too.
 | What | Where |
 | --- | --- |
 | Settings (`webeditor.json`), preview pictures, caches, crash-recovery snapshots | the `CDkit` folder next to `CDkit.exe` |
-| Backups of the game's package list | `%LOCALAPPDATA%\CDKit\backups` |
+| Installed mods, their load order and the runtime's build and log | `bin64\CDKit` in the game folder, beside `cdkit.asi` |
+| Backups of the game's package list (only from older CDKit versions that installed into the pack files) | `%LOCALAPPDATA%\CDKit\backups` |
 | Crash reports | `%LOCALAPPDATA%\CDKit\crashes` |
 | Your mods | the project folders you create |
 
 ## Uninstall CDKit
 
-1. If you want the game back to its original state, uninstall your mods first: **Project** area > **Build** >
-   **Uninstall from the game...** (for each installed project).
+1. If you want the game without mods, choose **Project > Manage installed mods… > Disable all mods** first.
 2. Delete the CDKit folder.
-
-Steam's **Verify integrity of game files** restores the game's original state at any time as well.
+3. To remove the runtime completely, delete `cdkit.asi` and the `CDKit` folder from the game's `bin64` folder (and the
+   ASI loader, if nothing else uses it). Steam's file check does not remove them, because they are not game files.

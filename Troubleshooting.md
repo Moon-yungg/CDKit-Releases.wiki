@@ -10,28 +10,34 @@ Windows 10; if it is missing, install it from Microsoft ("WebView2 Runtime, Ever
 **Settings > Game folder** (or **Game > Set game folder...**): choose the folder that contains `bin64\CrimsonDesert.exe`
 – usually `...\steamapps\common\Crimson Desert` – and click **Apply now**. No restart needed.
 
-## "… is in use (is the game running?)" when installing
+## "Close Crimson Desert before changing the runtime or installed mods."
 
-Close Crimson Desert completely (check the task manager) and install again. The game locks its packages while it runs.
+Close Crimson Desert completely (check the task manager) and try again. The game holds the runtime and its mod build
+open while it runs.
 
 ## My changes are not in the game
 
 1. Did you **save**? Tabs with unsaved edits show a `*`; the status bar shows how many are unsaved.
-2. Did you **build and install** after the last change? **Build** only creates the local package. **Install into the game...**
-   rebuilds and installs it; the Build section and start page mark a mounted but stale or incomplete package *out of date*.
-3. Was there a **game update**? Build and install again – see
-   [Building and installing](Building-and-Installing#after-a-game-update).
-4. Does another mod change the same thing? The mod installed **last** wins.
-5. Look at **Problems** (**Ctrl+J**): the build reports what it had to leave out.
+2. Is the project in the mod list and **switched on**? **Project > Install current mod** adds it; **Manage installed
+   mods** shows its state. Then **restart the game** – mods are built when the game starts.
+3. Is an **ASI loader** in `bin64`? Without one the game never loads `cdkit.asi` and no CDKit mod appears
+   ([Installing and testing](Building-and-Installing#what-you-need-once)).
+4. Did the build at game start fail? The loading screen says so; read `bin64\CDKit\runtime\cdkit-redirect.log`.
+5. Does another mod change the same thing? The mod **higher in the load order** wins, unless you chose another winner
+   under **Check conflicts**.
+6. Look at **Problems** (**Ctrl+J**): it reports what a build had to leave out.
+
+After a game update nothing needs to be done: the runtime builds your mods again at the next start
+([Building and installing](Building-and-Installing#after-a-game-update)).
 
 If Install reports that readback verification failed, CDKit has removed the project group from the mount index. Check
 the Output panel for the verification error, correct the cause, then install again.
 
 ## The world looks broken: sunken or floating buildings
 
-Another mod is installed that changes the same levels (for example an older test build of your own project). Check
-**Getting ready** on the start page and `cdkit-cli info`: every group above `0000` is a mod. Uninstall the ones you do not
-want – CDKit shows the world as the game would load it, including other installed mods.
+Another mod changes the same levels (for example an older copy of your own project in the mod list, or a mod of another
+mod manager). Check **Manage installed mods** and `cdkit-cli info`: every group above `0000` is a mod. Switch off or
+remove the ones you do not want – CDKit shows the world as the game would load it, including other installed mods.
 
 ## Doors and other gimmicks in one area stop working
 
@@ -43,24 +49,35 @@ uninstall the other mod. See [Sector levels](World-Editor#sector-levels).
 
 ## The game crashes or behaves strangely after installing my mod
 
-1. Uninstall the mod (**Project** area > **Build** > **Uninstall from the game...**) and check that the game works again.
+1. Switch the mod off (**Project > Disable current mod**, or **Disable all mods** in **Manage installed mods**), start
+   the game and check that it works again.
 2. Undo your last changes, or remove files from the project, until you find the cause. Your Git history
    ([Changes](Projects-and-Version-Control#changes-git)) makes this much easier.
-3. Steam's **Verify integrity of game files** always restores the original game.
+3. If the game does not start at all, move `cdkit.asi` out of `bin64` (the game then starts without any CDKit mod);
+   Steam's **Verify integrity of game files** restores the game's own files.
 
 Please report the problem with **Help > Report a bug…** (see [below](#reporting-a-bug-or-suggesting-a-feature)) or on
 [Discord](https://discord.gg/HfkShRJZU), with what you changed.
 
 ## "Game files changed" when CDKit starts
 
-A game update, Steam's file check or another mod tool replaced game files that CDKit changed when it installed a mod (the
-package list `meta\0.papgt`, or a base package index for an edited sector level). Quit the game and choose
-**Reinstall mods** to put your mods back, or **Remove mods** to take them out and restore the game's files. If CDKit says
-it cannot repair the files, let Steam **Verify integrity of game files**. Details: [How mods work](How-Mods-Work#after-a-game-update).
+This only concerns mods that an **older CDKit version** installed straight into the game's pack files: a game update,
+Steam's file check or another mod tool replaced game files that such an install changed (the package list
+`meta\0.papgt`, or a base package index for an edited sector level). Quit the game and choose **Reinstall mods** to put
+them back, or **Remove mods** to take them out and restore the game's files. If CDKit says it cannot repair the files,
+let Steam **Verify integrity of game files**. Mods in the current load order are not affected: the runtime leaves the
+game's files alone ([How mods work](How-Mods-Work#after-a-game-or-mod-manager-update)).
+
+## The loading screen appears every time I start the game
+
+The runtime builds again when a mod, the load order, a conflict choice or the game's packages changed. If nothing
+changed and it still builds every time, a tool may be touching game files outside `bin64` (their size or modification
+time changes); `bin64\CDKit\runtime\cdkit-redirect.log` records what the runtime found and what it decided.
 
 ## How do I get rid of all mods?
 
-Uninstall them in CDKit, or let Steam **Verify integrity of game files**.
+**Project > Manage installed mods… > Disable all mods**; the game reads only its own files at the next start. To remove
+CDKit's runtime as well, delete `cdkit.asi` and the `CDKit` folder from `bin64`.
 
 ## The 3D view is slow
 

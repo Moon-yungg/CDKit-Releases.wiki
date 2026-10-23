@@ -32,8 +32,9 @@ The result:
 
 *No missing, modified, or added game files were found.* means the game is exactly as Steam installed it.
 
-Installed mods show up here too: CDKit's mod packages as **added files**, the game's package list (`meta\0.papgt`) as a
-**modified file**. That is expected – see [How mods work](How-Mods-Work).
+Installed mods show up here too: CDKit's runtime (`bin64\cdkit.asi`), the ASI loader and the mod folder `bin64\CDKit`
+as **added files**. That is expected – see [How mods work](How-Mods-Work). Mods that an older CDKit version installed
+into the pack files also show the game's package list (`meta\0.papgt`) as a **modified file**.
 
 ### Repair
 
@@ -45,9 +46,9 @@ If files are missing or damaged, **Repair missing and damaged files** appears un
    each download.
 3. Review the list, then **Apply repair**. The files are written the same safe way as a rollback.
 
-A repair puts back the original of every modified file – including the package list your mods changed. Added files
-(your mod packages) stay. Reinstall your mods afterwards, or let CDKit do it when it reports *Game files changed* on its
-next start.
+A repair puts back the original of every modified file. Added files (the runtime and your mods in `bin64\CDKit`) stay,
+and the runtime builds your mods against the repaired files at the next game start. Mods an older CDKit installed into
+the pack files are put back when CDKit reports *Game files changed* on its next start (**Reinstall mods**).
 
 ## Roll back game version
 
@@ -102,8 +103,8 @@ While a rollback task is pending (downloading, paused, ready or applying), the d
 unavailable. Finish it, or click **Cancel** to give it up. After a restart CDKit reopens the dialog at the step where the
 task stopped.
 
-> A rollback also replaces the package list, so CDKit reports *Game files changed* afterwards: choose **Reinstall mods**.
-> A mod built for a newer game version may not work with the older one.
+> After a rollback the runtime builds your mods against the older game files at the next start. A mod made for a newer
+> game version may not work with the older one (the mod list marks it **Other game build**).
 
 ## Steam sign-in
 
@@ -141,9 +142,9 @@ account write access to the game folder and to Steam's app manifest of the game,
   CDKit puts back the exact permissions the folder had before, and Steam can update the game again.
 - You can tick the box yourself too, to hold the current version (the game must be closed).
 - Only one game folder can be blocked at a time.
-- Installing or uninstalling a mod with CDKit (editor or `cdkit-cli`) still works while the block is on: CDKit lifts it
-  for its own write and puts it back right after, and says so in the log. If CDKit is closed in between, it puts the
-  block back on its next start.
+- Changing the mod list or the runtime with CDKit (editor or `cdkit-cli`) still works while the block is on: CDKit
+  lifts it for its own write and puts it back right after, and says so in the log. If CDKit is closed in between, it
+  puts the block back on its next start.
 
 Other tools cannot write into the game folder while it is blocked – allow updates first, or install through CDKit.
 

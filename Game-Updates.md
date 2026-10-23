@@ -59,20 +59,23 @@ were changed by the update, and lists them:
 And how your project holds the file:
 
 - *changed by the project: the next build applies the change to the new file* – a table row, a text, a level object:
-  your change carries over when you build again.
+  your change carries over, because the runtime builds the mods again at the next game start.
 - *override: it still holds the old game file* – your project replaces the whole file. It still contains the **old**
   version: check it against the new game file and redo your change on the new one, or the update's changes to that file
   are lost while your mod is installed.
 
-**Rebuild and reinstall this project.** for an installed one – **Build** and **Install** again so it is made from the new
-game files ([Building and installing](Building-and-Installing#after-a-game-update)).
+**Rebuild and reinstall this project.** for an installed one – with the current runtime that happens by itself: the
+next game start builds the enabled mods from the new game files
+([Building and installing](Building-and-Installing#after-a-game-update)). Redo changes in overrides first.
 
 ## After an update, step by step
 
 1. Let Steam update the game (allow updates first if you blocked them).
-2. Start CDKit. If it offers **Reinstall mods** or **Remove mods**, choose one ([How mods work](How-Mods-Work#after-a-game-update)).
+2. Start CDKit. If it offers **Reinstall mods** or **Remove mods** (only for mods an older CDKit installed into the
+   pack files), choose one ([Troubleshooting](Troubleshooting#game-files-changed-when-cdkit-starts)).
 3. Click **Game updated** and **Run the check**.
-4. Rebuild and reinstall the projects it lists; redo the changes in overrides it marks.
+4. Redo the changes in overrides it marks. Your mods are built from the new game files at the next game start (the
+   loading screen shows it).
 5. **Accept this game version**.
 
 ## Command line
