@@ -14,6 +14,7 @@
 - [Spawns](Spawns)
 - [Travel points](Travel-Points)
 - [Gimmick charts](Gimmick-Charts)
+- [Weather](Weather)
 - [Play mode and live preview](Play-Mode-and-Live-Preview)
 
 **Story**
