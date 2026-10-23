@@ -7,7 +7,7 @@ include row keys, names, decoded field values and localized text.
 
 - Press **Ctrl+P** to search from anywhere. Press **Enter** to open a result.
 - Press **Ctrl+Shift+F** to show the search results in the bottom panel.
-- Select the **Search** icon on the activity bar, or press **Ctrl+8**, to keep search open in the navigator while you work.
+- Select the **Search** icon on the activity bar, or press **Ctrl+2**, to keep search open in the navigator while you work.
 
 Use a prefix to focus the search:
 

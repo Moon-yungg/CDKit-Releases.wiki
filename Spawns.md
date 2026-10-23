@@ -1,7 +1,7 @@
 # Spawns
 
 Spawns decide **which creatures and people appear where, when and how many**: wolves in a forest, birds in the sky, fish
-in a lake, passers-by on a road, patrols of a faction. They live in the **World** area (**Ctrl+2**) > **Spawns**.
+in a lake, passers-by on a road, patrols of a faction. They live in the **World** area (**Ctrl+3**) > **Spawns**.
 
 ![A faction patrol in the Spawns editor](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/spawns.png)
 

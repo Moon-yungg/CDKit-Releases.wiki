@@ -66,14 +66,14 @@ Untick *Show the start page when CDKit starts* in **Settings > Startup** to star
 
 **Rename an item:**
 
-1. Press **Ctrl+4** (the **Data** area). The navigator shows **Items**.
+1. Press **Ctrl+6** (the **Data** area). The navigator shows **Items**.
 2. Type a name into the search box, e.g. `bread`, and **double-click** the item. It opens in its own tab.
 3. On **Name and text**, change the **Name**.
 4. Press **Ctrl+S**. The `*` after the tab name disappears – the change is in your project.
 
 **Or move something in the world:**
 
-1. Press **Ctrl+2** (the **World** area) and type a place into **Go to place or x, z** at the top of the World tab, e.g.
+1. Press **Ctrl+3** (the **World** area) and type a place into **Go to place or x, z** at the top of the World tab, e.g.
    `Hernand`.
 2. Click a building, drag one of the coloured arrows of the gizmo.
 3. Press **Ctrl+S**.

@@ -1,13 +1,15 @@
 # Characters and NPCs
 
-The **Characters** area (**Ctrl+5**) holds everything about people and creatures. Its navigator has two tools at the
-top – **Character import** and **New character** – and the sections **NPCs**, **Characters**, **Clothing** and
-**Action charts**.
+The **Characters** area (**Ctrl+7**) holds everything about people and creatures. Its navigator has two tools at the
+top – **Character import** and **New character** – and the sections **Characters**, **Clothing**, **Body & Face Finder**
+and **Action Charts**.
 
-- **NPCs** – the characters **you** created, with all their settings.
-- **Characters** – every character of the game, to look at and to give a new model.
+- **Characters** – every character of the game and the NPCs **you** created in one list; the **Modified** chip shows
+  only yours and the game characters your project changes. **+** (**New NPC**) adds an NPC.
 - **Clothing** – equipment and NPC clothing and what they are made of.
-- **Action charts** – which animations a character plays for which action.
+- **Body & Face Finder** – the game's body, face, eye, hair and clothing models, filtered by kind, to find a part for a
+  look.
+- **Action Charts** – which animations a character plays for which action.
 
 ## NPCs
 
@@ -36,8 +38,8 @@ An NPC needs a look. On **General > Appearance** there are four ways:
 | **Loot** | What it drops (item, chance, minimum, maximum) and which weapons it carries – rows open in the inspector's **Loot** part |
 | **AI** | Its behaviour tree, and with a project its values: see [The AI](#the-ai) below |
 
-**Ctrl+S** saves the NPC into the project. **Delete NPC** (in the tab or by right-clicking it in the NPCs list) removes
-it together with its texts and loot; **Undo** in the message that follows, or **Ctrl+Z** in the NPCs list, brings it
+**Ctrl+S** saves the NPC into the project. **Delete NPC** (in the tab or by right-clicking it in the Characters list) removes
+it together with its texts and loot; **Undo** in the message that follows, or **Ctrl+Z** in the Characters list, brings it
 back.
 
 > An NPC the player should **talk to in a quest** must behave like a **unique** character (a merchant, a quest giver):

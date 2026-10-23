@@ -2,7 +2,7 @@
 
 ## Skills
 
-**Data** area (**Ctrl+4**) > **Skills**. The skill trees are grouped by character (Kliff, Yann, Damiane, Oongka) and by
+**Data** area (**Ctrl+6**) > **Skills**. The skill trees are grouped by character (Kliff, Yann, Damiane, Oongka) and by
 faction or craft; double-click one to open it.
 
 ![A skill tree](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/skills.png)

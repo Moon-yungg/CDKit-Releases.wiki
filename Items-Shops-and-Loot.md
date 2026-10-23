@@ -1,6 +1,6 @@
 # Items, shops and loot
 
-All three live in the **Data** area (**Ctrl+4**). The navigator's sections are **Items**, **Shops**, **Drops**,
+All three live in the **Data** area (**Ctrl+6**). The navigator's sections are **Items**, **Shops**, **Drops**,
 **Skills**, **Knowledge** and **Tables** (the ones that do not fit are under **⌄**). Every item, shop and drop set opens
 as its own tab, so you can have an item, the shop that sells it and the loot that drops it side by side.
 

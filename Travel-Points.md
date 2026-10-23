@@ -2,7 +2,7 @@
 
 A travel point is an **Abyss Nexus of your own**: the lantern and **Blinding Flash** reveal it, the player activates it
 by standing on it, then it shows on the map and the player can fast travel there – exactly like the game's own Abyss
-Nexuses. Travel points live in the **World** area (**Ctrl+2**) > **Travel points** (under **More sections** when the
+Nexuses. Travel points live in the **World** area (**Ctrl+3**) > **Travel points** (under **More sections** when the
 navigator is narrow).
 
 ## A new travel point

@@ -1,7 +1,7 @@
 # Data tables
 
 Behind every item, character, skill, quest and shop are **data tables** – long lists of values. The comfortable editors
-(items, shops, quests …) change these tables for you. **Data** area (**Ctrl+4**) > **Tables** gives you direct access to
+(items, shops, quests …) change these tables for you. **Data** area (**Ctrl+6**) > **Tables** gives you direct access to
 all 134 of them.
 
 > This is the expert view. If there is an editor for what you want to change, use that one.
@@ -18,7 +18,7 @@ all 134 of them.
    to resize. Each table keeps its sort and column widths, also after a restart.
 
 You can also search table contents from anywhere: use **Ctrl+P** with `t:` (for example, `t: sword`) or open the
-**Search** activity area with **Ctrl+8**. Select a result to open that row in the table editor.
+**Search** activity area with **Ctrl+2**. Select a result to open that row in the table editor.
 
 Other editors jump straight to a row with **Advanced row** or **Table row**.
 

@@ -7,7 +7,7 @@ icon, placed anywhere in the world.
 
 ## Create a letter
 
-1. **Ctrl+3** (**Story**) > **Letters** > **New letter** (or the **New letter** tile on the start page). You need an open
+1. **Ctrl+5** (**Story**) > **Letters** > **New letter** (or the **New letter** tile on the start page). You need an open
    project.
 2. **Made as**: **An own letter** (the default) – you choose every part yourself. **Start from an existing letter** makes
    a copy of one of the game's readable items instead (its icon, look and kind come along; over 900 to choose from).
@@ -42,7 +42,7 @@ game letter was read in the game.
 
 ## Put it into the world
 
-1. In the World tab (**Ctrl+2**), point the camera where the letter should lie.
+1. In the World tab (**Ctrl+3**), point the camera where the letter should lie.
 2. Back in the letter's tab, click **Place at the camera** – in the toolbar or in the inspector's **Letter placement**
    part. It lands on the ground in the middle of the view, the way the game lays down items.
 3. **Ctrl+S** in the World tab.

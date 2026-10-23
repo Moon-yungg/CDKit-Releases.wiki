@@ -23,7 +23,6 @@ triggers them.
 | **Ctrl+J** | Show / hide the bottom panel |
 | **Ctrl+,** | Settings |
 | **Ctrl+N** / **Ctrl+O** | New / open project |
-| **Ctrl+Shift+B** | Build… |
 | **Ctrl+M** | World map |
 | **F1** | The wiki page for what you are doing |
 | **Ctrl+F1** | Keyboard shortcuts (this list, in the editor) |
@@ -44,7 +43,7 @@ clicked last; in a 3D view or the Outliner they act on the selected objects. Any
 | Where | **Delete** | **F2** | **Ctrl+D** | **Ctrl+C** |
 | --- | --- | --- | --- | --- |
 | Project files | Delete the selected files | Rename the file | | Copy the path |
-| Characters > NPCs | Delete the NPC | | | Copy the key |
+| Characters > Characters (your NPCs) | Delete the NPC | | | Copy the key |
 | Story > Letters | Delete the letter | | | Copy the key |
 | Data > Items | | | Duplicate as a new item | Copy the key |
 | Other entity lists | | | | Copy the key |

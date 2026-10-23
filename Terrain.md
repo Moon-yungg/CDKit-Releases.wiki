@@ -4,7 +4,7 @@ CDKit reshapes and repaints the ground of the open world, paints vegetation, and
 
 ## The terrain tools
 
-1. Open the World tab (**Ctrl+2**) and fly to the area – close enough that the ground is loaded in detail.
+1. Open the World tab (**Ctrl+3**) and fly to the area – close enough that the ground is loaded in detail.
 2. Click **Tools** in the World tab's toolbar. A panel opens over the view with the tabs **Gizmo**, **Terraforming**,
    **Texture painting**, **Vegetation**, **NPC routes** and **Roads**.
 3. Pick a mode, hold the **left mouse button** over the ground and paint. The brush outline lies on the ground under the

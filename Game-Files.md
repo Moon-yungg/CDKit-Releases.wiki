@@ -1,6 +1,6 @@
 # Game files
 
-The **Assets** area (**Ctrl+6**) shows every file of the game – over two million – as the game sees them, merged from
+The **Assets** area (**Ctrl+8**) shows every file of the game – over two million – as the game sees them, merged from
 all its packages. You can look at any of them, export them, or replace them with your own version.
 
 ![A model opened from Game files](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/model-view.png)

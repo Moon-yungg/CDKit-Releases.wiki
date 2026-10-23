@@ -4,7 +4,7 @@ A gimmick is an object of the world that does something: a lever, a switch, a ga
 **chart**: its **states** (for example *Wait*, *PreGimmickOn*, *GimmickOn*), what happens in each state (**frame
 events**: an effect, a sound, a movement, an event sent to another gimmick) and the **branches** that lead from one state
 to the next when an event comes and a condition holds. With **Gimmick charts** you copy a game gimmick into your project
-and change its chart – an interactive object of your own. Gimmick charts live in the **World** area (**Ctrl+2**) >
+and change its chart – an interactive object of your own. Gimmick charts live in the **World** area (**Ctrl+3**) >
 **Gimmick charts** (under **More sections** when the navigator is narrow).
 
 > Not tried in the game yet. Tell us what works on Discord.

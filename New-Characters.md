@@ -3,7 +3,7 @@
 The **New character** assistant creates a complete new character in four steps: its model, what kind of character it
 is, which animations it plays, and its name and place in the world.
 
-Open it with **Characters** area (**Ctrl+5**) > **New character**, **Project > New character...**, or the **New
+Open it with **Characters** area (**Ctrl+7**) > **New character**, **Project > New character...**, or the **New
 character…** tile on the start page. You need the game data and an open project. It opens as a tab, so you can look at
 other things while it is open.
 

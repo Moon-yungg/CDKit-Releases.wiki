@@ -4,10 +4,10 @@
 
 The CDKit window has six parts, from left to right and top to bottom:
 
-1. **Menu bar** – File, Edit, View, Translation, Project, Game, Help. It is also the title bar: drag it to move the window.
+1. **Menu bar** – File, Project, Edit, View, Translation, Game, Help. It is also the title bar: drag it to move the window.
 2. **Activity bar** – the column of icons on the far left. Each icon is an **area**; at its foot are Crash reports,
    MCP server and Settings. The column grows to fit its labels in every language (a long one wraps onto a second line;
-   the tooltip has the full name). Use **View > Workspace bar** to hide or restore this column.
+   the tooltip has the full name). Use **View > Navigation bar** to hide or restore this column.
 3. **Navigator** – the lists of the chosen area: game levels, quests, items, NPCs, files … with search and favourites.
 4. **Editor area** – the large middle. Everything you open becomes a **tab** here: the World, a quest, an item, a file.
 5. **Inspector** – on the right; shows and edits what you selected (a world object, a quest objective, a file).
@@ -17,14 +17,14 @@ The CDKit window has six parts, from left to right and top to bottom:
 
 | Area | Shortcut | Navigator | Opens as tabs |
 | --- | --- | --- | --- |
-| **Start** | Ctrl+1 | start page, new / open project, sample project, wiki | the [start page](Getting-Started#3-the-start-page) |
-| **World** | Ctrl+2 | Game levels, Outliner, Prefabs, Spawns; World, World map, Prefab Browser, Play | the [World](World-Editor), single levels, the world map, spawn rules |
-| **Story** | Ctrl+3 | Quests, Letters, String files | [quests](Quest-Designer), [letters](Letters), [string files](Texts-and-Translations) |
-| **Data** | Ctrl+4 | Items, Shops, Drops, Skills, Knowledge, Tables | [items, shops, drop sets](Items-Shops-and-Loot), [tables](Data-Tables), [skill trees, knowledge](More-Editors) |
-| **Characters** | Ctrl+5 | NPCs, Characters, Clothing, Action charts; Character import, New character | [NPCs, characters, clothing, action charts](Characters-and-NPCs) |
-| **Assets** | Ctrl+6 | Game files, 3D Models; Audio, Model, Hex | [any game file](Game-Files) as a document |
-| **Project** | Ctrl+7 | Project files, Changes, Build | [Mod & start screens, diffs](Projects-and-Version-Control) |
-| **Search** | Ctrl+8 | global search across game and project data | matching files, table rows and entities |
+| **Start** | Ctrl+1 | start page, new / open project, sample project, wiki; Save editor | the [start page](Getting-Started#3-the-start-page), the [save editor](Save-Editor) |
+| **Search** | Ctrl+2 | global search across game and project data | matching files, table rows and entities ([Search](Search)) |
+| **World** | Ctrl+3 | Game levels, Outliner, Prefabs, Spawns, Travel points, Gimmick charts, Weather; World, World map, Prefab Browser, Play | the [World](World-Editor), single levels, the world map, spawn rules, [weather](Weather) |
+| **Project** | Ctrl+4 | Project files, Changes, Mods | [Mod & start screens, diffs](Projects-and-Version-Control), [your mods](Building-and-Installing) |
+| **Story** | Ctrl+5 | Quests, Letters, String files; New quest, New quest with a quest giver | [quests](Quest-Designer), [letters](Letters), [string files](Texts-and-Translations) |
+| **Data** | Ctrl+6 | Items, Shops, Drops, Skills, Knowledge, Tables | [items, shops, drop sets](Items-Shops-and-Loot), [tables](Data-Tables), [skill trees, knowledge](More-Editors) |
+| **Characters** | Ctrl+7 | Characters (game characters and your NPCs), Clothing, Body & Face Finder, Action Charts; Character import, New character | [NPCs, characters, clothing, action charts](Characters-and-NPCs) |
+| **Assets** | Ctrl+8 | Game files, 3D Models; Audio, Model, Hex | [any game file](Game-Files) as a document |
 
 Clicking the area that is already shown hides the navigator (or press **Ctrl+B**). When an area has more sections than
 fit, the rest are in the **⌄** menu next to the section tabs.

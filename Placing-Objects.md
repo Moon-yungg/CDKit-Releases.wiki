@@ -3,7 +3,7 @@
 ## Finding something to place
 
 Everything you can place – buildings, rocks, barrels, carts, furniture, trees – is a **prefab**. There are two ways to
-browse them in the **World** area (**Ctrl+2**):
+browse them in the **World** area (**Ctrl+3**):
 
 - **Prefab Browser** (navigator) – a tab with large pictures and categories; the chosen prefab's details (picture,
   name, category, game path) and its buttons stand on the right side of the same tab. Drag the dividers between the

@@ -7,7 +7,7 @@ Every text of the game – item names, dialogue, menus, tutorials – is stored 
 
 ## Changing texts
 
-1. **Ctrl+3** (**Story**) > **String files**. The files are grouped by language; your language comes first, favourites
+1. **Ctrl+5** (**Story**) > **String files**. The files are grouped by language; your language comes first, favourites
    on top.
 2. Double-click a file, e.g. `item`. It opens as a tab with the columns **Category**, **Key** and **Text**.
 3. **Compare with** another language: a second text column appears beside it (here: German).

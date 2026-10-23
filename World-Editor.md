@@ -7,13 +7,14 @@ are.
 
 ## Opening the world
 
-Press **Ctrl+2** for the **World** area. The navigator has:
+Press **Ctrl+3** for the **World** area. The navigator has:
 
 - **World** – the 3D world in a tab called *World* (always one).
 - **World map** – the game's 2D map (**Ctrl+M**).
 - **Prefab Browser** – large pictures of everything you can place ([Placing objects](Placing-Objects)).
 - **Play** – [play mode and live preview](Play-Mode-and-Live-Preview).
-- Sections **Game levels**, **Outliner**, **Prefabs** and **Spawns**.
+- Sections **Game levels**, **Outliner**, **Prefabs**, [**Spawns**](Spawns), [**Travel points**](Travel-Points),
+  [**Gimmick charts**](Gimmick-Charts) and [**Weather**](Weather) (sections that do not fit are under the **⌄** menu).
 
 **Game levels** lists every place of the game, grouped (areas and places, gameplay layers, terrain / caves / dungeons,
 roads, triggers / regions / sea, world sectors, levels nothing else loads). **Double-click** a level to open just that

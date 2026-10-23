@@ -8,7 +8,7 @@ create new quests.
 
 ## Opening a quest
 
-1. **Ctrl+3** – the **Story** area. The navigator's **Quests** section lists every quest (with a small cover), grouped as
+1. **Ctrl+5** – the **Story** area. The navigator's **Quests** section lists every quest (with a small cover), grouped as
    its **Group by** switch says (see below). Search by name, internal name or key: the list opens every group it finds
    something in.
 2. Click a quest to preview it, double-click to keep the tab. Several quests can be open side by side.

@@ -1,6 +1,6 @@
 # Projects and version control
 
-Your mod is a **project**: a folder that holds everything you changed. The **Project** area (**Ctrl+7**) shows it, keeps
+Your mod is a **project**: a folder that holds everything you changed. The **Project** area (**Ctrl+4**) shows it, keeps
 its history with Git, and builds it.
 
 The navigator has three sections:
