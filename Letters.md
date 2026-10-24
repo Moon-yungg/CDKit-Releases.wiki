@@ -48,9 +48,11 @@ game letter was read in the game.
    selected there.
 3. **Ctrl+S** in the World tab.
 
-**You will not see the letter in the editor's 3D view.** An item lying in the world has no model in the level data: the
-game creates it there when it loads the spot. The editor marks the spot with the selection gizmo, and a message tells you
-where it was placed. If you never opened the World tab, CDKit asks you to open it first.
+Or drag the letter from the **Letters** list straight into the 3D view: it lands where you drop it.
+
+The letter shows in the 3D view the way the game shows it on the ground (the **Items** layer; placing a letter turns
+that layer on if you had switched it off), and a message tells you where it was placed. If you never opened the World
+tab, CDKit asks you to open it first.
 
 The **Letter placement** part lists every place where the letter lies, marked **not saved** until you save the world;
 click one to fly there. Place it as often as you like, move it with the gizmo like any object. **Ctrl+Z** in the World tab

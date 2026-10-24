@@ -116,6 +116,7 @@ cells**. You can change both:
 | --- | --- | --- |
 | Terrain | T | the ground |
 | Objects / Distant objects / Sky / Shadows / Parallax | | the world itself |
+| Items | | items lying in the world (letters, recipes, notes, books) as the game shows them – the level has no model of its own for them. On by default; placing an item (a letter's **Place at the camera**, or an entry of the **Letters** or **Items** list dragged into the view) turns it on again |
 | Spawns | | spawn markers coloured by kind, placed NPCs, faction nodes, patrols – see [Spawns](Spawns) |
 | Roads | | the road graph |
 | Collision | K | what is solid |
@@ -127,7 +128,6 @@ cells**. You can change both:
 | Textures | X | off: every part in its material's plain colour |
 | Ground cover | V | grass and small objects near the camera |
 | Far trees | | the trees, bushes and crops the game draws far away (its far-distance view) within 500 m: a box around the nearest, a line up the others – see below |
-| Wind | | trees sway in the wind (from the game's tree files; their shadows stay still) |
 | Wind | | trees sway in the wind (from the game's tree files; their shadows stay still) |
 | Show NPC routes | | the routes characters walk |
 | Mini map | M | the world map in the corner of the view, following the camera – see below |
