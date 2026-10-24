@@ -42,13 +42,18 @@ the **lowest** and **highest price factor** (the game's price range for the row;
 sell factor) and the **Shop price**: the item's price in the store's currency times the factor, rounded up (a range when
 the two factors differ; trade stores price in Camp Funds, the others in Copper).
 
-- **Add stock item…** / **Remove stock row** – written into your project at once.
-- Select a row to edit it on the right (**Stock row**): the linked item, stock after a refill, stock per purchase, lowest
-  and highest price factor and **Price in this shop** (type a price and press Enter: both factors are set to it) – then
-  **Ctrl+S**. **Choose linked item…** swaps the item, **Edit linked item…** opens it in
-  its own tab. Below, **Selected stock row** lists every other value of the row by name (conditions, refill, whether it
-  can be bought or sold here, buy-back item), and under the stock the **Store** values (store type, reset day and hour,
-  stock rows, what it buys); both are saved at once while the stock row has no unsaved change.
+- **Add stock item…** opens a searchable picker where you can select several items and add them together. Each new row
+  starts with one available item, one item per purchase and a price factor of 1; the rows are written into your project
+  together. Check the boxes in the first column to select stock rows; the box in the header selects all rows.
+- Select one row to edit it on the right (**Stock row**): the linked item, stock after a refill, stock per purchase,
+  lowest and highest price factor and **Price in this shop** (type a price and press Enter: both factors are set to it)
+  – then **Ctrl+S**. Select multiple rows to set their stock after a refill, stock per purchase or price factors at once;
+  leave a field unchanged to keep each row's current value. The linked item, its price list and other row fields stay
+  editable one row at a time. **Choose linked item…** swaps the item, **Edit linked item…** opens it in its own tab.
+- **Remove stock row** / **Remove selected stock rows** writes the removal into your project at once. Below the rows,
+  **Selected stock row** lists every other value of the chosen row by name (conditions, refill, whether it can be bought
+  or sold here, buy-back item), and the **Store** values (store type, reset day and hour, stock rows, what it buys) are
+  saved at once while there are no unsaved stock edits.
 - **Advanced store row** and **Open NPC row** open the raw rows.
 
 **Base prices** belong to the item (Items > Prices), not to the shop.
