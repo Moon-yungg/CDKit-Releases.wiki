@@ -26,6 +26,14 @@ After the import a report lists what was converted and what was missing. The obj
 - **Project > Import model folder...** imports every model of a folder and its subfolders in one go.
 - Drop a model file from Windows Explorer onto the 3D view to import it and place it there.
 
+### Textures from Blender
+
+An FBX from Blender takes its pictures along only if they are files on disk or embedded in the FBX. Pictures that live
+only inside the `.blend` – for example every picture of a model you opened from a `.glb` – are just a name in the FBX
+and arrive missing (the object gets a neutral grey). In Blender's **Export FBX** window set **Path Mode** to **Copy**
+and turn on **Embed Textures** (the small button next to it). The import window says so when a texture of an FBX is
+**File not found**.
+
 A model **with a skeleton** belongs into the character import below.
 
 ## Rigged characters
@@ -66,8 +74,9 @@ import as its first step.
 
 ## Exporting models
 
-- **Project > Export model...** (with a model file open): OBJ; a character `.pac` also as a **rigged glTF** (`.glb`) on its
-  game skeleton; a tree at a chosen level of detail. Armour, cloaks, saddles and bags export rigged as well.
+- **Project > Export model...** (with a model file open): OBJ, glTF (`.glb`), FBX or Collada; a character `.pac` also
+  **rigged** on its game skeleton; a tree at a chosen level of detail. Armour, cloaks, saddles and bags export rigged as
+  well. glTF and FBX carry the base-color textures inside the file.
 - In the Model view of a character: **Export rigged model...** (mesh, skeleton, textures and the playing motion),
   **Export skeleton animation...** and **Import edited animation...** – edit an animation in Blender and bring it back.
   An edited model also goes back into armour, cloaks and heads: their cloth and face data stay as in the game file
