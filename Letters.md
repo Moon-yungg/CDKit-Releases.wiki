@@ -42,13 +42,19 @@ game letter was read in the game.
 
 ## Put it into the world
 
-1. In the World tab (**Ctrl+3**), point the camera where the letter should lie.
-2. Back in the letter's tab, click **Place at the camera** – in the toolbar or in the inspector's **Letter placement**
-   part. It lands on the ground in the middle of the view, the way the game lays down items.
+1. In the World tab (**Ctrl+3**), point the camera at the ground where the letter should lie.
+2. Back in the letter's tab, click **Place at the camera** in the inspector's **Letter placement** part (the toolbar
+   button opens that part). It lands on the ground in the middle of the view, the way the game lays down items, and is
+   selected there.
 3. **Ctrl+S** in the World tab.
 
-The **Letter placement** part lists every place where the letter lies; click one to fly there. Place it as often as you
-like, move it with the gizmo like any object.
+**You will not see the letter in the editor's 3D view.** An item lying in the world has no model in the level data: the
+game creates it there when it loads the spot. The editor marks the spot with the selection gizmo, and a message tells you
+where it was placed. If you never opened the World tab, CDKit asks you to open it first.
+
+The **Letter placement** part lists every place where the letter lies, marked **not saved** until you save the world;
+click one to fly there. Place it as often as you like, move it with the gizmo like any object. **Ctrl+Z** in the World tab
+takes a placement back.
 
 ## Change or delete
 
