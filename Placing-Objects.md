@@ -25,6 +25,21 @@ In both:
 - **Right-click** a picture: place, favourite, 3D preview, edit the prefab, generate collision, open the file, copy the
   game path.
 
+### Items
+
+The Prefab Browser's **Items** category lists every item of the game and of your project – letters, notes, recipes,
+weapons, anything with an item entry – with its inventory icon, name and key. It has its own **Favorites** (the same
+list as the star in **Data > Items**), **Recently used** and **Project items** (the items your project adds or changes).
+
+- **Search** by in-game name, internal name or key (e.g. `ice spear`, `MagicBullet_Dark_IceSpear`, `1000482`).
+- **Drag** an item into the 3D view to lay it on the ground or object where you drop it, the way the game places items,
+  or select it and click **Place at the camera**. The **Items** layer is turned on so you can see it; save the world
+  (**Ctrl+S**) to keep it.
+- The details show the item's look in the world (the model the game draws where it lies) – **Open 3D preview** shows it
+  in the Model panel. **Open item** (or a double-click) opens the item's tab in the Data area.
+- A letter or item you create or rename appears here and in the search within a few seconds, no restart or refresh
+  needed.
+
 ## Placing
 
 1. Fly to the spot in the World tab.

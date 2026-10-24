@@ -48,7 +48,8 @@ game letter was read in the game.
    selected there.
 3. **Ctrl+S** in the World tab.
 
-Or drag the letter from the **Letters** list straight into the 3D view: it lands where you drop it.
+Or drag the letter from the **Letters** list – or from **Prefab Browser > Items** (search its name) – straight into
+the 3D view: it lands where you drop it.
 
 The letter shows in the 3D view the way the game shows it on the ground (the **Items** layer; placing a letter turns
 that layer on if you had switched it off), and a message tells you where it was placed. If you never opened the World
