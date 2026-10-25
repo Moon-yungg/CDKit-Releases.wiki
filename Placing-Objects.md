@@ -40,6 +40,23 @@ list as the star in **Data > Items**), **Recently used** and **Project items** (
 - A letter or item you create or rename appears here and in the search within a few seconds, no restart or refresh
   needed.
 
+### Characters
+
+The Prefab Browser's **Characters** category lists every character of the game and of your project – NPCs, monsters,
+animals – with a picture of its look, name and key. It has its own **Favorites** (the same list as the star in the
+**Characters** area), **Recently used** and **Project characters** (the NPCs your project adds or changes).
+
+- **Search** by in-game name, internal name or key (e.g. `Rhett`, `NTM_Unique_Rhett_441`, `441`).
+- **Drag** a character into the 3D view to make it spawn where you drop it, or select it and click **Place at the
+  camera**. This needs an open project: the character gets a small scene of its own in your project (the same kind
+  **Create NPC patrol** makes), walking a 10 m loop that starts at the spot – adjust the loop's points like any NPC
+  route. The **Characters** layer is turned on so you see it standing there; save the world (**Ctrl+S**) to keep it,
+  **Ctrl+Z** takes it back.
+- **Open character** (or a double-click) opens the character – one of your NPCs as its NPC tab. **Open 3D preview**
+  shows its look in the Model panel.
+- An NPC you create or rename (**Project > New character**, the NPC manager) appears here and in the search within
+  a few seconds.
+
 ## Placing
 
 1. Fly to the spot in the World tab.

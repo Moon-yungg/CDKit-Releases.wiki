@@ -117,6 +117,7 @@ cells**. You can change both:
 | Terrain | T | the ground |
 | Objects / Distant objects / Sky / Shadows / Parallax | | the world itself |
 | Items | | items lying in the world (letters, recipes, notes, books) as the game shows them – the level has no model of its own for them. On by default; placing an item (a letter's **Place at the camera**, or an entry of the **Letters** or **Items** list dragged into the view) turns it on again |
+| Characters | | NPCs, monsters and animals where they spawn, drawn as their models standing at rest: the people a town's routines and scenes put there, shopkeepers at their counters, the animals and monsters of the spawn markers, and the characters your project places. No level places characters, so the editor draws them from the spawn data – every one that can stand there, whatever the time of day or story. Only the area right around the camera (about 750 m) shows them. On by default; click one to see its spawn entry in [Spawns](Spawns) |
 | Spawns | | spawn markers coloured by kind, placed NPCs, faction nodes, patrols – see [Spawns](Spawns) |
 | Roads | | the road graph |
 | Collision | K | what is solid |
