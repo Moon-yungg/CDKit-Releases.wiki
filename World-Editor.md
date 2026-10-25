@@ -105,19 +105,51 @@ cells**. You can change both:
 | **New area** | A place or an interior of your own around the centre of the view – see [Level areas](#level-areas) |
 | **Live preview** | Mirrors your new objects into the running game – [Live preview](Play-Mode-and-Live-Preview#live-preview) |
 | **Tools** | Gizmo, [Terraforming, Texture painting, Vegetation](Terrain), NPC routes, Roads |
+| **Emphasis** | Five buttons: Everything, Terrain, Buildings and objects, Characters, Technical – one subject forward, the rest dimmed ([Emphasis](#emphasis)) |
 | **Layers** | What the view draws (below) |
 | **Focus mode** | The view alone (**F11**) |
 
+## Emphasis
+
+The five **Emphasis** buttons beside **Layers** set the view up for what you are working on. Each one switches the
+layers that matter for it and dims everything else – drawn grey and darker, but still there for orientation:
+
+| Emphasis | Brings forward | Dimmed or hidden |
+| --- | --- | --- |
+| **Everything** | the layers as you set them | nothing |
+| **Terrain** | the ground, its plants and far trees | buildings and objects dimmed; characters and items hidden |
+| **Buildings and objects** | buildings, objects, items, level outlines | the ground dimmed; characters hidden |
+| **Characters** | NPCs, monsters and animals | the world dimmed behind them |
+| **Technical** | navigation, roads, spawn points, level outlines | the world dimmed |
+
+Sky, shadows, textures, parallax and wind stay as you set them. If you switch a layer yourself afterwards, the emphasis
+stays and its button gets a dashed edge (*adjusted*); clicking it again sets its layers once more. Dimming costs no
+frame rate.
+
+![The Characters emphasis at the Hernand market](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/characters-emphasis.png)
+
+**Characters** adds a bar under the toolbar (also: **Layers > Characters: time of day, variants…**):
+
+- **Time of day** – NPCs with a daily routine stand where they are at that hour (half-hour steps). Slide it to see a
+  market fill in the morning and empty in the evening.
+- **Normal game** / **All variants** – *Normal game* shows what a player meets in an ordinary playthrough: shopkeepers
+  and daily routines, and a named NPC only at one place. *All variants* adds, as see-through ghosts, the people of quest
+  and story scenes (who appear only while their quest plays) and the other places of named NPCs.
+- **Shops, Daily routines, Quest scenes, Animals and enemies, Project** – which kinds are drawn.
+
+Click a character to see its spawn entry in [Spawns](Spawns): whether the normal game shows it, and where else the same
+character stands (click one of those places to fly there).
+
 ## Layers
 
-**Layers** switches what is drawn; most layers also have a key:
+**Layers** switches what is drawn, grouped into World, Life, Technical and Rendering; most layers also have a key:
 
 | Layer | Key | Shows |
 | --- | --- | --- |
 | Terrain | T | the ground |
 | Objects / Distant objects / Sky / Shadows / Parallax | | the world itself |
 | Items | | items lying in the world (letters, recipes, notes, books) as the game shows them – the level has no model of its own for them. On by default; placing an item (a letter's **Place at the camera**, or an entry of the **Letters** or **Items** list dragged into the view) turns it on again |
-| Characters | | NPCs, monsters and animals where they spawn, drawn as their models standing at rest: the people a town's routines and scenes put there, shopkeepers at their counters, the animals and monsters of the spawn markers, and the characters your project places. No level places characters, so the editor draws them from the spawn data – every one that can stand there, whatever the time of day or story. Only the area right around the camera (about 750 m) shows them. On by default; click one to see its spawn entry in [Spawns](Spawns) |
+| Characters | | NPCs, monsters and animals where they spawn, drawn as their models standing at rest: the people a town's routines and scenes put there, shopkeepers at their counters, the animals and monsters of the spawn markers, and the characters your project places. No level places characters, so the editor draws them from the spawn data. By default you see the normal game at noon: shopkeepers and daily routines, a named NPC only once; quest scenes and a named NPC's other places are *variants*. The Characters emphasis sets the time of day and shows the variants – see [Emphasis](#emphasis). Only the area right around the camera (about 750 m) shows them. On by default; click one to see its spawn entry in [Spawns](Spawns) |
 | Spawns | | spawn markers coloured by kind, placed NPCs, faction nodes, patrols – see [Spawns](Spawns) |
 | Roads | | the road graph |
 | Collision | K | what is solid |

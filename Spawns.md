@@ -37,10 +37,15 @@ character. Click one to see its details in the inspector's **Spawn** part, with:
 - **Daily routine** – for an NPC with a daily routine, the times of its stops and how long it stays at each can be
   changed right in the routine table (Enter saves into the project). The routine keeps the game's order: a stop
   cannot start before the previous one. Not tried in the game yet.
+- whether the **normal game** shows this place (or only some quest state: a *variant*), and the **other places** of the
+  same character – a named NPC stands at one of them at a time, depending on the hour and the story. Click one to go
+  there.
 
 ## Spawns in the views
 
 - In the World tab, **Layers > Spawns** shows the markers coloured by kind, placed NPCs in violet, faction nodes as
   rings, faction roads and patrols. A click on a post selects it, just like in the list.
+- **Layers > Characters** draws the characters themselves as their models, at the time of day you choose – see
+  [World editor: Emphasis](World-Editor#emphasis). A click on a character selects its entry here.
 - On the **World map** the **Spawns** option shows the same on the 2D map, plus territories and regions; the character
   filter shows only where a certain character spawns.
