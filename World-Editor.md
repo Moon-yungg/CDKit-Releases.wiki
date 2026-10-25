@@ -26,7 +26,7 @@ level in that tab to open it too.
 - Type a place or coordinates (`x, z`) into **Go to place or x, z** at the top of the World tab, or use the quick search
   with `@`: **Ctrl+P**, `@hernand`.
 - **Camera bookmarks** (the star) remember a view; pick one from the same menu later.
-- The line at the top of the World tab always says where you look, where new objects go, which level the selection is
+- The line in the status bar at the bottom always says (while the World tab is in front) where you look, where new objects go, which level the selection is
   in and how many levels are shown and changed.
 - On the **World map** right-click > **Show in the world** to jump the 3D view there.
 
@@ -87,7 +87,7 @@ The open country is made of **sector levels** (`sector_X_Z`, 256 m squares), man
 cells**. You can change both:
 
 - New, pasted and moved objects go into the **smallest sub cell** of the sector at that spot, or into the sector level
-  where it has no sub cell (the line at the top of the World tab names the level).
+  where it has no sub cell (the World line in the status bar names the level).
 - Objects that belong to a sector level itself (cliffs, rocks, big trees and many more) are edited in place. Dragged far
   away they move into the level of their new spot, like any other object.
 - A changed sector level must belong to one mod only: when installing, CDKit hides the game's own copy so the game does
@@ -101,34 +101,40 @@ cells**. You can change both:
 | **Go to place or x, z** | Search places or jump to coordinates |
 | **Camera bookmarks** | Save and recall views |
 | **Phase** | Shows places in another state of the story (e.g. before or after a quest); *Back to the default everywhere* |
-| **Focus** | Only the level of the selection can be clicked; everything around it is shown as grey ghosts |
-| **New area** | A place or an interior of your own around the centre of the view – see [Level areas](#level-areas) |
-| **Live preview** | Mirrors your new objects into the running game – [Live preview](Play-Mode-and-Live-Preview#live-preview) |
 | **Tools** | Gizmo, [Terraforming, Texture painting, Vegetation](Terrain), NPC routes, Roads |
-| **Emphasis** | Five buttons: Everything, Terrain, Buildings and objects, Characters, Technical – one subject forward, the rest dimmed ([Emphasis](#emphasis)) |
 | **Layers** | What the view draws (below) |
 | **Focus mode** | The view alone (**F11**) |
+| **…** | **Focus on this area** (only the level of the selection can be clicked; everything around it is shown as grey ghosts – the button stays highlighted while a focus is on), **New area…** (a place or an interior of your own around the centre of the view – see [Level areas](#level-areas)), **Live preview** (the running game's camera – [Live preview](Play-Mode-and-Live-Preview#live-preview)) |
 
-## Emphasis
+The **work modes** sit in the view's top right corner (below), and the line saying where you look is in the status
+bar at the bottom.
 
-The five **Emphasis** buttons beside **Layers** set the view up for what you are working on. Each one switches the
-layers that matter for it and dims everything else – drawn grey and darker, but still there for orientation:
+## Work modes
 
-| Emphasis | Brings forward | Dimmed or hidden |
-| --- | --- | --- |
-| **Everything** | the layers as you set them | nothing |
-| **Terrain** | the ground, its plants and far trees | buildings and objects dimmed; characters and items hidden |
-| **Buildings and objects** | buildings, objects, items, level outlines | the ground dimmed; characters hidden |
-| **Characters** | NPCs, monsters and animals | the world dimmed behind them |
-| **Technical** | navigation, roads, spawn points, level outlines | the world dimmed |
+The box in the view's top right corner sets the view up for what you are working on: **Everything**, **Terrain**,
+**Buildings and objects**, **Characters**, **Technical** (also **Alt+1** … **Alt+5** in the view). Each mode switches
+the layers that matter for it and dims everything else – drawn grey and darker, but still there for orientation – and
+opens what fits it:
 
-Sky, shadows, textures, parallax and wind stay as you set them. If you switch a layer yourself afterwards, the emphasis
-stays and its button gets a dashed edge (*adjusted*); clicking it again sets its layers once more. Dimming costs no
-frame rate.
+| Mode | Brings forward | Dimmed or hidden | Opens |
+| --- | --- | --- | --- |
+| **Everything** | the layers as you set them | nothing | – |
+| **Terrain** | the ground, its plants and far trees | buildings and objects dimmed; characters and items hidden | **Tools > Terraforming**, its brush on *Select objects* (pick a brush to start) |
+| **Buildings and objects** | buildings, objects, items, level outlines | the ground dimmed; characters hidden | **Tools > Gizmo**, the Prefab Browser's prefabs |
+| **Characters** | NPCs, monsters and animals | the world dimmed behind them | the Prefab Browser's **Characters** |
+| **Technical** | navigation, roads, spawn points, level outlines | the world dimmed | – |
 
-![The Characters emphasis at the Hernand market](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/characters-emphasis.png)
+A mode never closes anything you opened, and never switches on a tool that would change something with your next
+click (the road and route tools stay where you put them).
 
-**Characters** adds a bar under the toolbar (also: **Layers > Characters: time of day, variants…**):
+Sky, shadows, textures, parallax and wind stay as you set them. If you switch a layer yourself afterwards, the mode
+stays, its button gets a dashed edge and its name says *adjusted*; clicking it again sets its layers once more.
+Dimming costs no frame rate.
+
+![The Characters mode at the Hernand market](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/characters-emphasis.png)
+
+**Characters** shows its options right under the mode buttons (fold them away with the arrow; also **Layers >
+Characters: time of day, variants…**):
 
 - **Time of day** – NPCs with a daily routine stand where they are at that hour (half-hour steps). Slide it to see a
   market fill in the morning and empty in the evening.
@@ -149,7 +155,7 @@ character stands (click one of those places to fly there).
 | Terrain | T | the ground |
 | Objects / Distant objects / Sky / Shadows / Parallax | | the world itself |
 | Items | | items lying in the world (letters, recipes, notes, books) as the game shows them – the level has no model of its own for them. On by default; placing an item (a letter's **Place at the camera**, or an entry of the **Letters** or **Items** list dragged into the view) turns it on again |
-| Characters | | NPCs, monsters and animals where they spawn, drawn as their models standing at rest: the people a town's routines and scenes put there, shopkeepers at their counters, the animals and monsters of the spawn markers, and the characters your project places. No level places characters, so the editor draws them from the spawn data. By default you see the normal game at noon: shopkeepers and daily routines, a named NPC only once; quest scenes and a named NPC's other places are *variants*. The Characters emphasis sets the time of day and shows the variants – see [Emphasis](#emphasis). Only the area right around the camera (about 750 m) shows them. On by default; click one to see its spawn entry in [Spawns](Spawns) |
+| Characters | | NPCs, monsters and animals where they spawn, drawn as their models standing at rest: the people a town's routines and scenes put there, shopkeepers at their counters, the animals and monsters of the spawn markers, and the characters your project places. No level places characters, so the editor draws them from the spawn data. By default you see the normal game at noon: shopkeepers and daily routines, a named NPC only once; quest scenes and a named NPC's other places are *variants*. The Characters mode sets the time of day and shows the variants – see [Work modes](#work-modes). Only the area right around the camera (about 750 m) shows them. On by default; click one to see its spawn entry in [Spawns](Spawns) |
 | Spawns | | spawn markers coloured by kind, placed NPCs, faction nodes, patrols – see [Spawns](Spawns) |
 | Roads | | the road graph |
 | Collision | K | what is solid |

@@ -67,7 +67,7 @@ animals – with a picture of its look, name and key. It has its own **Favorites
 3. Adjust it with the gizmo (**1** move, **2** rotate, **3** scale). **G** sets it onto the ground.
 4. **Ctrl+S**.
 
-The line at the top of the World tab says which level new objects go into (*New objects go into …*). Use **Focus** to
+The World line in the status bar says which level new objects go into (*New objects go into …*). Use **… > Focus on this area** to
 keep everything in one level, or open a level in its own tab – whatever you place there lands in that level. Out in the
 open country that is the smallest sub cell of the sector – see [Sector levels](World-Editor#sector-levels).
 

@@ -52,7 +52,7 @@ The same modes are in **Edit > Terrain**, with **Brush radius...** and **Brush s
 - When your mod is built at game start, CDKit also updates the **world map** and the **navigation** characters walk on
   for the changed area. The first start after terrain changes takes longer (the loading screen shows the progress);
   later starts reuse that work.
-- If the brushes do nothing, zoom in: the ground can only be edited when it is loaded in detail (the status line says
+- If the brushes do nothing, zoom in: the ground can only be edited when it is loaded in detail (the World line in the status bar says
   *zoom in to edit* above 1,500 m).
 
 ## New land on the world map
