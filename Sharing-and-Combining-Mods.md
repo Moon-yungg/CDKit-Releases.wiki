@@ -58,6 +58,14 @@ table rows, texts, level objects) land on the game version they have.
   of one table both work. For a real clash, pick the **winner** in the list; your choice is kept, also when one of the
   mods is updated. Conflicts marked **Cannot be combined** (both mods take the same new ID or travel slot) stop the
   install until you switch one mod off. **Hide notes** hides the rows that are only information.
+- **Test build** builds the list right now, exactly as the next game start would, but only as a test: nothing is
+  installed and nothing in the game folder changes, so you can use it while the game runs. It shows the conflicts and
+  every **warning** of the build. A warning that says *skipped* means a change of a mod does not fit the current game
+  (for example after a game update, or a hand-written patch with a mistake) and will be missing in the game. Other
+  warnings are notes, such as a patch applied to a newer version of a game file. Use it after adding mods or changing
+  the order, before you start the game.
+
+![Test build with warnings](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/mods-test-build.png)
 
 ## Install, update, uninstall
 
@@ -90,7 +98,7 @@ cdkit-cli mods list                                      the load order with eac
 cdkit-cli mods move 3 1                                  move the third mod to the top
 cdkit-cli mods revert ember_hollow                       undo the last update of a mod
 cdkit-cli mods conflicts                                 conflicts and who wins (mods choose to change it)
-cdkit-cli mods check                                     build the load order as a test, without the game (Command line)
+cdkit-cli mods check                                     the Test build without the editor (Command line)
 cdkit-cli mods deploy                                    check conflicts and save the list (game closed)
 cdkit-cli mods uninstall 2                               switch one mod off, keep the others
 cdkit-cli mods sort                                      back to name order
