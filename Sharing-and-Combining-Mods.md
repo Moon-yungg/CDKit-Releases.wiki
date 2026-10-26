@@ -90,6 +90,7 @@ cdkit-cli mods list                                      the load order with eac
 cdkit-cli mods move 3 1                                  move the third mod to the top
 cdkit-cli mods revert ember_hollow                       undo the last update of a mod
 cdkit-cli mods conflicts                                 conflicts and who wins (mods choose to change it)
+cdkit-cli mods check                                     build the load order as a test, without the game (Command line)
 cdkit-cli mods deploy                                    check conflicts and save the list (game closed)
 cdkit-cli mods uninstall 2                               switch one mod off, keep the others
 cdkit-cli mods sort                                      back to name order

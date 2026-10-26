@@ -77,6 +77,7 @@ cdkit-cli mods sort                                  the order back to file / fo
 cdkit-cli mods disable 3                             keep it in the list, leave it out (enable, remove)
 cdkit-cli mods conflicts                             what the mods change in common, and who wins
 cdkit-cli mods choose "<conflict id>" ember_hollow   another winner for one conflict (default: back to the order)
+cdkit-cli mods check                                 build the load order now, as the next game start would; changes nothing
 cdkit-cli mods deploy                                check conflicts and save the list for the next game start
 cdkit-cli mods undeploy                              switch every mod off: the game reads only its own files
 cdkit-cli mods import D:\Downloads\ember_hollow-1.2.zip  import a shared mod (.cdpkg or mod-site ZIP); updates its entry
@@ -89,6 +90,12 @@ cdkit-cli project publish D:\Mods\EmberHollow          .cdpkg + mod-site ZIP wit
 
 `cdkit-cli mods list` shows each mod's state (installed, not installed yet, changed since the install, disabled,
 missing). See [Sharing and combining mods](Sharing-and-Combining-Mods).
+
+`cdkit-cli mods check` tests a load order without starting the game. It runs the same build the runtime runs at the
+next game start, but into a temporary folder that is deleted afterwards. Nothing in the game folder changes. It lists
+the conflicts and every build warning, for example a patch operation that no longer fits the game and is skipped.
+The exit code is 0 when everything is fine, 1 when the mods cannot be built together, and 2 when they build with
+warnings. Use it after changing the order or adding mods, and in scripts that prepare a load order.
 
 ## Changing content
 
