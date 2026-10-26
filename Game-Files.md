@@ -81,8 +81,11 @@ are exported as normal `.dds` files. **Export a path list** writes the paths of 
 
 - **Edit model** (a `.pam`, or right-click an object in the World tab): select vertices, edges or faces, move them with
   **G** (**X/Y/Z** lock an axis), paint vertex colour, sculpt, smooth, delete, recompute normals, simplify, generate
-  levels of detail, take over an OBJ as a new mesh, and change colour, texture and visibility per material. **Save**
-  writes the model into your project.
+  levels of detail, take over an OBJ as a new mesh, and toggle each material submesh in **Layers**. In **Materials**,
+  change colour and the base-colour texture, or open **Material parameters** for the full named material values, such
+  as switching the material class, gloss / roughness and the normal-map texture when the material declares them. A texture value can search the game
+  and project for `.dds` files, open its current file, or replace it from an external file. Class and parameter edits
+  share the mesh editor's **Undo** and **Save to project**.
 - **Collision** (a `.pam` or `.hkx`): the collision over the model, each part with its shape type (convex, box,
   cylinder, capsule, triangle mesh, ...) and its **Surface** (what the game plays and shows when something touches it:
   stone, wood, ice, cloth, ... or any number). **Generate collision** builds a new one from the model: **Automatic**

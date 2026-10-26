@@ -19,6 +19,7 @@ cdkit-cli dump <path> -o x.json           a game file as JSON (.paloc as TSV)
 cdkit-cli thumb <prefab> -o x.png         the preview picture the editor shows for a prefab, tree or model
 cdkit-cli effect <path.pae>               a particle effect: emitters, --set changes, --frames PNG preview
 cdkit-cli table iteminfo --limit 20       a data table; --row <key> one row
+cdkit-cli table iteminfo --weapons        only item rows with a weapon equip type
 cdkit-cli quest 1000127                   a quest: chain, objectives, dialogue, rewards
 cdkit-cli quests groups --stats           how the quest list groups the quests (kind, chapter, region, faction), counted
 cdkit-cli skill                           skill trees, levels, costs (--project: with your own)
@@ -39,7 +40,10 @@ cdkit-cli shader 3455b3f4 --disasm        a compiled shader: what it belongs to,
 cdkit-cli shader --material Standard      the compiled shaders a material draws with
 cdkit-cli xml <path>                      a game XML file read out (fracture settings, sockets, animation set, materials ...)
 cdkit-cli xml socket <file> set RHand_Socket --at 0,0.05,0 --project D:\Mods\EmberHollow   a socket moved
-cdkit-cli xml material <path.pami> <part> _tintColor "1 0.5 0.5" --project <dir>   a material value of a model part
+cdkit-cli xml material <path.pami> <part> _normalTexture texture/path.dds --type Texture --project <dir>
+                                          change a material texture; other parameters such as roughness work the same way
+cdkit-cli xml material-class <path.pami> <part> Standard --project <dir>   switch the part to a material/dist class
+cdkit-cli xml materials rough [--limit 100]   find material classes by part of their name
 cdkit-cli pac <path.pac> --cloth          a character mesh's cloth simulation, collision shapes and how its vertices follow
 cdkit-cli pbd <path.pbd>                  the cloth data of a flag, tent or rope mesh
 cdkit-cli bnk ui_start_loading_start --hierarchy   a sound bank (path, file or one of its events): events, containers, media

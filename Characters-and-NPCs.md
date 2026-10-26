@@ -96,12 +96,15 @@ variation, scale, faction, AI chart, groups and drop sets, and:
 
 ![Clothing](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/clothing.png)
 
-Equipment items and NPC clothing prefabs, with pictures (chips **Equipment** and **NPC clothing**). A clothing tab has:
+Equipment items and NPC clothing prefabs, with pictures. The **Equipment**, **NPC clothing** and **Weapons** chips
+filter the list; weapon rows are identified by the game's equip type. A clothing tab has:
 
 - **Prefab** – the picture, **Edit item** (the item's tab), **Open iteminfo row**, the linked prefabs with **Show model**,
   **Import prefab…** (replace it from a `.prefab` file) and **Export prefab…**,
 - **Structure & Edit** – the prefab's parts: remove, duplicate, add a model part or a child prefab,
-- **3D Models** – the meshes it uses.
+- **3D Models** – the meshes it uses. Select a mesh and choose **Show model** to preview it; a `.pam` also opens
+  directly in **Edit model**. Open a `.pac` in the Model panel to use **Edit in Blender…** for rigged mesh and skinning
+  changes, then import the edited GLB back through that panel.
 
 Prefab changes are written into the project at once, each with **Undo** in its message; **Ctrl+Z** / **Ctrl+Y** in the
 clothing tab undo and redo them.
