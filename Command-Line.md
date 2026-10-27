@@ -55,6 +55,62 @@ cdkit-cli game-update [--check] [--recent] [<project dir> ...]   the game versio
 cdkit-cli game-update --accept            the installed game version becomes the reference
 ```
 
+## Combined project checks and game logs
+
+`check` accepts multiple project folders and any number of custom files. Each custom file maps a game path to a local
+file. CDKit simulates an installed result from official game data, chooses full-file owners by source priority, applies
+the merged patches, then checks the resulting files and companions. It also runs project build checks, checks each
+selected project's package in temporary storage, and validates original game files used as build dependencies. It
+reports conflicts across all sources and lists unsupported files as skipped. Projects follow command-line order; custom
+files follow the project folders in the order given.
+
+```powershell
+cdkit-cli check D:\Mods\EmberHollow D:\Mods\Stormbound --file "object/character/example.pam=D:\work\example.pam"
+cdkit-cli check D:\Mods\EmberHollow --file "object/character/example.pac=D:\work\example.pac" --game "C:\Games\Crimson Desert"
+```
+
+Supported offline checks cover `.pam`, `.pac`, `.pat`, `.pbd`, TAG0 `.hkx`, static and legacy table pairs, `.paloc`, known
+XML families, standalone reflection resources, PARC containers, DDS headers and supported small resource formats. The
+check reports errors and warnings separately: errors block the plan; warnings describe conditions or limits that do not
+block it. Unsupported file types are skipped. The check simulates effective files and runs build validations, but does
+not globally scan untouched game files or reproduce every runtime asset lookup and launch-state check. The
+editor has the same combination check under **Project > Check projects and files…**.
+
+The game writes `Launcher_*.log` files to `%LOCALAPPDATA%\Pearl Abyss\log`. `list` shows the recent files, `read`
+prints the last 300 lines by default, and `follow` streams new lines from the latest log. Use `--dir` for a different
+folder and `--errors-only` to filter likely error lines.
+
+```powershell
+cdkit-cli game-log list --limit 20
+cdkit-cli game-log read latest --tail 500 --errors-only
+cdkit-cli game-log follow latest --errors-only
+```
+
+`follow` starts at the end of the current log; add `--from-start` to include existing lines. When the game starts from
+the editor, **Game > Game logs** opens and follows the newly written launcher log automatically.
+
+## Audio library
+
+`audio-library` indexes voice recordings by language and groups bank media as sound effects or background music. `list`
+prints TSV rows by default; `--json` includes stable targets you can pass to the other commands. A bank row's target is
+`<bank-path>#<media-id>`.
+
+```
+cdkit-cli audio-library list --category voice --lang eng --filter "questdialog" --json
+cdkit-cli audio-library list --category effect --filter "door" --limit 100
+cdkit-cli audio-library play "sound/windows/english(us)/_circusmachine_9000_boss_00_00001.wem"
+cdkit-cli audio-library export "sound/windows/english(us)/_circusmachine_9000_boss_00_00001.wem" --out .\audio --format mp3
+cdkit-cli audio-library export "<bank-path>#<media-id>" --out .\audio --format original
+cdkit-cli audio-library replace "sound/windows/english(us)/_circusmachine_9000_boss_00_00001.wem"=replacement.mp3 --project D:\Mods\EmberHollow
+cdkit-cli audio-library replace "<bank-path>#<media-id>"=replacement.wav --project D:\Mods\EmberHollow
+```
+
+`--category` accepts `all`, `voice`, `effect`, `music` or `other`; `--lang`, `--filter`, `--limit` and `--project` narrow the
+list. `export` and `replace` can also read one or more tab-separated manifests with the target in the first column and
+the replacement source in the second column for `replace`. Export supports decoded MP3 or original WEM; replacement
+accepts WAV, MP3, M4A, WMA and WEM. One replacement file applies to every selected target; with multiple files, the
+command takes one explicit `<target>=<file>` mapping per row.
+
 ## Projects
 
 ```

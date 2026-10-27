@@ -59,6 +59,25 @@ uninstall the other mod. See [Sector levels](World-Editor#sector-levels).
 Please report the problem with **Help > Report a bug…** (see [below](#reporting-a-bug-or-suggesting-a-feature)) or on
 [Discord](https://discord.gg/HfkShRJZU), with what you changed.
 
+## Where to find a game loading error
+
+Open **Game > Game logs** in CDKit to see the recent launcher logs and follow the newest one. Starting the game from
+CDKit opens the panel and follows the log as the game writes it. The files are also in
+`%LOCALAPPDATA%\Pearl Abyss\log`; choose `Launcher_YYYY_MM_DD_HH_MM_SS_PID.log` from the time you started the game.
+The CLI can list and read them, or follow the stream:
+
+```powershell
+cdkit-cli game-log list
+cdkit-cli game-log read latest --errors-only
+cdkit-cli game-log follow latest --errors-only
+```
+
+For data issues, first use the game's own log and match it to the start that failed. CDKit's combined **Project > Check
+projects and files…** catches malformed supported files, reports format-specific warnings and identifies source
+conflicts. It skips unknown formats and cannot reproduce asset lookups, launch conditions or every game-side validation.
+The executable scan records code references as static research, not a guarantee that a particular error or warning
+will happen.
+
 ## "Game files changed" when CDKit starts
 
 This only concerns mods that an **older CDKit version** installed straight into the game's pack files: a game update,

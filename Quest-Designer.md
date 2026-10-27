@@ -173,8 +173,7 @@ handle of one box onto another to link them; **Delete** removes a selected link.
   conversation for a step: **Completes the step**, **Who speaks** (a unique character), **Opening line** and **Then** –
   every line gets its own text in all languages and the string entry the game needs. **+ Line** adds a line to the
   quest's own conversations. Editing a line of one of the game's own conversations gives it a new key of your project
-  (the game would keep its own text for the old key); a notice says so. **Voice files** plays each line in every voice language; **Replace from MP3…** puts in your own
-  recording. **Export voice script…** writes all lines as a table for voice actors. **Talk entry data** under a
+  (the game would keep its own text for the old key); a notice says so. **Voice files** plays each line in every voice language; **Replace voice…** accepts MP3/WAV/M4A/WMA (converted to the game's voice codec) or a ready WEM. **Export voice script…** writes all lines as a table for voice actors. **Talk entry data** under a
   conversation lists the whole entry by name for reading: its type, conditions, speakers and per line the speaker,
   play time and pause after the line. **Play scene** opens a cutscene in its
   own tab with the actors, their animations, voices, subtitles and the game camera.
@@ -266,7 +265,7 @@ by step – also steps already saved. Covers and voice files are written into th
   chart, states, branches (on a button, the timeline's end, a condition, into another stage), values and calls can be
   added and changed; conditions that use the stage-only functions (`Timeline.…` other than the end, `Player.Macro`)
   cannot be typed in.
-- New dialogue lines have no voice until you add one with **Replace from MP3…**; the game keeps its own recordings for
+- New dialogue lines have no voice until you add one with **Replace voice…**; choose an audio file or an encoded WEM. The game keeps its own recordings for
   its own lines.
 - Changing a shared cover image changes it for every quest that uses it – use **Own cover image…** instead.
 - A new faction goes into one of the six existing rows of the faction page; a seventh row cannot be made yet.

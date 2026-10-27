@@ -24,7 +24,7 @@ The CDKit window has six parts, from left to right and top to bottom:
 | **Story** | Ctrl+5 | Quests, Letters, String files; New quest, New quest with a quest giver | [quests](Quest-Designer), [letters](Letters), [string files](Texts-and-Translations) |
 | **Data** | Ctrl+6 | Items, Shops, Drops, Skills, Knowledge, Tables | [items, shops, drop sets](Items-Shops-and-Loot), [tables](Data-Tables), [skill trees, knowledge](More-Editors) |
 | **Characters** | Ctrl+7 | Characters (game characters and your NPCs), Clothing, Body & Face Finder, Action Charts; Character import, New character | [NPCs, characters, clothing, action charts](Characters-and-NPCs) |
-| **Assets** | Ctrl+8 | Game files, 3D Models; Audio, Model, Hex | [any game file](Game-Files) as a document |
+| **Assets** | Ctrl+8 | Game files, 3D Models; Audio, Voice, Model, Hex | [any game file](Game-Files) as a document |
 
 Clicking the area that is already shown hides the navigator (or press **Ctrl+B**). When an area has more sections than
 fit, the rest are in the **⌄** menu next to the section tabs.

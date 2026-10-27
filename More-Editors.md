@@ -70,8 +70,18 @@ banks (`sound`) it is encoded to PTADPCM, which plays in game. Music tracks keep
 where the original ended. A looping PTADPCM sound gets a warning: the game has no looping PTADPCM sound of its own, so
 try it in game. The same from the command line: `cdkit-cli bnk replace <bank or event> <media id> <file>`, and
 `cdkit-cli bnk encode <file.wav> <out.wem>` makes a Vorbis `.wem` on its own.
-In the quest designer, **Dialogue > Voice files** plays every line in every voice language and **Replace from MP3…** puts
-in your own recording.
+
+The Assets area's **Voice** panel also indexes every loose voice WEM, bank sound effect and music track in three
+categories. Search by dialogue text, event, sound or filename, filter voices by language, and play any row. Select
+several rows to export MP3 or original WEM files. With a project open, replace rows from MP3/WAV/M4A/WMA or ready WEM
+files. A single file applies to all selected rows; multiple files match by filename stem and then selection order.
+The CLI has the same list, preview, export and replacement commands: `cdkit-cli audio-library list`, `play <target>`,
+`export <target>... --out <dir> --format mp3|original` and `replace <target>=<file>... --project <dir>`. A bank target
+is `<bank-path>#<media-id>`; `list --json` provides targets and a TSV manifest supports large batches. See
+[Command Line](Command-Line#audio-library) for examples.
+
+In the quest designer, **Dialogue > Voice files** plays every line in every voice language. **Replace voice…** accepts
+MP3/WAV/M4A/WMA (converted to the game's voice codec) or an already encoded WEM.
 
 ## Clothing, action charts and models
 
