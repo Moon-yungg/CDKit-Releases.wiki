@@ -23,10 +23,13 @@ An NPC needs a look. On **General > Appearance** there are four ways:
 - **Look like a game character…** – pick any character of the game (with its outfit picture): the NPC wears its
   appearance, skeleton and variation; nothing is imported, and it moves with the game's animations. The Model list then
   shows **Looks like <name>**.
-- **Game appearance…** – any outfit (`.app_xml`) of the game, put on the body of a character that wears it.
+- **Game appearance…** – any outfit (`.app_xml`) of the game, put on the body of a character that wears it. Both its
+  Appearance document and the composer use a viewport-area transparency mask: sky and outfit stay together inside the
+  viewport, and the page shows through around its edge. Menus and dialogs keep their separate masks.
 - **Create or edit appearance…** – put a look together yourself: a body template (race, age, body type), face or
-  head, hair and any number of clothing pieces, previewed as a whole outfit in 3D. **Edit skin tint…** and **Edit face
-  and eye materials…** open the chosen body's or face's materials. Saving is one step you can undo.
+  head, hair and any number of clothing pieces, previewed as a whole outfit in 3D. Turn on **Skeleton** in the preview
+  toolbar to show every bone connection. **Edit skin tint…** and **Edit face and eye materials…** open the chosen
+  body's or face's materials. Saving is one step you can undo.
 - A **character model** you imported into the project (**Character import**, or the New character assistant).
 
 | Page | What you set |

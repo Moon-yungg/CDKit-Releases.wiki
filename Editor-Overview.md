@@ -209,6 +209,9 @@ CDKit crashed or was killed, it says so the next time you open the project:
   save. If a file changed in the meantime (for example by a Git checkout), that part is skipped, never overwritten.
 - **Discard** drops them, **Later** keeps the offer for the next start.
 
+An error in one lazily loaded editor panel stays in that panel; use its **Reload page** button to load it again. The
+rest of CDKit remains available.
+
 ## Appearance and settings
 
 **Settings** (**Ctrl+,**, or the gear at the foot of the activity bar) is one page of cards:
