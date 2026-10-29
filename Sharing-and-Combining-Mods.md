@@ -64,6 +64,13 @@ table rows, texts, level objects) land on the game version they have.
   (for example after a game update, or a hand-written patch with a mistake) and will be missing in the game. Other
   warnings are notes, such as a patch applied to a newer version of a game file. Use it after adding mods or changing
   the order, before you start the game.
+- **Load checks** run before every build (Test build, the build at game start, `cdkit-cli mods check`). They look at
+  the combined tables for what the game refuses at "game data loading", which would quit the game during loading:
+  faction nodes whose radii overlap, a schedule operation key two nodes share, an item copy that kept a gimmick only
+  one item may use, an Ally relation only one side returns. Such a load order stops in seconds, before the long
+  build, with the mod and the row named. Camp garrisons stacked on one faction node (only one of them ever spawns) and
+  copies that kept another row's map name or card are shown as warnings. The last result is in
+  `bin64\CDKit\runtime\load-checks.txt`; to build anyway, write `warn` into `bin64\CDKit\load_checks.txt`.
 
 ![Test build with warnings](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/mods-test-build.png)
 

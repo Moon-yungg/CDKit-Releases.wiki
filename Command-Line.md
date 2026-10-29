@@ -155,7 +155,37 @@ missing). See [Sharing and combining mods](Sharing-and-Combining-Mods).
 next game start, but into a temporary folder that is deleted afterwards. Nothing in the game folder changes. It lists
 the conflicts and every build warning, for example a patch operation that no longer fits the game and is skipped.
 The exit code is 0 when everything is fine, 1 when the mods cannot be built together, and 2 when they build with
-warnings. Use it after changing the order or adding mods, and in scripts that prepare a load order.
+warnings. Use it after changing the order or adding mods, and in scripts that prepare a load order. It runs the
+[load checks](Sharing-and-Combining-Mods#combine-mods-load-order-and-conflicts) first: a load order the game would refuse while loading is
+stopped there, with the mod and the row named.
+
+## Mods of other mod managers (DMM)
+
+```
+cdkit-cli dmm detect                                 what DMM (Definitive Mod Manager) changes in the game
+cdkit-cli dmm import <DMM folder | game | folder> D:\Mods\FromDmm --name "From DMM"   the mod set as a CDKit project
+cdkit-cli dmm check D:\Mods\FromDmm                 after a game update: what changed underneath the imported mods
+```
+
+`dmm import` turns the mods DMM applied into a CDKit project. Data tables and texts become small patches with only the
+rows and texts the mods changed or added, so rows and texts a game update or DLC adds stay visible; other files are
+copied as they are (`--full-tables` keeps whole table copies instead). Pass `--dmm <DMM folder>` when CDKit does not
+find DMM. `dmm check` lists overrides the update changed, patched rows and fields it changed too and new keys it took;
+its exit code is 3 when there is something to look at. Tested on sample data, not yet in the game.
+
+## Pictures of levels
+
+```
+cdkit-cli capture --at -10637,-3849 --radius 300 --project D:\Mods\EmberHollow -o hernand.png
+cdkit-cli capture --level <level path> --target x,z --distance 80 --pitch 35 -o level.png
+```
+
+`capture` draws the 3D level view into a PNG without opening the editor: the game's levels around a spot (`--at`) or
+named levels (`--level`, several separated by `;`), with one or more projects' changes applied together
+(`--project a;b`, the first wins as in the load order). `--camera` or `--target` place the camera as the editor does,
+`--size` and `--supersample` set the picture. It only reads and writes the picture, so AI assistants connected over
+[MCP](AI-Assistants-MCP) may run it without asking. The drawing is simpler than the editor's (no shadows, ground cover,
+characters or effects): it is meant for checking what a world edit places or removes.
 
 ## Changing content
 

@@ -23,6 +23,10 @@ open while it runs.
 3. Is an **ASI loader** in `bin64`? Without one the game never loads `cdkit.asi` and no CDKit mod appears
    ([Installing and testing](Building-and-Installing#what-you-need-once)).
 4. Did the build at game start fail? The loading screen says so; read `bin64\CDKit\runtime\cdkit-redirect.log`.
+   **Test build** in **Manage installed mods** runs the same build without starting the game. A load order the game
+   would refuse while loading is stopped by the [load checks](Sharing-and-Combining-Mods#combine-mods-load-order-and-conflicts), with the mod
+   and the row named. A hand-written patch line with a mistake (such as `remove 1 8ec4...` without the `@` before the
+   object) is reported with its line number.
 5. Does another mod change the same thing? The mod **higher in the load order** wins, unless you chose another winner
    under **Check conflicts**.
 6. Look at **Problems** (**Ctrl+J**): it reports what a build had to leave out.
@@ -86,6 +90,14 @@ Steam's file check or another mod tool replaced game files that such an install 
 them back, or **Remove mods** to take them out and restore the game's files. If CDKit says it cannot repair the files,
 let Steam **Verify integrity of game files**. Mods in the current load order are not affected: the runtime leaves the
 game's files alone ([How mods work](How-Mods-Work#after-a-game-or-mod-manager-update)).
+
+## The build fails with "pack chunk size differs from its index"
+
+Another ASI mod changes the game's pack files while they are read (a modified Seasons did). CDKit now measures the
+packs the way the game sees them, so this should no longer stop the build. If it still does, `cdkit-redirect.log`
+lists the other plugins and the file functions they hook; send it with **Help > Report a bug…**. When a build stops
+because game files changed while it ran, the log names the files that changed, so you can find the program writing
+into the game folder.
 
 ## The loading screen appears every time I start the game
 
