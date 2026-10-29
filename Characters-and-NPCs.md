@@ -81,7 +81,7 @@ variation, scale, faction, AI chart, groups and drop sets, and:
 
 - **Edit character info** – its raw data row ([Data tables](Data-Tables)),
 - **Preview appearance** – the whole outfit in 3D, with every prefab, mesh and texture it is made of (parts the game shows
-  only in a certain state, such as the glider, are left out),
+  only in a certain state, such as the glider, are left out); **Skeleton** draws its bones over the model,
 - **Show model** – the body in the Model view, where you can play its animations, **Export rigged model...** as `.glb`
   for Blender and **Import edited animation...** back,
 - **Import and replace model...** – gives this game character a completely new model (the character import, set up for
@@ -111,6 +111,11 @@ filter the list; weapon rows are identified by the game's equip type. A clothing
 
 Prefab changes are written into the project at once, each with **Undo** in its message; **Ctrl+Z** / **Ctrl+Y** in the
 clothing tab undo and redo them.
+
+**Unlock restricted equipment…** above the list lets other characters use gear the game keeps for someone else. Choose
+the restricted items (or source characters, to find the items made for them), then the characters that may use them.
+Every chosen character is added to each item; the permissions the item already has are kept. The change goes into
+your project (an open project is needed).
 
 ## Action charts
 

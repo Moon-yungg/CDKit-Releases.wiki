@@ -31,6 +31,9 @@ Use a prefix to focus the search:
 | `@` | places; `@hernand` moves the World camera there |
 | `>` | commands and settings |
 
+Sounds have their own prefixes: `aud:` all audio, `voice:` (or `v:`) voice lines, `sfx:` sound effects and `music:`
+background music; a result opens in the **Voice** library (Assets area).
+
 Type `?` to list the prefixes in CDKit.
 
 Names match loosely (the letters in order); long texts, table rows and file paths match only where the words you type
