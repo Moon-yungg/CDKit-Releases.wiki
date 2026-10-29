@@ -5,7 +5,7 @@ all its packages. You can look at any of them, export them, or replace them with
 
 ![A model opened from Game files](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/model-view.png)
 
-The navigator has **Game files** and **3D Models**, and four tools: **Audio**, **Voice**, **Model** and **Hex**.
+The navigator has **Game files** and **3D Models**, and three tools: **Audio**, **Model** and **Hex**.
 
 ## Finding files
 
@@ -19,13 +19,13 @@ The navigator has **Game files** and **3D Models**, and four tools: **Audio**, *
 **3D Models** lists every `.pam` and `.pac` model of the game and your project with a picture, filterable by format and
 favourites.
 
-**Voice** is a searchable audio library grouped into **Voice**, **Sound effects**, **Background music** and
+**Audio** has two pages: **Audio files** is a searchable library grouped into **Voice**, **Sound effects**, **Background music** and
 **Unclassified audio**. Voice rows include all installed language media and show matching dialogue text where available;
 recordings without text stay in the list. Loose WEMs with no reachable bank event stay in Unclassified audio. Sound rows
 show event and sound names where the bank provides them. Play a row immediately, or
 select several rows to export MP3 or original WEM files. With a project open, replace selected recordings with WAV,
 MP3, M4A, WMA or ready WEM files. One source file applies to every selected row; multiple files are matched by filename
-stem and then selection order.
+stem and then selection order. The **Sound** page plays a selected `.wem`, `.bnk` or `.wav` file and inspects banks.
 
 ## Looking at files
 

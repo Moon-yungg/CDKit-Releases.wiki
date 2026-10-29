@@ -2,7 +2,7 @@
 
 ## What you need
 
-- **Windows 10 or 11**, 64-bit (on Windows 11 the window gets the Mica look)
+- **Windows 10 or 11**, 64-bit (on Windows 11, Mica and other window materials are optional and off by default)
 - **Crimson Desert** installed through Steam
 - A graphics card with **DirectX 12** for the 3D views
 - The **Microsoft Edge WebView2 Runtime** – already part of Windows 11 and of every up-to-date Windows 10

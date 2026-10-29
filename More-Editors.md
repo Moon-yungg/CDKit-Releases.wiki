@@ -40,7 +40,7 @@ yet.
 - **Properties**: *Blocked*, *Shown in knowledge UI*, *Show alert*, *Legendary animal*, *Use alert description*,
   *Default entry*.
 - **Localized details**: name and description of every level, per language or for all.
-- On the right: the picture, its keys, the **quests that reference this entry** and related entries.
+- On the right: **Cover** with **Replace cover…**, **Crop cover…** and **Export as PNG…**, its keys, the **quests that reference this entry** and related entries.
 - **Create knowledge…** (+ in the navigator) makes a new entry with an internal name and the name of its first level;
   it is written into your project at once. Changes to an existing entry are saved with **Ctrl+S**.
 
@@ -71,7 +71,7 @@ where the original ended. A looping PTADPCM sound gets a warning: the game has n
 try it in game. The same from the command line: `cdkit-cli bnk replace <bank or event> <media id> <file>`, and
 `cdkit-cli bnk encode <file.wav> <out.wem>` makes a Vorbis `.wem` on its own.
 
-The Assets area's **Voice** panel also indexes every loose voice WEM, bank sound effect and music track in three
+The Assets area's **Audio > Audio files** page also indexes every loose voice WEM, bank sound effect and music track in four
 categories. Search by dialogue text, event, sound or filename, filter voices by language, and play any row. Select
 several rows to export MP3 or original WEM files. With a project open, replace rows from MP3/WAV/M4A/WMA or ready WEM
 files. A single file applies to all selected rows; multiple files match by filename stem and then selection order.
