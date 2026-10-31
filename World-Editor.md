@@ -161,7 +161,7 @@ character stands (click one of those places to fly there).
 | Collision | K | what is solid |
 | Nav voxels | N | where characters can walk |
 | Levels | B | the outlines of the nearest level areas on the ground, coloured by group; an interior's or dungeon's box drawn whole – see [Level areas](#level-areas) |
-| Level groups | | which groups the Levels layer outlines (by default cells, places, dungeons and interiors) |
+| Level groups | | which groups the Levels layer outlines (by default cells, places, dungeons, interiors and DLC) |
 | What would the game load here? | | the levels the game would load with the player at the centre of the view (green) and those it shows only as a far shell (grey) |
 | Surroundings | L | in a level tab: the neighbouring levels around it |
 | Textures | X | off: every part in its material's plain colour |
@@ -189,10 +189,11 @@ low*).
 
 ## Level areas
 
-The game's world is made of about 22,600 levels. CDKit sorts each into one of eight groups with a plain name: **Ground
+The game's world is made of over 24,000 levels. CDKit sorts each into one of nine groups with a plain name: **Ground
 grid** (the 256 m sector squares), **Detail cell** (their smaller cells), **Named place** (towns, areas), **Dungeon**,
-**Interior**, **Story variant** (a place in another state of the story), **Gameplay layer** and **Container**. The view
-draws no level boxes by default; the selected object's level (or the focused one) is always outlined on the ground.
+**Interior**, **Story variant** (a place in another state of the story), **Gameplay layer**, **Container**, and **Downloadable content (DLC)**
+(additional maps, ruins, ocean areas, air pockets and boss rush arenas from DLC packs). The view draws no level boxes by default; the selected
+object's level (or the focused one) is always outlined on the ground.
 
 - The **Levels** layer (**B**) outlines the areas around the camera, each group in its own colour; **Layers > Level
   groups** chooses the groups.

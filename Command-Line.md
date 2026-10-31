@@ -13,6 +13,11 @@ Commands that change something take `--project <dir>` and write into that projec
 
 ```
 cdkit-cli info                            the game's packages and installed mods
+cdkit-cli dlc info [--tag dlc_01]         DLC packages, groups, chunks, overrides and fresh files
+cdkit-cli dlc summary                     counts by folder and extension across DLC packs
+cdkit-cli dlc ls [substring] [--overrides] list files introduced or overridden by DLC
+cdkit-cli dlc tables [substring] [--dlc-only] validate static tables and misc caches across DLC
+cdkit-cli <command> --no-dlc              run any CLI command ignoring DLC packs
 cdkit-cli ls horse -l                     search game files (with package, sizes, flags)
 cdkit-cli extract ui/texture out\         export files (--plain: textures as ordinary DDS)
 cdkit-cli dump <path> -o x.json           a game file as JSON (.paloc as TSV)

@@ -70,6 +70,16 @@ Right-click a file > **Export…**, or select several (**Ctrl/Shift+click**, **S
 [Selecting several entries](Editor-Overview#selecting-several-entries)) and export them with their folders. Textures
 are exported as normal `.dds` files. **Export a path list** writes the paths of a selection into a text file.
 
+## Downloadable Content (DLC)
+
+Crimson Desert's downloadable content resides in the `dlc/` directory (for example `dlc/dlc_01/`).
+By default, CDKit automatically mounts all official DLC pack groups with priority over base-game packages,
+merges texture header caches (`dlc/<tag>/meta/0.pathc`), and decodes DLC tables and levels.
+
+- **Toggle & Selection in UI**: Under **Settings** (**Ctrl+,**) > **Downloadable content (DLC)**, you can turn DLC loading on or off globally (default: on) and select or deselect specific DLC packages (e.g. `dlc_01`). Click **Apply & reload** to reload game data with the chosen DLC configuration without restarting.
+- **World Editor Classification**: DLC levels, ocean ruins, islands and boss-rush stages are classified into their own dedicated **DLC** level group (`dlc`), allowing you to view and toggle DLC map footprints independently.
+- **Command Line**: Pass `--no-dlc` to any `cdkit-cli` command to ignore DLC packages, or use `cdkit-cli dlc` (`info`, `summary`, `ls`, `tables`) to inspect DLC packs and data.
+
 ## Changing a file
 
 - **Add to project** copies the file into your project; from then on CDKit opens your copy. Edit it and **Ctrl+S**.
