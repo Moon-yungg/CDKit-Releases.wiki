@@ -82,6 +82,25 @@ conflicts. It skips unknown formats and cannot reproduce asset lookups, launch c
 The executable scan records code references as static research, not a guarantee that a particular error or warning
 will happen.
 
+## "Table iteminfo not found" / "table characterinfo not found"
+
+CDKit 0.3.3 and older cannot read the game after its update of 2026-10-29 (DLC 1): the tables moved and changed. Update
+CDKit (and the CDKit Runtime) to 0.4.0 or newer ([Installation and updates](Installation-and-Updates)).
+
+## The game says there is a problem with the game installation
+
+Since the 2026-10-29 update the game refuses a changed package list (`meta\0.papgt`), whoever changed it (an older CDKit
+install, another mod manager). Let Steam **Verify integrity of game files** and use CDKit 0.4.0 or newer: its runtime
+changes no game file.
+
+## The game closes right after the splash screen
+
+Another ASI mod that loads files of its own through the same game functions runs beside `cdkit.asi` (seen with a
+Crimson Route build of 2026-10-31). Move one of them out of `bin64` until both share one runtime. After a game update
+the runtime's in-memory package stays off until a CDKit release has been checked on that game build; mods then load
+file by file (`cdkit-redirect.log` says "In-memory group: off"). `bin64\CDKit\group-inject.off` (an empty file) switches
+it off by hand.
+
 ## "Game files changed" when CDKit starts
 
 This only concerns mods that an **older CDKit version** installed straight into the game's pack files: a game update,

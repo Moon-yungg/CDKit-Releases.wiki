@@ -120,5 +120,8 @@ as malware", naming *CDKit Runtime* and its version); other vendors have a simil
 | The window shows a failure | Read its message; the log is `bin64\CDKit\runtime\cdkit-redirect.log`. Switch the mod it names `off` in `loadorder.txt`. |
 | A mod has no effect | Is it `on` in `loadorder.txt`? Is a mod above it changing the same thing? Is it really a `.cdpkg` (not still inside a `.zip`)? |
 | The first start takes long | Normal after a change: the mods are built once. Later starts are fast again. |
+| "Problem with the game installation" after the 2026-10-29 update | An older runtime or another mod manager changed `meta\0.papgt`. Let Steam verify the game files and use CDKit Runtime 0.4.0 or newer. |
+| The game closes right after the splash screen | Another ASI mod with its own file loading (such as a Crimson Route build) runs beside `cdkit.asi`. Move one of them out of `bin64`. |
+| UI mod: the game hangs on a black screen | The mod's panels need compiled `.uibinary` files: use CDKit Runtime 0.4.0 or newer; the log names a panel it could not compile. |
 
 More: [Troubleshooting and FAQ](Troubleshooting), or ask on [Discord](https://discord.gg/HfkShRJZU).

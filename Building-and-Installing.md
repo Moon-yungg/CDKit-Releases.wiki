@@ -50,7 +50,7 @@ your saves are never replaced.
 ## What happens at game start
 
 The runtime rebuilds only when something changed: a mod's saved content, the load order, your conflict choices, or the
-game's own packages (a game update, or another mod manager's groups such as `dmmma`). Otherwise it starts from the
+game's own packages (a game update, the DLC). Otherwise it starts from the
 cache in about two seconds.
 
 ![The runtime's loading screen while it builds the mods](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/asi-loading-building.png)

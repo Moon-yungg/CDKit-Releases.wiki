@@ -9,7 +9,9 @@ Crimson Desert reads its data from **packages** (pack groups `0000`, `0001`, …
 `meta\0.papgt`, lists them in order; for every file the game takes the first package that has it.
 
 CDKit adds **one more package** (`0.pamt` + `0.paz`) at the **top** of that list, so the game finds your version of a
-file first – but it never writes it into the game's package folders or edits `meta\0.papgt`.
+file first – but it never writes it into the game's package folders or edits `meta\0.papgt`. Since the game update of
+2026-10-29 the game refuses to start with a changed `meta\0.papgt` at all, so CDKit adds its package while the game
+runs, in memory only.
 
 ### The runtime and the load order: game pack files stay unchanged
 
@@ -20,8 +22,13 @@ the end). The small runtime `cdkit.asi` in `bin64` (loaded by an ASI loader) doe
 1. it reads the mods and the order, and checks whether anything changed since the last start;
 2. if so, it builds all enabled mods together into **one** package in `bin64\CDKit` (with a
    [loading screen](Building-and-Installing#what-happens-at-game-start) while it works), else it reuses the last one;
-3. it shows the game a package list with that package on top, plus the texture header and level index entries the
-   mods need – composed from the game's current files every time, while the files on disk stay as they are.
+3. while the game reads its own package list (the DLC's, or the base game's when you do not own the DLC), it puts
+   that package on top of the list in memory, so your mods win over the base game and the DLC. The files on disk stay
+   as they are; the game still checks its own files and finds them unchanged.
+
+UI mods: since the 2026-10-29 update the game reads its interface only as compiled `.uibinary` files, no longer as
+HTML. The build compiles every UI file a mod adds or changes (CDKit 0.4.0 or newer); a panel it cannot compile is
+named with file and line in the build warnings.
 
 - **Several mods at once:** where two mods change different things of the same file (two rows of one table, two
   objects of one level), both changes are kept. Where they change the *same* thing, the higher entry wins; **Check
@@ -30,7 +37,9 @@ the end). The small runtime `cdkit.asi` in `bin64` (loaded by an ASI loader) doe
   event pool): CDKit refuses those and names them.
 - Generated files (world map, navigation, prefab and level indexes, gimmick charts, animations, start screens) are made
   once for all mods together.
-- Mods of other mod managers (DMM) keep working; where both change the same file, CDKit's load order wins.
+- Mods of other mod managers (DMM): since the 2026-10-29 update the game refuses their changed package lists too.
+  Another ASI mod that loads files of its own through the same game functions can crash the game beside `cdkit.asi`
+  (seen with a Crimson Route build); run one of them ([Troubleshooting](Troubleshooting#the-game-closes-right-after-the-splash-screen)).
 - Steam's **Verify integrity of game files** and game updates leave your mods alone (`cdkit.asi`, the ASI loader and
   `bin64\CDKit` are alongside the game). **Disable all mods** switches the load order off; the game then reads only its
   own files at the next start.
