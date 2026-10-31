@@ -346,3 +346,21 @@ CDkit.exe --open <game path>                  open a file as a tab
 CDkit.exe --workspace story                   start in an area
 CDkit.exe --theme light                       this session in the light theme
 ```
+
+
+## Texture matching safety
+
+The `texture-match` command searches original game file paths using local texture file names. Matching now requires the same image file extension on both sides, and each game target is assigned at most once per batch; file sources are checked before matching. The CLI does **not** convert PNG or JPEG to DDS and should not be used to write image files of the wrong format into a DDS game path. For image conversion and the 25 local pixel-editing operations, use **Assets > Texture Workshop** in the graphical editor; those filters do not yet have CLI commands. Confirm the proposed matches before using `--replace` on a Mod project.
+
+
+## Companion CLI commands for the five production workflows
+
+The graphical editor remains the primary surface; these commands expose corresponding batch operations in the CLI.
+
+- `cdkit-cli texture-match --dir <source-folder> [--replace --project <project>] [--game <game-folder>]` — rank and apply compatible filename matches, excluding duplicate destinations or incompatible file extensions.
+- `cdkit-cli texture recolor <source.png|.dds> <output-folder> [--format bc7] [--mips 0]` — generate four color variants (ruby, jade, azure, violet) as separate verified DDS files.
+- `cdkit-cli texture icon <source.png|.dds> <out.png> [--theme silver|gold|obsidian] [--zoom 100] [--angle 0] [--offset-x 0] [--offset-y 0]` — compose a 256×256 PNG icon with matching framing controls.
+- `cdkit-cli texture layer <base> <overlay> <out.dds> [--opacity 100] [--mode normal|multiply|screen] [--format bc7] [--mips 0]` — flatten two layers with non-premultiplied source-over blending and DDS readback. Complex multi-layer projects remain a UI feature.
+- `cdkit-cli texture encode <image> <out.dds> [--format bc7] [--mips 0]` and existing `texture decode` — DDS conversion and inspection.
+
+Use the UI for preview, selection, editable layer files and Mod-project item icon binding. The CLI does not create or edit material links automatically; output verification should be performed on representative assets before a game build.

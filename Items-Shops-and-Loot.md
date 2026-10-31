@@ -91,3 +91,9 @@ goes back ([Back and forward](Editor-Overview#back-and-forward)).
 
 Items and every other table can be exported to CSV, edited in Excel, LibreOffice or Google Sheets and imported again –
 see [Data tables](Data-Tables#csv).
+
+## Item Icon Creator
+
+From **Assets > Item Icon Creator**, open a PNG/JPEG/WebP/BMP or use the DDS-aware Windows image picker. Choose silver, gold or obsidian frame, then adjust the 2D image zoom, angle and X/Y position. The editor creates a 256×256 icon preview and can export it as PNG.
+
+To use the icon for a real item, first open a Mod project, supply an existing `iteminfo` key and choose **Set item cover**. After a confirmation dialog the editor writes the compressed icon image and updates that item's `_defaultTexturePath` patch via the existing item-cover write logic. This is 2D image composition; it is not an automatic 3D model camera capture. Validate the Mod project contents before publishing.

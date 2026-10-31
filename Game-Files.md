@@ -179,3 +179,29 @@ checked byte patch (or a full copy) into your project. The length of the file st
 
 To open game files directly in other programs (an image editor, a text editor …), mount them as a
 [virtual drive](Virtual-Drive).
+
+
+## Texture Workshop (offline image editing)
+
+The **Assets > Texture Workshop** panel provides editable pixel operations, a canvas preview and project export. You can also open it from the command palette by searching for **Texture Workshop**. It works with images from your own disk, without requiring a game session.
+
+Open a PNG, JPEG, WebP or BMP with **Open picture…**, or use **Open DDS or picture…** for the Windows image picker (including supported DDS formats). The workbench offers grayscale, inversion, sepia, brightness, contrast, saturation, hue, gamma, posterization, threshold, warm/cool tint, RGB/alpha channels, opacity and cutoff, flips, 90/180/270-degree rotation, blur and sharpening. Choose a tool and click **Apply**; the pixel work runs on a worker thread. **Undo**, **Redo** and **Show original / Show edited** are available. **Paint transparent / Paint opaque** edits the alpha mask with an adjustable circular brush; each stroke is one undoable change.
+
+**Export PNG…** opens the Windows save dialog and exports the edited pixels. With a project open, entering a canonical in-game DDS asset path and clicking **Save DDS to project** produces a compressed DDS project override after confirmation. It does not change the installed game files or automatically rewire any material to the new asset path. Maximum edit dimensions are 2048 px on either axis (native DDS import uses a reduced preview); lossy resizing/compression and BCn encoding may not preserve special packed texture semantics. Verify target dimensions, channel layout and resulting appearance before publishing. These pixel tools are not yet available as separate CLI commands.
+
+For bulk replacement, **Bulk texture auto-match** scans source images, proposes game-file matches and lets you correct targets before applying. A selected source-to-target mapping is preserved when saving; an ambiguous or duplicate game target must be resolved. The source file extension must match the target file extension (convert PNG to DDS in the Texture Workshop first when necessary).
+
+
+## Five UI-first CDMW-style production workflows
+
+The Assets area now includes five independently usable workflows; documentation and limitations are in `CDKit/docs/CDMW_FIVE_CORE.md`.
+
+**Bulk Texture Auto-Match:** choose a source folder, review ranked game-path candidates, manually correct a destination, select rows, confirm the source-to-target map and apply to the open Mod project. Sources and targets must use the same file type; a PNG is not a DDS replacement. The host preserves the reviewed mapping and protects against duplicate destination paths.
+
+**Recolor Variants:** import a texture, generate ruby/jade/azure/violet RGBA variants, compare the four images and choose which to export. The output can be PNG files in a local folder or new DDS texture assets in an open Mod project. You must still connect each result to an equipment material manually.
+
+**Layer Studio:** import up to eight images as real pixel layers (PNG/JPEG/WebP/BMP or DDS via the system picker). Reorder layers, toggle visibility, set per-layer opacity and normal/multiply/screen blending, and erase or restore per-layer alpha mask areas. Undo/redo, flattening to PNG or project DDS, and **Save/Open editable layer project…** are available. The `.cdlayers` project stores all source layers and masks and can be reopened for further editing. The maximum editing canvas is 1024×1024; project downloads use the embedded browser's download handling.
+
+**Texture Converter:** open a picture or DDS, pick BC1, BC3, BC4, BC5, BC7 or BC6H and the Mipmap count, export a DDS to disk or save it to the current Mod project, then compare the original preview with an actual decoded readback of the output. This is CPU encoding, not GPU/DX12 acceleration. BC1/BC4/BC5 discard some channels; normal maps and packed material channels require careful target selection.
+
+All changes to a Mod project require that project to be open. These workflows do **not** write to the installed game, do not attach new textures to materials automatically, and do not certify results inside the live game.
