@@ -36,6 +36,7 @@
 
 **Assets**
 - [Game files](Game-Files)
+- [Texture Workshop](Texture-Workshop)
 - [Effect preview](Effect-Preview)
 - [Virtual drive](Virtual-Drive)
 

@@ -92,6 +92,14 @@ goes back ([Back and forward](Editor-Overview#back-and-forward)).
 Items and every other table can be exported to CSV, edited in Excel, LibreOffice or Google Sheets and imported again –
 see [Data tables](Data-Tables#csv).
 
+
+## New item wizard (current limitations)
+
+The **New item wizard…** command in the Data area guides template selection, naming, cover image, item tier, level, durability, stacks, passive ability and optional merchant/loot distribution. The cover image crop selection is applied when the item cover is written. If one of the later steps fails, the wizard keeps the newly created item key for a retry instead of creating another item entry; it replaces that item's merchant/loot entry rather than appending duplicates. Shop/drop selection and the minimum-to-maximum drop quantity range are validated before creating.
+
+The wizard currently writes the data through several project operations rather than one atomic transaction: if an intermediate operation fails, part of the item may already exist. Inspect project changes before retrying, and undo or remove partial overrides if you decide not to keep them. The visible model path field can preview a model, but it does **not** currently install or bind a replacement model to the new item; use the item's linked asset workflows to do so manually. Neither the complete CDMW multi-model workflow nor in-game item creation has been verified.
+
+
 ## Item Icon Creator
 
 From **Assets > Item Icon Creator**, open a PNG/JPEG/WebP/BMP or use the DDS-aware Windows image picker. Choose silver, gold or obsidian frame, then adjust the 2D image zoom, angle and X/Y position. The editor creates a 256×256 icon preview and can export it as PNG.
