@@ -105,3 +105,56 @@ The wizard currently writes the data through several project operations rather t
 From **Assets > Item Icon Creator**, open a PNG/JPEG/WebP/BMP or use the DDS-aware Windows image picker. Choose silver, gold or obsidian frame, then adjust the 2D image zoom, angle and X/Y position. The editor creates a 256×256 icon preview and can export it as PNG.
 
 To use the icon for a real item, first open a Mod project, supply an existing `iteminfo` key and choose **Set item cover**. After a confirmation dialog the editor writes the compressed icon image and updates that item's `_defaultTexturePath` patch via the existing item-cover write logic. This is 2D image composition; it is not an automatic 3D model camera capture. Validate the Mod project contents before publishing.
+
+
+## Equipment Production Studio (project-backed model and distribution workflows)
+
+Open a Mod project, then run **Equipment Production Studio** from the Data command palette. You can also create a new item with New item wizard, which opens this studio with the new item selected. Operations write the Mod project only; they never modify the installed game.
+
+### 1. Import and associate a world-drop model
+
+Select an item, click Import 3D model, and choose a non-rigged OBJ, FBX or glTF file. CDKit's model importer generates a native PAM mesh, LODs, PAMI material, DDS textures, meshinfo, and static prefab. Review the imported prefab path and click Bind world model and verify. The host preserves the source pickup prefab's GimmickSpawnDataComponent and sockets, adds the imported MeshComponent to a private native prefab, creates a project-owned gimmickinfo row, links iteminfo._gimmickInfo, and reads all three outputs back after an atomic project commit. Directly replacing a pickup prefab with a bare MeshComponent prefab would remove its interaction behavior and is not performed.
+
+**This binds only the dropped/world representation, not the wearable mesh.** A non-rigged static object prefab cannot replace a character's skinned equipment. The item must also have a valid world gimmick template; missing references are refused rather than guessed.
+
+### 2. Save character-specific worn appearance variants
+
+The studio shows existing iteminfo._prefabDataList entries, their prefab paths and character restrictions. Import a rigged model through Character Import or use a character prefab under character/bin__/prefab/. Choose Kliff, Damiane, Oongka or Yahn and add a variant based on a compatible, already-character-restricted template, or replace one existing slot. The host checks that the prefab has a SkinnedMeshComponent, validates partprefabtable.pappt, creates any needed project registry entry, updates stringinfo and iteminfo together, then reads the references back. Missing bones, broken weights and game runtime fit are **not** checked by this offline path. Verify wearability in the game separately.
+
+### 3. Merchant, drop-pool and quest-reward acquisition
+
+Select one or more merchants and drop sets. Enter merchant stock, quantity per purchase, drop chance and minimum/maximum reward quantities. The studio uses the existing native host methods rather than editing the raw stock table as arbitrary JSON:
+
+- For merchants, it reads `shops.load` with indexed stock tuples, calls `shops.add` when the item is absent, and `shops.save` for the exact indexed row. It preserves existing buy/sell price factors and reads back the quantity and stock. A duplicate entry for the item is **refused** for safety rather than silently reordering the shop's save indices.
+- For drop sets, it reads `drops.detail`, preserves other rewards and converts percentages into the game's 1/10000% fixed-point representation when saving via `drops.save`. A readback confirms the output entry and quantities.
+- To award the same item through a **quest**, select a quest and objective in the studio, then click **Save quest reward**. The existing Quest Editor uses `quests.edit` with `addReward`, its native copy-on-write logic for shared drop sets, `quests.save` and a project readback. If Quest Designer already contains unsaved changes, this operation is refused so it cannot implicitly commit another tab's work. Identical existing rewards are not duplicated.
+
+All targets are preflighted where possible, but shop and drop **cross-table writes are sequential**, not an atomic Mod project transaction. If interrupted, earlier writes may remain. Inspect the project's changed files before retrying.
+
+### 4. Companion and NPC equipment
+
+Choose **Assign equipment to companion or NPC** to open the NPC editor with the selected item in its **Weapons** draft. Inspect the NPC's equipment and use its existing **Appearance Composer** for custom appearance and materials, then explicitly **Save** that NPC. NPC equipment and appearance are distinct from the four playable-character iteminfo whitelists: this workflow does not claim that assigning a player's rigged prefab automatically fits an NPC's skeleton.
+
+### Acceptance evidence and remaining limitations (2026-10-31)
+
+The native CLI successfully created a new equipment item from official iteminfo key `300023` in a scratch-only Mod project, granted Damiane and Yahn permissions, reread the project state and built a Mod package (two files, 1,093,894 bytes). It also imported a synthetic OBJ into native PAM/PAMI/DDS and prefab files; a subsequent read-only `cdkit-cli check` of the expanded scratch project reported 9 effective files, no conflicts and no blocking issues (only optional project metadata warnings and one unsupported-file note). The frontend host-contract, NPC handoff and quest-reward tests pass using mocked host responses. **The actual host UI was not exercised against a live game project and the game was not started.** This is offline validation, **not** gameplay acceptance.
+
+**Still incomplete:** special-purpose recipe creation and editing directly inside Equipment Production Studio, exact geographic locations of crafting stations, some condition-unlock semantics, in-game recipe crafting, model rig fitting, companion bone compatibility, shop restocking and reward awarding. The new separate Crafting & Recipes page and CLI now **read the real native `multichangeinfo` recipe records**, including input counts and output dropsets. Do not mistake this read-only browsing capability for a game-tested new-recipe writer.
+
+## Crafting & Recipes (native recipe browser)
+
+Open **Data → Crafting & Recipes** (command palette `data.recipes`) for a native recipe catalog. The browser reads **`multichangeinfo`**, not speculative item-group categories. The installed game currently has **19,187 base recipes**, with actual recipe-level crafting tool keys, materials and counts, material-group requirements, knowledge unlock keys, and output drop sets (including amounts and probabilities). Use the search field to find recipes, ingredients or products; filter by a tool such as **CraftTool_Smith (30001)** or **CraftTool_Cook_Pot (201)**; select a recipe for details. The item, knowledge and raw recipe rows open in their existing editors. Equipment Production Studio links here too.
+
+One verified native example: **Arrow**, recipe `1`, uses **CraftTool_Smith (30001)**, requires **Timber ×5** and **Iron Ore ×1**, needs knowledge `10001`, and creates **Arrow ×30** through drop set `160100`. The game stores these in `multichangeinfo` and `dropsetinfo`. The browser shows probability when a recipe can have more than one result.
+
+Crafting "where": `_craftToolInfo` identifies **the type of bench** where the recipe is crafted (forge, pot, plate, etc.). The exact **map coordinates** of individual forges/camp kitchens require a separate level-placement index; this page does not claim to know physical coordinates. Some game condition semantics and in-game unlock behavior still need validation. The browser is **read-only**; no new recipe wizard has been added.
+
+Use the equivalent CLI command to search or export the real catalog:
+
+```text
+cdkit-cli recipes [search] [--recipe <recipe-key>] [--station <tool-key>] [--item <result-item-key>] [--search <text>] [--limit N] [--json] [--project <project-dir>] [--game <game-dir>]
+```
+
+Examples: `cdkit-cli recipes --recipe 1`, `cdkit-cli recipes --station 30001 --limit 20`, `cdkit-cli recipes --item 50001 --json`. `--json` exports the full native structured list for the selected query. Without a filter the game-base JSON is about 30 MB. An opened Mod project's patched recipe rows are read if `--project` is provided.
+
+All data is read-only from the game and its Mod project. In-game crafting has **not** been tested by this offline check. See `docs/formats/recipes.md` for the detailed field map and remaining work.

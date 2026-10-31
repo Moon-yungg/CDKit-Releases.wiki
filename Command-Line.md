@@ -364,3 +364,7 @@ The graphical editor remains the primary surface; these commands expose correspo
 - `cdkit-cli texture encode <image> <out.dds> [--format bc7] [--mips 0]` and existing `texture decode` — DDS conversion and inspection.
 
 Use the UI for preview, selection, editable layer files and Mod-project item icon binding. The CLI does not create or edit material links automatically; output verification should be performed on representative assets before a game build.
+
+## Native crafting recipe catalog
+
+`cdkit-cli recipes [search] [--recipe <recipe-key>] [--station <tool-key>] [--item <output-item-key>] [--search <text>] [--limit N] [--json] [--project <dir>] [--game <dir>]` reads the game's 19,187 base `multichangeinfo` recipes and linked `crafttoolinfo` / `dropsetinfo` tables. It shows real required item quantities, material-group requirements, workbench tool type, knowledge prerequisite, and output rewards/chances. `--json` exports structured recipes for scripting. Examples: `cdkit-cli recipes --recipe 1`; `cdkit-cli recipes --station 30001 --limit 50`; `cdkit-cli recipes --item 50001 --json`. A bench type is not a specific geographic map coordinate; no game write occurs. See [Items, shops and loot](Items-Shops-and-Loot#crafting--recipes-native-recipe-browser).
