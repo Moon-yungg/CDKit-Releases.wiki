@@ -5,11 +5,31 @@ top – **Character import** and **New character** – and the sections **Charac
 and **Action Charts**.
 
 - **Characters** – every character of the game and the NPCs **you** created in one list; the **Modified** chip shows
-  only yours and the game characters your project changes. **+** (**New NPC**) adds an NPC.
+  only yours and the game characters your project changes. A character's detail tab includes its romance eligibility
+  field. **+** (**New NPC**) adds an NPC.
 - **Clothing** – equipment and NPC clothing and what they are made of.
 - **Body & Face Finder** – the game's body, face, eye, hair and clothing models, filtered by kind, to find a part for a
   look.
 - **Action Charts** – which animations a character plays for which action.
+
+## Romance eligibility
+
+Open a character's tab and use **Romance eligibility** to change **Eligible for romance and marriage**. The game's
+`_isMarriageable` flag marks eligibility; it does not add romance quests or dialogue. If the same character has a row in
+a mounted DLC table, that source gets its own switch, so the base and DLC values are not confused. DLC-only character
+rows are still available in the generic table editor. Whether the game loads modified DLC tables has not been verified.
+
+The first time you switch this on, CDKit warns you not to enable it for child NPCs. You can continue after confirming;
+the editor does not block the change based on a character's age or identity. The warning appears once in the editor.
+
+The command line offers the same list and edit:
+
+```text
+cdkit-cli romance [search] [--table characterinfo|characterinfo.dlc_01] [--project <dir>] [--json] [--limit N]
+cdkit-cli romance edit <character-key> 0|1 --project <dir> [--table characterinfo|characterinfo.dlc_01]
+```
+
+When an edit changes the flag from `0` to `1`, the CLI prints the child-NPC warning and continues with the edit.
 
 ## NPCs
 
@@ -108,14 +128,12 @@ filter the list; weapon rows are identified by the game's equip type. A clothing
 - **3D Models** – the meshes it uses. Select a mesh and choose **Show model** to preview it; a `.pam` also opens
   directly in **Edit model**. Open a `.pac` in the Model panel to use **Edit in Blender…** for rigged mesh and skinning
   changes, then import the edited GLB back through that panel.
+- **Character access** – on equipment items, the playable-character grants for each equipment variant. Check or
+  clear characters for that variant; the change is saved to the project.
 
-Prefab changes are written into the project at once, each with **Undo** in its message; **Ctrl+Z** / **Ctrl+Y** in the
-clothing tab undo and redo them.
-
-**Unlock restricted equipment…** above the list lets other characters use gear the game keeps for someone else. Choose
-the restricted items (or source characters, to find the items made for them), then the characters that may use them.
-Every chosen character is added to each item; the permissions the item already has are kept. The change goes into
-your project (an open project is needed).
+Character access changes are saved as iteminfo patches. Body-type restrictions are preserved; keep at least onecharacter selected because an empty whitelist means unrestricted. The same native whitelist can cover weapons, armor,
+quest wearables, disguises and faction uniforms. Prefab structure changes are written into the project at once, each
+with **Undo** in its message; **Ctrl+Z** / **Ctrl+Y** in the clothing tab undo and redo them.
 
 ## Action charts
 

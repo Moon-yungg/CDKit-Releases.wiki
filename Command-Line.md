@@ -74,8 +74,9 @@ cdkit-cli check D:\Mods\EmberHollow D:\Mods\Stormbound --file "object/character/
 cdkit-cli check D:\Mods\EmberHollow --file "object/character/example.pac=D:\work\example.pac" --game "C:\Games\Crimson Desert"
 ```
 
-Supported offline checks cover `.pam`, `.pac`, `.pat`, `.pbd`, TAG0 `.hkx`, static and legacy table pairs, `.paloc`, known
-XML families, standalone reflection resources, PARC containers, DDS headers and supported small resource formats. The
+Supported offline checks cover `.pam`, `.pac`, `.pat`, `.pbd`, TAG0 `.hkx`, skeleton and bone-volume `.pab`, `.pabc`,
+`.pabv`, static and legacy table pairs, `.paloc`, known XML families, standalone reflection resources, PARC containers,
+DDS headers and supported small resource formats. The
 check reports errors and warnings separately: errors block the plan; warnings describe conditions or limits that do not
 block it. Unsupported file types are skipped. The check simulates effective files and runs build validations, but does
 not globally scan untouched game files or reproduce every runtime asset lookup and launch-state check. The
@@ -200,6 +201,8 @@ cdkit-cli table iteminfo --csv items.csv --members                  the same, li
 cdkit-cli table questinfo --members                                 which part of a field each value is, with value counts
 cdkit-cli table-import iteminfo items.csv --project <dir>           import your changes
 cdkit-cli row iteminfo 2200 _maxStackCount 5000 --project <dir>     set one value
+cdkit-cli romance [search] [--table characterinfo|characterinfo.dlc_01] [--project <dir>] [--json] [--limit N]
+cdkit-cli romance edit <character-key> 0|1 --project <dir> [--table characterinfo|characterinfo.dlc_01]
 cdkit-cli row-add iteminfo --from 2200 --project <dir>              a new row as a copy
 cdkit-cli text-add item <key> "Text" --lang all --project <dir>     a text in every language
 cdkit-cli import-model chair.fbx --name Chair --project <dir>
@@ -232,6 +235,10 @@ cdkit-cli level-flags <level> --min-range 1 -o <file>               a level's st
                                                                      shell), --min-range 1 (load only within 10 m),
                                                                      --loadable 0 (never, unless a phase switches it on)
 ```
+
+`romance` lists base-game and mounted DLC character rows by `_isMarriageable`; `--table` selects one source, and
+`--json` returns the rows for scripts. `romance edit` writes the flag into a Mod project. Changing `0` to `1` prints a
+warning not to enable it for child NPCs and then continues.
 
 ## AI, action charts, stage charts, skills
 
@@ -350,7 +357,9 @@ CDKit.exe --theme light                       this session in the light theme
 
 ## Texture matching safety
 
-The `texture-match` command searches original game file paths using local texture file names. Matching now requires the same image file extension on both sides, and each game target is assigned at most once per batch; file sources are checked before matching. The CLI does **not** convert PNG or JPEG to DDS and should not be used to write image files of the wrong format into a DDS game path. For image conversion and the 25 local pixel-editing operations, use **Assets > Texture Workshop** in the graphical editor; those filters do not yet have CLI commands. Confirm the proposed matches before using `--replace` on a Mod project.
+The `texture-match` command searches original game file paths using local texture file names. Matching requires the same image file extension on both sides, and each game target is assigned at most once per batch. Automatic `--dir` / `--files` mode selects the highest-ranked candidate. For a reviewed mapping, pass `--map <source-target.tsv>` with one `local-source-path<TAB>game-path` pair per line; the command checks every source, game target, matching extension and duplicate destination before `--replace` writes to a Mod project. A header row `source<TAB>game_path`, blank lines and lines beginning with `#` are accepted. The matcher does **not** convert PNG or JPEG to DDS. Use `texture edit` or `texture encode` to prepare DDS output.
+
+For local reference candidates, combine source `--dir` / `--files` with `--candidate-map <reference-target.tsv>`, repeatable `--candidate-dir <folder>`, `--candidate-file <path>` and/or `--candidate-path <game-path>`. Candidate-map rows pair any local reference file path with an explicit game path. Otherwise, candidate files can be at arbitrary local paths; their names are compared with sources, then exact game filename matches are resolved through the VFS. A mirrored candidate directory can map by its relative game path. If a local filename resolves to multiple game paths, `--replace` stops before writing; add an explicit `--candidate-path` / candidate-map row or use the reviewed source `--map` file.
 
 
 ## Companion CLI commands for the five production workflows
@@ -358,13 +367,27 @@ The `texture-match` command searches original game file paths using local textur
 The graphical editor remains the primary surface; these commands expose corresponding batch operations in the CLI.
 
 - `cdkit-cli texture-match --dir <source-folder> [--replace --project <project>] [--game <game-folder>]` — rank and apply compatible filename matches, excluding duplicate destinations or incompatible file extensions.
+- `cdkit-cli texture-match --dir <source-folder> --candidate-dir <reference-folder> [--candidate-file <path> ...] [--candidate-path <game-path> ...] [--candidate-map <reference-target.tsv>] [--replace --project <project>]` — rank source textures against local reference files and explicit game paths; only verified game targets can be written.
+- `cdkit-cli texture-match --map <source-target.tsv> [--replace --project <project>] [--game <game-folder>]` — apply explicit, reviewed source-to-game-path pairs after validating files, formats, existing game paths and unique destinations.
 - `cdkit-cli texture recolor <source.png|.dds> <output-folder> [--format bc7] [--mips 0]` — generate four color variants (ruby, jade, azure, violet) as separate verified DDS files.
 - `cdkit-cli texture icon <source.png|.dds> <out.png> [--theme silver|gold|obsidian] [--zoom 100] [--angle 0] [--offset-x 0] [--offset-y 0]` — compose a 256×256 PNG icon with matching framing controls.
 - `cdkit-cli texture layer <base> <overlay> <out.dds> [--opacity 100] [--mode normal|multiply|screen] [--format bc7] [--mips 0]` — flatten two layers with non-premultiplied source-over blending and DDS readback. Complex multi-layer projects remain a UI feature.
+- `cdkit-cli texture layer-project <source.cdlayers> <out.png|.dds> [--format bc7] [--mips 0] [--overwrite]` — flatten the saved Layer Studio project, preserving order, masks, visibility, opacity and blend modes (up to eight layers).
 - `cdkit-cli texture encode <image> <out.dds> [--format bc7] [--mips 0]` and existing `texture decode` — DDS conversion and inspection.
+- `cdkit-cli texture edit <source.png|.dds> <output.png|.dds> --op <name> [--value N] [--format bc7] [--mips 0] [--overwrite]` — apply one of the Texture Workshop's 25 color, channel, filter or geometry operations. Operation names match the UI (`grayscale`, `hue`, `alphaCutoff`, `rotate90`, `blur`, etc.); parameter defaults and ranges match the UI. The source is never edited in place.
 
-Use the UI for preview, selection, editable layer files and Mod-project item icon binding. The CLI does not create or edit material links automatically; output verification should be performed on representative assets before a game build.
+Use the UI for interactive preview, brush strokes, selection, editable layer files and Mod-project item icon binding. The CLI does not create or edit material links automatically; output verification should be performed on representative assets before a game build.
 
 ## Native crafting recipe catalog
 
-`cdkit-cli recipes [search] [--recipe <recipe-key>] [--station <tool-key>] [--item <output-item-key>] [--search <text>] [--limit N] [--json] [--project <dir>] [--game <dir>]` reads the game's 19,187 base `multichangeinfo` recipes and linked `crafttoolinfo` / `dropsetinfo` tables. It shows real required item quantities, material-group requirements, workbench tool type, knowledge prerequisite, and output rewards/chances. `--json` exports structured recipes for scripting. Examples: `cdkit-cli recipes --recipe 1`; `cdkit-cli recipes --station 30001 --limit 50`; `cdkit-cli recipes --item 50001 --json`. A bench type is not a specific geographic map coordinate; no game write occurs. See [Items, shops and loot](Items-Shops-and-Loot#crafting--recipes-native-recipe-browser).
+`cdkit-cli recipes [search] [--recipe <recipe-key>] [--station <tool-key>] [--item <output-item-key>] [--search <text>] [--limit N] [--json] [--project <dir>] [--game <dir>]` reads the game's 19,187 base `multichangeinfo` recipes and linked `crafttoolinfo` / `dropsetinfo` tables. It shows real required item quantities, material-group requirements, workbench tool type, knowledge prerequisite, and output rewards/chances. `--json` exports structured recipes for scripting. Examples: `cdkit-cli recipes --recipe 1`; `cdkit-cli recipes --station 30001 --limit 50`; `cdkit-cli recipes --item 50001 --json`.
+
+Create or edit a recipe in a Mod project (never the installed game):
+
+```text
+cdkit-cli recipes create --from <recipe-key> --internal <ASCII_name> --name <text> --project <dir> [--station <key>] [--knowledge <key>]
+cdkit-cli recipes edit <recipe-key> --project <dir> [--name <text>] [--station <key>] [--knowledge <key>] [--blocked 0|1] [--consume-type <n>]
+  [--replace-materials --material kind:key:count[:coupon[:enchant]] ...]
+  [--replace-groups --group itemgroupinfo-key:count[:enchant] ...]
+  [--replace-results --drop-set key ...] [--replace-additional-results --additional-drop-set key ...]
+```

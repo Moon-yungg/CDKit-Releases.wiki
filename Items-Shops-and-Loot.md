@@ -144,22 +144,27 @@ Choose **Assign equipment to companion or NPC** to open the NPC editor with the 
 
 The native CLI successfully created a new equipment item from official iteminfo key `300023` in a scratch-only Mod project, granted Damiane and Yahn permissions, reread the project state and built a Mod package (two files, 1,093,894 bytes). It also imported a synthetic OBJ into native PAM/PAMI/DDS and prefab files; a subsequent read-only `cdkit-cli check` of the expanded scratch project reported 9 effective files, no conflicts and no blocking issues (only optional project metadata warnings and one unsupported-file note). The frontend host-contract, NPC handoff and quest-reward tests pass using mocked host responses. **The actual host UI was not exercised against a live game project and the game was not started.** This is offline validation, **not** gameplay acceptance.
 
-**Still incomplete:** special-purpose recipe creation and editing directly inside Equipment Production Studio, exact geographic locations of crafting stations, some condition-unlock semantics, in-game recipe crafting, model rig fitting, companion bone compatibility, shop restocking and reward awarding. The new separate Crafting & Recipes page and CLI now **read the real native `multichangeinfo` recipe records**, including input counts and output dropsets. Do not mistake this read-only browsing capability for a game-tested new-recipe writer.
+**Still incomplete:** exact geographic locations of crafting stations, some condition-unlock semantics, in-game recipe crafting, model rig fitting, companion bone compatibility, shop restocking and reward awarding. Crafting & Recipes now includes a project-only create/edit wizard and matching CLI commands. Neither has been tested in game.
 
 ## Crafting & Recipes (native recipe browser)
 
-Open **Data → Crafting & Recipes** (command palette `data.recipes`) for a native recipe catalog. The browser reads **`multichangeinfo`**, not speculative item-group categories. The installed game currently has **19,187 base recipes**, with actual recipe-level crafting tool keys, materials and counts, material-group requirements, knowledge unlock keys, and output drop sets (including amounts and probabilities). Use the search field to find recipes, ingredients or products; filter by a tool such as **CraftTool_Smith (30001)** or **CraftTool_Cook_Pot (201)**; select a recipe for details. The item, knowledge and raw recipe rows open in their existing editors. Equipment Production Studio links here too.
+Open **Data → Crafting & Recipes** (command palette `data.recipes`) for a native recipe catalog. The browser reads **`multichangeinfo`**, not speculative item-group categories. The installed game currently has **19,187 base recipes**, with actual recipe-level crafting tool keys, materials and counts, material-group requirements, knowledge unlock keys, and output drop sets (including amounts and probabilities). The sidebar has a virtual recipe list: search names, keys, tools, ingredients or products there; select a recipe to open its detail tab in the editor area. Single-click opens a preview tab and double-click keeps it. The recipe row context menu can open its raw table row; linked items and knowledge open in their existing editors. Equipment Production Studio links here too.
 
 One verified native example: **Arrow**, recipe `1`, uses **CraftTool_Smith (30001)**, requires **Timber ×5** and **Iron Ore ×1**, needs knowledge `10001`, and creates **Arrow ×30** through drop set `160100`. The game stores these in `multichangeinfo` and `dropsetinfo`. The browser shows probability when a recipe can have more than one result.
 
-Crafting "where": `_craftToolInfo` identifies **the type of bench** where the recipe is crafted (forge, pot, plate, etc.). The exact **map coordinates** of individual forges/camp kitchens require a separate level-placement index; this page does not claim to know physical coordinates. Some game condition semantics and in-game unlock behavior still need validation. The browser is **read-only**; no new recipe wizard has been added.
+Crafting "where": `_craftToolInfo` identifies **the type of bench** where the recipe is crafted (forge, pot, plate, etc.). The exact **map coordinates** of individual forges/camp kitchens require a separate level-placement index; this page does not claim to know physical coordinates. Some game condition semantics and in-game unlock behavior still need validation.
+
+With a Mod project open, choose **Create recipe…** to copy a selected recipe into a new row, or **Edit selected recipe…** to update its name, crafting tool, knowledge, blocked flag, consume type, fixed materials, material groups and result drop sets. The three-step wizard validates the edits, lists the project files to be changed and asks before writing. An existing recipe name is updated only in the current game language. Creation copies the source recipe's available translations and uses the new name in the current language.
 
 Use the equivalent CLI command to search or export the real catalog:
 
 ```text
 cdkit-cli recipes [search] [--recipe <recipe-key>] [--station <tool-key>] [--item <result-item-key>] [--search <text>] [--limit N] [--json] [--project <project-dir>] [--game <game-dir>]
+cdkit-cli recipes create --from <recipe-key> --internal <ASCII_name> --name <text> --project <project-dir> [--station <key>] [--knowledge <key>]
+cdkit-cli recipes edit <recipe-key> --project <project-dir> [--name <text>] [--station <key>] [--knowledge <key>] [--blocked 0|1] [--consume-type <n>]
+  [--replace-materials --material kind:key:count[:coupon[:enchant]] ...]
+  [--replace-groups --group itemgroupinfo-key:count[:enchant] ...]
+  [--replace-results --drop-set key ...] [--replace-additional-results --additional-drop-set key ...]
 ```
 
 Examples: `cdkit-cli recipes --recipe 1`, `cdkit-cli recipes --station 30001 --limit 20`, `cdkit-cli recipes --item 50001 --json`. `--json` exports the full native structured list for the selected query. Without a filter the game-base JSON is about 30 MB. An opened Mod project's patched recipe rows are read if `--project` is provided.
-
-All data is read-only from the game and its Mod project. In-game crafting has **not** been tested by this offline check. See `docs/formats/recipes.md` for the detailed field map and remaining work.

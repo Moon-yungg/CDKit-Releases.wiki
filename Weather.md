@@ -29,7 +29,7 @@ looks, and add a weather of your own.
 | **Roll every (hours)** | how often the game rolls |
 | **Reset (hours)** | how long before the stage can play again |
 | **Condition** | a condition expression, e.g. `CheckTime(6, 18)`; empty: always |
-| **Only in regions** / **Not in regions** | `regioninfo` keys, separated by commas; empty: everywhere |
+| **Only in regions** / **Not in regions** (random stages) | `regioninfo` keys, separated by commas; empty: everywhere |
 | **Time of day (from, to, otherwise)** | `HH:MM`; outside the window the clock is set to the third time |
 
 **Timeline** – the parts of the sequence (fade in, hold, fade out) with their times, how long the weather lasts with its

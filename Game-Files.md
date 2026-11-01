@@ -5,7 +5,11 @@ all its packages. You can look at any of them, export them, or replace them with
 
 ![A model opened from Game files](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/model-view.png)
 
-The navigator has **Game files** and **3D Models**, and three tools: **Audio**, **Model** and **Hex**.
+The navigator has **Game files**, **3D Models** and **Materials**, and three file editors: **Audio**, **Model** and **Hex**. **Materials** lists indexed game and project DDS textures with thumbnails in a virtualized list. Search or select a texture, choose a workbench in the toolbar and click **Open with tool**. Texture Workshop, Recolor Variants, Item Icon Creator, Layer Studio, Texture Converter, Texture Upscale and bulk texture matching open inside Materials; use **Back to materials** to choose another texture or tool. There is no separate Tools page.
+
+## Bulk texture auto-match
+
+With a Mod project open, choose **Bulk texture auto-match** from the Materials tool selector, add source textures and review the suggested game paths before replacing them. An optional local reference folder can provide more candidates: mirrored paths take priority, and duplicate filenames need an explicit target choice. A game path can be used only once per batch, and source/target extensions must match. Applying the reviewed batch writes to the Mod project; matching does not convert image formats.
 
 ## Finding files
 

@@ -2,7 +2,7 @@
 
 **Texture Workshop** is CDKit's offline image editing panel. It lets you change texture pixels, preview the result, undo edits, export a PNG, or save a compressed DDS override to the open Mod project. It does **not** modify installed game files.
 
-Open it from the **Assets** area with **Texture Workshop**, or search for **Texture Workshop** in the command palette.
+Open **Assets → Materials**, choose a DDS texture if you want to edit an existing game or project image, select **Texture Workshop** in the toolbar and click **Open with tool**. The same Materials page includes the other image workbenches in its tool selector.
 
 ## Open an image
 
@@ -49,10 +49,12 @@ The editor encodes the pixels to DDS and writes them to the current Mod project,
 
 ## Related tools
 
-- **[Bulk texture auto-match](Game-Files#five-ui-first-cdmw-style-production-workflows)** suggests game-file targets for external textures and lets you review a batch replacement into the Mod project. It prevents duplicate destinations. Source and target extensions must match; **PNG bytes cannot be written as DDS bytes**.
-- **Recolor Variants** in Assets generates four distinct color variants, lets you select outputs, and saves PNGs or project DDS files.
-- **Layer Studio** in Assets provides separate image layers, blending modes, alpha masks, editable `.cdlayers` projects and flattened PNG/DDS output.
-- **Texture Converter** in Assets decodes and encodes BCn DDS with mipmap controls and a side-by-side decoded readback preview.
-- **[Command line](Command-Line)** has texture encode/decode and batch commands. Individual Texture Workshop pixel filters currently have **no separate CLI equivalents**.
+- **[Bulk texture auto-match](Game-Files#bulk-texture-auto-match)** suggests game-file targets for external textures and lets you review a batch replacement into the Mod project. It prevents duplicate destinations. Source and target extensions must match; **PNG bytes cannot be written as DDS bytes**.
+- **Recolor Variants** generates four distinct color variants, lets you select outputs, and saves PNGs or project DDS files.
+- **Item Icon Creator** makes a framed 256×256 icon from a picture or an item's rendered model and can attach it to an item.
+- **Layer Studio** provides separate image layers, blending modes, alpha masks, editable `.cdlayers` projects and flattened PNG/DDS output.
+- **Texture Converter** decodes and encodes BCn DDS with mipmap controls and a side-by-side decoded readback preview.
+- **Texture Upscale** uses a separately installed Real-ESRGAN NCNN executable for single images or folders.
+- **[Command line](Command-Line)** has `texture edit` for the same 25 pixel operations, plus texture encode/decode and batch commands. The source image is never edited in place.
 
 See also [Game files](Game-Files) and [Items, shops and loot](Items-Shops-and-Loot) for using texture changes in equipment Mods.

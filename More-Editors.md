@@ -44,6 +44,10 @@ yet.
 - **Create knowledge…** (+ in the navigator) makes a new entry with an internal name and the name of its first level;
   it is written into your project at once. Changes to an existing entry are saved with **Ctrl+S**.
 
+## Pets, mounts and vehicles
+
+In **Data → Pets** or **Mounts and vehicles**, browse the matching native character rows in a virtualized list with appearance thumbnails. Search by name or key; the vehicle list also filters by vehicle class. **Open in table** takes a character row to `characterinfo`, where its native fields can be inspected or edited. These lists describe game data: pet candidates are not saved pet instances, and rideable rows do not establish ownership or taming behavior.
+
 ## Mod and start screens
 
 **Project > Mod & start screens…** (also in the **Project** area > **Mods**, or on the start page). Your mod's name, author, version, URL and

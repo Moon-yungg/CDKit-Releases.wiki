@@ -2,7 +2,7 @@
 
 Behind every item, character, skill, quest and shop are **data tables** – long lists of values. The comfortable editors
 (items, shops, quests …) change these tables for you. **Data** area (**Ctrl+6**) > **Tables** gives you direct access to
-all 134 of them.
+the game's tables and the mounted DLC tables.
 
 > This is the expert view. If there is an editor for what you want to change, use that one.
 
@@ -27,6 +27,12 @@ Other editors jump straight to a row with **Advanced row** or **Table row**.
 **Table edits are saved automatically** – the tab's toolbar says so. Each change is checked (the whole row must still
 decode the way the game reads it; a key, for example, cannot be changed) and written into your project as a small
 patch. Changed rows get an orange bar.
+
+Tables with a compiled schema are editable in the table editor and with `cdkit-cli row`, including the 70 DLC tables
+that have one. Five DLC-only tables currently have no schema, so their fields remain read-only:
+`factionmanagement`, `managementbuffinfo`, `managementneedssynergyinfo`, `npcfriendlyinfo` and `npcnameinfo`. The three
+`management*` tables are the current gap for editing DLC management data. Modified DLC table loading has not been
+verified in game; `--with-dlc` is a read-only view with an assumed join.
 
 With **View > Show differences** a table gets a **Status** column (added, modified, deleted, unchanged) and opens
 with **Changes only** switched on: just the rows your project changes. The **Changes only** button in the toolbar (or
