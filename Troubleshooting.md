@@ -155,7 +155,7 @@ Install the Dokany 2.x driver – see [Virtual drive](Virtual-Drive).
 
 Next time you open the project, CDKit offers to **restore your unsaved edits** ([Crash recovery](Editor-Overview#crash-recovery)).
 Crash reports are written to the `crashes` folder of CDKit's data folder (`%LOCALAPPDATA%\CDKit`, or the `CDkit` folder
-beside `CDkit.exe`); the **Crash reports** page (the bug icon at the foot of the
+beside `CDKit.exe`); the **Crash reports** page (the bug icon at the foot of the
 activity bar) lists them with **Send report…**, **Show in Explorer** and **Copy trace**. Please send the newest one:
 **Send report…** opens a short form (what you were doing, optionally your Discord name) and posts the crash trace to
 our [Discord](https://discord.gg/HfkShRJZU). Your Windows user name and profile folder are removed from the trace first,
@@ -190,5 +190,5 @@ Untick **Show the start page when CDKit starts** in **Settings > Startup**.
 
 ## Where are my settings?
 
-In `webeditor.json` in the `CDkit` folder next to `CDkit.exe`. Delete it (with CDKit closed) to start with default
+In `webeditor.json` in the `CDkit` folder next to `CDKit.exe`. Delete it (with CDKit closed) to start with default
 settings.

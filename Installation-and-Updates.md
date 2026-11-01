@@ -18,16 +18,17 @@
 1. Download `CDKit.zip` from the [latest release](https://github.com/Moon-yungg/CDKit-Releases/releases/latest).
 2. Unpack it into a folder of your own, for example `C:\Tools\CDKit`.
    - **Not** into the game folder: Steam's file check deletes unknown files there.
-   - Not into `C:\Program Files`: CDKit keeps its settings next to `CDkit.exe` and updates itself in that folder, so the
+   - Not into `C:\Program Files`: CDKit keeps its settings next to `CDKit.exe` and updates itself in that folder, so the
      folder must be writable.
-3. Start **`CDkit.exe`**. On the first start Windows may show "Windows protected your PC": click **More info** and
-   **Run anyway**.
+3. Start **`CDKit.exe`** (capital K). On the first start Windows may show "Windows protected your PC": click **More info** and
+   **Run anyway**. Older versions used different capitalization; the updater replaces the old executable with the correctly
+   cased name on Windows.
 
 On the very first start CDKit asks you to accept its **license**: CDKit is free and may be shared unchanged; it may not
 be sold or shared in changed versions. What you make with CDKit belongs to you, and what you do with it is up to you.
 You are responsible for holding the rights to every asset in your mods (models, textures, sounds, texts, code); mods
 with assets you have no licence for - for example files of Crimson Desert or other games - may not be distributed, and
-the CDKit authors are not liable for mods. The full text is `LICENSE.txt` beside `CDkit.exe`.
+the CDKit authors are not liable for mods. The full text is `LICENSE.txt` beside `CDKit.exe`.
 
 Then the **setup** opens: language and appearance, the game folder, and your first project – see
 [Getting started](Getting-Started). CDKit finds the game through Steam; if it cannot, choose the folder that contains
@@ -94,7 +95,7 @@ say so too.
 
 | What | Where |
 | --- | --- |
-| Settings (`webeditor.json`), preview pictures, caches, crash-recovery snapshots | the `CDkit` folder next to `CDkit.exe` |
+| Settings (`webeditor.json`), preview pictures, caches, crash-recovery snapshots | the `CDkit` folder next to `CDKit.exe` |
 | Installed mods, their load order and the runtime's build and log | `bin64\CDKit` in the game folder, beside `cdkit.asi` |
 | Backups of the game's package list (only from older CDKit versions that installed into the pack files) | `%LOCALAPPDATA%\CDKit\backups` |
 | Crash reports | `%LOCALAPPDATA%\CDKit\crashes` |

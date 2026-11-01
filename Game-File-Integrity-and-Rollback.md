@@ -158,7 +158,7 @@ Other tools cannot write into the game folder while it is blocked – allow upda
 | **DepotDownloader tool** | the downloaded DepotDownloader program | Downloaded again the next time it is needed. |
 | **Steam login files** | the saved Steam sign-in | Signs you out: the next download shows the QR code again. |
 
-All three live in the `CDkit` folder next to `CDkit.exe` (`steam\rollback`, `tools\depotdownloader`,
+All three live in the `CDkit` folder next to `CDKit.exe` (`steam\rollback`, `tools\depotdownloader`,
 `steam\depotdownloader-login`). The rollback cache can grow to many gigabytes; the check in step 2 tells you before the
 download starts if the drive is too small.
 

@@ -1,6 +1,6 @@
 # Command line (`cdkit-cli`)
 
-`cdkit-cli.exe` lies next to `CDkit.exe`. It does most of what the editor does, without a window – for scripts, batch
+`cdkit-cli.exe` lies next to `CDKit.exe`. It does most of what the editor does, without a window – for scripts, batch
 jobs, quick lookups, and a few expert tasks the editor does not offer yet. Open a terminal (PowerShell or Command Prompt)
 in the CDKit folder.
 
@@ -337,14 +337,14 @@ See also [Play mode](Play-Mode-and-Live-Preview).
 
 ## The editor's own command line
 
-`CDkit.exe --help` lists the options of the editor itself, for example:
+`CDKit.exe --help` lists the options of the editor itself, for example:
 
 ```
-CDkit.exe --project D:\Mods\EmberHollow       open this project (without remembering it)
-CDkit.exe --game "D:\Games\Crimson Desert"    use this game folder for this session
-CDkit.exe --open <game path>                  open a file as a tab
-CDkit.exe --workspace story                   start in an area
-CDkit.exe --theme light                       this session in the light theme
+CDKit.exe --project D:\Mods\EmberHollow       open this project (without remembering it)
+CDKit.exe --game "D:\Games\Crimson Desert"    use this game folder for this session
+CDKit.exe --open <game path>                  open a file as a tab
+CDKit.exe --workspace story                   start in an area
+CDKit.exe --theme light                       this session in the light theme
 ```
 
 
