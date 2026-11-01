@@ -25,7 +25,12 @@ On the right: the cover, the internal name and the **linked assets** (the 3D mod
 **Replace asset…**, and **Used by**: the drop sets, shops, quests, spawn rules and other data that name the item, each a
 link to its own tab (see [Search](Search#used-by)).
 
-**Ctrl+S** saves the item into your project. Toolbar: **Duplicate as new item** and **Advanced row** (the raw data row,
+**Ctrl+S** saves the item into your project. Items without any existing tags or passive abilities can still save
+changes to their names, properties and prices: the editor does not require optional list fields to be present. Adding
+a tag or passive ability creates the corresponding native optional list, subject to schema validation. If a particular
+item has a nonstandard list layout, the editor refuses that list change rather than altering unrelated data.
+
+Toolbar: **Duplicate as new item** and **Advanced row** (the raw data row,
 see [Data tables](Data-Tables)). In the navigator: **New item** (+) and **Import items CSV…** to change many items at
 once from a spreadsheet.
 
