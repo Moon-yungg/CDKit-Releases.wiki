@@ -52,7 +52,11 @@
 - [Game updates](Game-Updates)
 - [Automatic translation](Translation)
 - [AI assistants (MCP)](AI-Assistants-MCP)
+- [MCP tools and protocol reference](MCP-Tools)
+- [Developer test sessions](Developer-Test-Sessions)
+- [Flight recorder](Flight-Recorder)
 - [Command line](Command-Line)
+- [CLI command reference](CLI-Command-Reference)
 - [Troubleshooting and FAQ](Troubleshooting)
 
 ---

@@ -24,7 +24,7 @@ switched off again.
 | --- | --- |
 | **World** | [World editor](World-Editor) · [Placing objects](Placing-Objects) · [Terrain](Terrain) · [Spawns](Spawns) · [Travel points](Travel-Points) · [Gimmick charts](Gimmick-Charts) · [Weather](Weather) · [Play mode and live preview](Play-Mode-and-Live-Preview) |
 | **Story** | [Quest designer](Quest-Designer) · [Your first quest](Your-First-Quest) · [Letters](Letters) · [Texts and translations](Texts-and-Translations) |
-| **Data** | [Items Shops and Loot](Items-Shops-and-Loot) · [Data tables](Data-Tables) · [More editors](More-Editors) (skills, knowledge) |
+| **Data** | [Items shops and loot](Items-Shops-and-Loot) · [Data tables](Data-Tables) · [More editors](More-Editors) (skills, knowledge) |
 | **Characters** | [Characters and NPCs](Characters-and-NPCs) · [New characters](New-Characters) · [Importing models](Importing-Models) |
 | **Assets** | [Game files](Game-Files) · [Texture Workshop](Texture-Workshop) · [Effect preview](Effect-Preview) · [Virtual drive](Virtual-Drive) |
 | **Project** | [Projects and version control](Projects-and-Version-Control) · [Building and installing](Building-and-Installing) · [Sharing and combining mods](Sharing-and-Combining-Mods) |
@@ -38,9 +38,13 @@ switched off again.
 - [Game updates](Game-Updates) – what a new game version changed, for CDKit and for your projects
 - [Keyboard shortcuts](Keyboard-Shortcuts) – every shortcut on one page
 - [Automatic translation](Translation) – translate visible file names and table text
-- [AI assistants (MCP)](AI-Assistants-MCP) – let an AI assistant operate CDKit for you
+- [AI assistants (MCP)](AI-Assistants-MCP) – configure and use CDKit's MCP endpoints
+- [MCP tools and protocol reference](MCP-Tools) – every registered MCP tool, schema and safety note
+- [Developer test sessions](Developer-Test-Sessions) – save copies, Steam Cloud checks, ending and recovery
+- [Flight recorder](Flight-Recorder) – optional call recording, trigger rules, retained data and removal
+- [Command line](Command-Line) – `cdkit-cli` workflows and examples
+- [CLI command reference](CLI-Command-Reference) – the root synopsis and complete resource, game-program and editor command inventory
 - [Search](Search) – find objects, files and data across the project
-- [Command line](Command-Line) – `cdkit-cli` for scripts and batch jobs
 - [Troubleshooting and FAQ](Troubleshooting) – common problems and how to solve them
 
 > **Tip:** press **F1** anywhere in CDKit to open the page of this wiki that belongs to what you are working on.

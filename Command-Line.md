@@ -391,3 +391,8 @@ cdkit-cli recipes edit <recipe-key> --project <dir> [--name <text>] [--station <
   [--replace-groups --group itemgroupinfo-key:count[:enchant] ...]
   [--replace-results --drop-set key ...] [--replace-additional-results --additional-drop-set key ...]
 ```
+
+
+## Complete command list
+
+For the full command and option synopsis from the current CLI build, see the [CLI command reference](CLI-Command-Reference). Run `cdkit-cli --help` to see the current list for the binary you have installed. The reference separates game-resource commands, game-program commands and editor-endpoint commands.
