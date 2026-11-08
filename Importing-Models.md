@@ -77,6 +77,9 @@ import as its first step.
 - **Project > Export model...** (with a model file open): OBJ, glTF (`.glb`), FBX or Collada; a character `.pac` also
   **rigged** on its game skeleton; a tree at a chosen level of detail. Armour, cloaks, saddles and bags export rigged as
   well. glTF and FBX carry the base-color textures inside the file.
+  A rigged character GLB also connects normal, packed AO/roughness/metalness, emissive and alpha-mask maps; alpha masks
+  are combined into base-color alpha. Its skeleton keeps weighted or animated bones and their parent chain, so unrelated
+  rig branches do not clutter the Blender armature. The game's layered grime/cloth blend is still approximate.
 - In the Model view of a character: **Export rigged model...** (mesh, skeleton, textures and the playing motion),
   **Export skeleton animation...** and **Import edited animation...** – edit an animation in Blender and bring it back.
   An edited model also goes back into armour, cloaks and heads: their cloth and face data stay as in the game file
