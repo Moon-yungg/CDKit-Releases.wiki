@@ -90,3 +90,8 @@ import as its first step.
 Use it to edit a game model in Blender and import it again. An edited cloak or other cloth piece keeps the game's cloth
 simulation: its new vertices are attached to the simulation as the game's own are - hair, beards and chains to the
 strand of the part they belong to (not tried in the game yet).
+
+**Edit in Blender…** opens the model in an empty Blender scene and saves it back with every bone influence (the game
+moves a vertex with up to six bones; Blender's own glTF export keeps four unless told otherwise). If you export a GLB
+from Blender yourself, tick **Data > Armature > Include All Bone Influences** in the glTF export window, keep the
+material names, and leave the armature in its rest pose; otherwise the outfit can bend apart from the body in the game.
