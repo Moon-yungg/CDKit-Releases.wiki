@@ -152,9 +152,10 @@ cdkit-cli - CDKit command line
         | --dump   research: every value and tag leaf of every row as TSV (row, field, op, scope, member, size, value)
         [--project <dir> | --dir <dir>]  the mod's table (patches applied / files written with -o); --diff against the game
         [--no-dlc]   read-only inspection defaults to merging selected DLC rows; --no-dlc shows the physical base table
-  cdkit-cli condition <text> [--type N] [--project <dir>] | --check | --elemental-states   compile a condition expression
-        (conditioninfo bytes) / check all rows / list the elemental states
-        --check-all                     also the condition trees embedded in the other tables
+  cdkit-cli condition <text> [--type N] [--strict] [--project <dir>] | --list [--q s] [--limit N] [--json]
+        | --search <text> [--limit N] [--json] | --check [--check-all] | --elemental-states
+        compile a condition expression to conditioninfo bytes / list or search the parsed conditions of conditioninfo
+        (--strict refuses text the game's parser would silently drop; --check re-encodes every row)
   cdkit-cli quest [key | internal name] [--lang ger] [--all] [--project <dir>] [--dlc dlc_01[,dlc_02]] [--no-dlc]   a quest's chain, objectives, dialogue, rewards
         | --givers | --unplaced [--list]   who you talk to per quest / quests the world does not place
   cdkit-cli quest voice export <quest> -o <script.tsv> [--lang eng] [--project <dir>] [--dlc dlc_01[,dlc_02]] [--no-dlc]
@@ -174,7 +175,10 @@ cdkit-cli - CDKit command line
         dialog-subselect-add <list> <at|end> <name> <source quest> <source list> <source entry>
         dialog-list-set <list> <entry> <member> <value> | dialog-list-remove <list> <entry>
         list indexes and nested field names come from dialog-lists; copied sub-selects keep the source flow and reward
-        objective-type <mission> <template mission> | stage-add <template stage> --name <text> [--owner <mission>]
+        objective-type <mission> <template mission> | scene-new <name> --template <stage> [--owner <mission>]
+        [--line "text" ...] (a new scene of the quest: stage + copied scene + initial lines)
+        | scene-lines <stage> --line "text" ... (append lines to a scene of the project)
+        | stage-add <template stage> --name <text> [--owner <mission>]
         chart <stage> [show] | set <path> <value> | remove <path> | add-state <name> [--like <state>] | add-branch <state>
         <target> [--ui <panel>,<command> | --timeline-end | --condition <text>] [--stage <key> --stage-state <state>]
         | add-call <state> <list> <type> | add-value <name> Int32|Bool [initial] (the chart of a stage-add copy)
@@ -197,8 +201,9 @@ cdkit-cli - CDKit command line
   cdkit-cli save fields <save> [text] | set <save> <block> <field> <value> | duplicate|remove <save> <block> <list field>
         <item> -o <copy.save>   the save editor's raw edits, written to a copy (never over the save)
   cdkit-cli quest-markers [--limit N]   the map markers (missioninfo _uiDesc) of every mission row, by kind and target
-  cdkit-cli quest-goals [--limit N] [--plain]   the goal of every mission row as the quest designer reads it, per
-                                    game event, and the row "New objective..." copies (--plain: only that)
+  cdkit-cli quest-goals [--limit N] [--plain] [--search <text>] [--json]   the goal of every mission row as
+        the quest designer reads it, per game event (--search filters the rows, --json prints the matching goals as
+        JSON; --plain: only the copy template)
   cdkit-cli quest-new <template quest> --name Quest_<Mod>_<Name> [--title <text>] [--previous <quest>|template] [--empty] --project <dir>
   cdkit-cli quest-giver <spec.json> --project <dir> [--lang eng] [--check]   a quest started by talking to an NPC: the NPC,
         its place, the quest with its talk, objectives, markers, faction and rewards, all or nothing (docs/modding/custom-quests.md)
