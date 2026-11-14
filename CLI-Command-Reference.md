@@ -258,6 +258,13 @@ cdkit-cli - CDKit command line
   cdkit-cli terrain-hill <x> <z> <top> <r_top> <r_edge> --project <dir> | --normal-check <x> <z>   a hill / island (heights, heighttable, normals)
   cdkit-cli terrain-import <tx> <tz> <heights.f32> --project <dir> [--blend <texels>] [--region r.u8] [--extra-region e.u8] [--mask m.rgba] [--color c.rgba]
                      | --export <out.f32> | --export-layers <prefix>   a tile's ground from a 512x512 float32 height map, and its material maps
+  cdkit-cli terrain-brush <x> <z> [--to x,z] [--mode raise|lower|flatten] [--radius m] [--strength n] [--shape 0|1|2] [--target m] --project <dir>
+        the height brush along a stroke: raise / lower by --strength metres a dab, flatten towards --target (default: the ground there)
+  cdkit-cli terrain-material <material> <x> <z> [--to x,z] [--radius m] [--strength 0..1] [--shape 0|1|2] --project <dir>
+        | --list | --at <x> <z>   paint a ground material (region:channel or part of its texture path) along a stroke, list them, or pick one
+  cdkit-cli terrain-vegetation paint <x> <z> [--to x,z] [--radius m] [--shape 0|1|2] [--trees a,b|all] [--seed N] --project <dir>
+        | erase <x> <z> [--to x,z] [--radius m] [--shape 0|1|2] --project <dir> | list [--assets]
+        native trees painted along a stroke into the levels that own each spot, erased from under it, or listed
   cdkit-cli ai [--list] | --chart <key> | --character <key> [--project <dir>] [--package <name>] [--depth N] [--detail] [--ids] | --types [--all]   AI charts as trees, research gaps
   cdkit-cli ai --check | fields <type>#<index> | set <type>#<index> <n> <value> | add-item <container> <item> [--at n]
         | remove-item <container> <n>   (--project <dir> | -o <file>)   writing aichart.pai: the writer's check, an

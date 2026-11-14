@@ -28,6 +28,8 @@ Knowing this helps to understand the assistant's choices:
 - **Where it stands: it takes the place of this game character** – choose from **Shop counters**, **Daily routines**,
   **Scenes** or all, with a search box (the first 2000 matches are listed: type to narrow it). Shop counters are the
   place confirmed in the game.
+- **At a point of its own…** – pick world coordinates on the map and (optional) a patrol loop size. The quest gets a
+  stage of its own that places the giver there; no game character's place is taken, so nothing else in the world moves.
 - **Behaves like** – its AI and what it does at its place. **It must be unique**: the game offers quest conversations
   only with unique characters. The assistant offers only those.
 

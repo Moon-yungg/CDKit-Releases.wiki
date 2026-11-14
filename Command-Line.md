@@ -279,6 +279,8 @@ cdkit-cli quest-edit <quest> line-add <first line key> "A new line." --project <
 cdkit-cli quest-edit <quest> chart <stage> --project <dir>                          a copied stage's chart (states, calls)
 cdkit-cli quest-edit <quest> chart <stage> set <path> <value> --project <dir>       change one value of it
 cdkit-cli quest-giver quest.json --project <dir>        a complete quest with its quest giver (the assistant's JSON)
+    "place": {"kind": "point", "at": [x,y,z], "patrol": true, "size": 10}
+    a stage of the quest at world coordinates instead of a game character's place (patrol optional)
 cdkit-cli quest-check                                   the designer's checks on every quest
 cdkit-cli quest-door --list                             the game's lockable doors
 cdkit-cli quest-door Unlock_Ember_Gate --door 118221008 --at -10631.5,613.4,-3849.4 --ground --missions <step> --project <dir>
@@ -332,6 +334,25 @@ cdkit-cli weather stage Weather_Rainy_Jungle chance 50 --project <dir>   when an
 cdkit-cli weather new My_Storm --like Weather_Rainy_Normal --project <dir>   an own weather
 cdkit-cli weather sky _starRatio 2 --project <dir>   the night sky
 ```
+
+## Terrain editing
+
+The World editor's brushes on the command line ([Terrain](Terrain)):
+
+```
+cdkit-cli terrain-brush 100 100 --mode raise --radius 12 --strength 2.5 --project <dir>
+cdkit-cli terrain-brush -200 800 --to -180,790 --mode flatten --target 60 --project <dir>
+cdkit-cli terrain-material 0:1 100 100 --radius 12 --strength 0.5 --project <dir>
+cdkit-cli terrain-material --list
+cdkit-cli terrain-material --at 100,100
+cdkit-cli terrain-vegetation paint 100 100 --trees all --seed 7 --radius 10 --project <dir>
+cdkit-cli terrain-vegetation erase 100 100 --radius 10 --project <dir>
+cdkit-cli terrain-vegetation list
+```
+
+Height brushes rewrite the tile's height map, normal map and, when the ground leaves the tile's height range, its
+heighttable. Material brushes repaint the region and mask maps. Vegetation places or removes native trees in whichever
+level owns each spot (a sector, or the area cell there) as patches in the project.
 
 ## Play mode
 
