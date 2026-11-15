@@ -43,7 +43,8 @@ A search without a prefix covers everything, so the Search panel shows its **bes
 10000 of … results"). Add a prefix to get every match of one kind. **Ctrl+P** lists the best 500.
 
 The first search after starting CDKit can come while the search index is still being built: the panel shows
-**Indexing search data**, and the search runs again by itself once the index is ready. **Refresh search index** in the
+**Indexing search data**, and the search runs again by itself once the index is ready. When the index cannot be built,
+the status bar says **Search index could not be built** with the reason instead of staying at a percentage. **Refresh search index** in the
 Search panel builds it anew.
 
 You can paste a game file path into **Ctrl+P** and press **Enter** to open it. Selecting a table row opens its table and

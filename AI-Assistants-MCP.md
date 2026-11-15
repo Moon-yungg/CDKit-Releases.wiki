@@ -12,7 +12,9 @@ The editor endpoint is for actions tied to the open CDKit window and project. St
 http://127.0.0.1:8767/mcp
 ```
 
-**Settings > MCP server** switches it on or off, changes the port and shows the connection command. For Claude Code:
+**Settings > MCP server** switches it on or off, changes the port and shows the connection command. While it is on, the
+editor starts the server again by itself when its service ended (a crash, a replaced `cdkit-cli.exe`); after three
+failed starts in a row it stops trying until you change the setting. For Claude Code:
 
 ```text
 claude mcp add --transport http cdkit-web http://127.0.0.1:8767/mcp

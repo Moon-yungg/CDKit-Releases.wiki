@@ -36,7 +36,8 @@ verified in game; `--with-dlc` is a read-only view with an assumed join.
 
 With **View > Show differences** a table gets a **Status** column (added, modified, deleted, unchanged) and opens
 with **Changes only** switched on: just the rows your project changes. The **Changes only** button in the toolbar (or
-*Show all rows* when the project changes none) brings back every row.
+*Show all rows* when the project changes none) brings back every row. In a DLC table (`<table>.dlc_<tag>`) **DLC only**
+beside it shows just the rows that differ from the base table.
 
 - Double-click a cell, type, **Enter**.
 - The values of the selected row are listed on the right. A field with several values (a list, a struct) shows each one

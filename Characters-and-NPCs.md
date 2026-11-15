@@ -58,8 +58,9 @@ An NPC needs a look. On **General > Appearance** there are four ways:
 | **Stats** | Health, damage and other values |
 | **Reactions** | How it notices and reacts to the player – also the whole reaction table |
 | **Faction** | Its faction, whom it is hostile to, and which groups it belongs to |
-| **Loot** | What it drops (item, chance, minimum, maximum) and which weapons it carries – rows open in the inspector's **Loot** part |
+| **Loot** | What it drops (item, chance, minimum, maximum) and which weapons it carries – rows open in the inspector's **Loot** part. A saved NPC also tells whether every carried item resolves to a worn model: an item whose data is there but whose prefab is not found in the game is why an NPC can look like it wears nothing. |
 | **AI** | Its behaviour tree, and with a project its values: see [The AI](#the-ai) below |
+| **XML** | A saved NPC's `characterinfo` row as XML: one leaf per editable value, by its patch path (lengths, counts and type tags follow from the data and are not listed). **Save XML** writes the changed values into the project as one undo step and reads the form again; it is switched off while the form has unsaved changes – save those first (**Ctrl+S**). |
 
 **Ctrl+S** saves the NPC into the project. **Delete NPC** (in the tab or by right-clicking it in the Characters list) removes
 it together with its texts and loot; **Undo** in the message that follows, or **Ctrl+Z** in the Characters list, brings it

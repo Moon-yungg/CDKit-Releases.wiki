@@ -157,7 +157,8 @@ handle of one box onto another to link them; **Delete** removes a selected link.
 
 - **Stages** – the stages grouped by the objective that plays them. **Choose scene…** switches a stage to another of the
   game's scenes; the scene's location and spawn area fly the World tab there; **+ Stage** copies a stage template (on a
-  container objective it goes to its first step); **Remove stage** takes one out again.
+  container objective it goes to its first step) and takes **Initial dialogue lines**, one per line, for a scene that
+  starts with a conversation; **Remove stage** takes one out again.
   A stage you copied shows its **Stage chart**: the states its scene runs (the start state marked), what each state
   waits for before it moves on, and the calls it makes on entering, while it runs and on leaving (camera, letter box,
   fades, guide texts, triggers ...). Change a call's values in place; **Add state…** adds a state (a copy of the open
@@ -244,6 +245,10 @@ game.
 Many things only happen *if* something is true (another quest is done, the player has an item, it is night). Conditions
 are shown as readable sentences with in-game names. Open one to build it with **and / or / not** from the game's
 functions, or type the game's own expression – CDKit checks it while you type.
+
+**Browse all conditions…** on the **Conditions** tab opens the conditions the game itself ships (the rows of
+`conditioninfo`, at most 200 per search): search by name or by a part of the expression, and click a row to copy its
+expression as a starting point for your own.
 
 ## New quests
 

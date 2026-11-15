@@ -9,6 +9,8 @@ as its own tab, so you can have an item, the shop that sells it and the loot tha
 ![An item in its tab](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/items.png)
 
 Search by name, internal name or number, with pictures; the **Changed** chip shows only the items your project changes.
+The **DLC** chip (also on Shops, Drops, Mini games and Knowledge) shows the rows the game's DLC tables hold
+(`iteminfo.dlc_<tag>` ...); such a row opens in its DLC table, not in the item tab.
 Double-click an item to open it. The tab has:
 
 | Page | What you change |
