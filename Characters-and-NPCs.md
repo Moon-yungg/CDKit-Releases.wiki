@@ -138,6 +138,16 @@ with **Undo** in its message; **Ctrl+Z** / **Ctrl+Y** in the clothing tab undo a
 
 ## Action charts
 
+Facial `.paa` clips from game 2.06 now drive the face in animation previews, including scalar-only clips and their
+LOD copies. CDKit reads the matching character morph poses, overlays the face on the current body animation, and
+includes the result when exporting an animated GLB. In Blender the expression is represented by baked bone
+animation. Importing that GLB back uses those bone keys without applying the original facial curves a second time.
+If a clip needs a missing morph set or names an unknown pose, CDKit reports the missing resource or curve.
+
+The read-only `cdkit-cli anim --face-check -v` checks the game's morph files and compares all scalar facial clips
+with their exported/imported GLB poses. These checks validate offline previews and conversion; character-specific
+runtime facial masks and intensity settings are not included in this preview model.
+
 ![An action chart](https://raw.githubusercontent.com/wiki/Moon-yungg/CDKit-Releases/images/action-charts.png)
 
 Every action chart package (`.paac`) of the game and your project, by folder. A package shows the packages it includes and

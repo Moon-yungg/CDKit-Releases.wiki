@@ -86,6 +86,12 @@ import as its first step.
   (the cloth simulation does not follow a changed shape).
   An imported or edited animation goes into the project together with its metadata file (with the new length; a game
   clip's foot contacts kept) and the copy distant characters play, as every game animation has them.
+  Facial scalar clips use the skeleton's named pose set in preview and export. GLB carries the resulting facial
+  motion as ordinary bone rotation and position keys, preserving bone scale keys as well, including clips that
+  contain only facial curves.
+  Importing an edited GLB keeps those bone keys; it does not restore the original scalar controls or apply them again.
+  Export reports an error if the matching pose set or a required named pose is missing.
+  Imported GLB files are released immediately, so you can save over or delete the exchange file while CDKit is open.
 
 Use it to edit a game model in Blender and import it again. An edited cloak or other cloth piece keeps the game's cloth
 simulation: its new vertices are attached to the simulation as the game's own are - hair, beards and chains to the

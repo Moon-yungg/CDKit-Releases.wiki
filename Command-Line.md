@@ -34,6 +34,7 @@ cdkit-cli schedule <name>                 an NPC's daily routine: who stands whe
 cdkit-cli schedule <name> set <entry> <node> time 09:30 --project <dir>   change a stop (time, stay, type, pos, character)
 cdkit-cli pastage <name> [--json]         a stage chart: its states, branches and function calls (--check: every chart)
 cdkit-cli verify                          read-only self test against your game
+cdkit-cli anim --face-check -v            facial morph files and every scalar clip: preview / GLB pose checks, including LOD
 cdkit-cli formats <path>                  a small game format read out (.pampg, .imp, .seqmt, .pasound, .spline, .staticinfomisc ...)
 cdkit-cli pathc <texture>                 a texture's entry in the texture header list (size, format, mips, block sizes)
 cdkit-cli texture encode pic.png out.dds --like <game texture>   a picture as a DDS in that texture's size and format (BC1-BC7, BC6H)
@@ -61,6 +62,17 @@ cdkit-cli game-update --accept            the installed game version becomes the
 ```
 
 ## Combined project checks and game logs
+
+`anim --face-check` validates the character morph pose files, then checks every full and LOD animation containing
+facial scalar curves. It resolves each curve to its named pose and compares every 30 fps frame against the exported
+and re-imported GLB, including the face preview result. Add `-v` for clip paths and per-clip results, or put a game
+path prefix after `anim` to narrow the clips. This command reads the game files and writes temporary conversion
+files for validation; it does not change the installed game.
+
+`cdkit-cli gimmick --check` reads every mounted runtime chart and checks its base/DLC caches. The report separates
+entries that match the mounted chart from verified DLC overrides. An override passes only when the original cache
+matches its original chart and the DLC cache matches the mounted chart; genuine mismatches still fail. With
+`--every N`, cache entries whose charts were not selected are reported as unsampled.
 
 `check` accepts multiple project folders and any number of custom files. Each custom file maps a game path to a local
 file. CDKit simulates an installed result from official game data, chooses full-file owners by source priority, applies

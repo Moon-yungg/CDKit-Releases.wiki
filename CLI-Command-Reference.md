@@ -431,6 +431,7 @@ cdkit-cli - CDKit command line
         anim <path.paa> --lod <skeleton.pab> -o <out_lod.paa> | anim --lod-check [--every N]   the LOD copy distant
         NPCs play: made from a clip by the game's rules / compared with every game _lod.paa (--why: the bones of misses)
         anim --glb-check [--every N]   every Nth clip (2000) exported as a skeleton GLB, imported back, poses compared
+        anim [prefix] --face-check [-v]   check scalar facial clips, preview and GLB round-trip poses (including LOD)
   cdkit-cli anim-files <path> [--values] | anim-files --check [--every N] [--ext a,b] [--clips]   the files around
         animations and characters (.paa_metabin .pashv .pabv .paasmt .paccd .paatt .motionblending .uianiminit .pcg
         .pma .pas .pab .pabc, docs/formats/character.md): one file decoded, or each family read, written back and

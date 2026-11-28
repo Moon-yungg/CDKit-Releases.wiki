@@ -13,7 +13,7 @@ the game's tables and the mounted DLC tables.
 1. **Tables** in the navigator (under **⌄** if it does not fit). The tables are grouped (*Items & economy*, …); the search
    finds them by name, e.g. `iteminfo`.
 2. Double-click one. It opens as a tab: every row with its key, in-game name, internal name and all fields as columns.
-   `iteminfo` has 6,818 rows and 115 fields – they load as you scroll.
+   Large tables load their rows as you scroll.
 3. **Search rows** filters by key, name or any value. Click a column header to sort (numbers as numbers), drag a border
    to resize. Each table keeps its sort and column widths, also after a restart.
 
@@ -28,11 +28,14 @@ Other editors jump straight to a row with **Advanced row** or **Table row**.
 decode the way the game reads it; a key, for example, cannot be changed) and written into your project as a small
 patch. Changed rows get an orange bar.
 
-Tables with a compiled schema are editable in the table editor and with `cdkit-cli row`, including the 70 DLC tables
-that have one. Five DLC-only tables currently have no schema, so their fields remain read-only:
-`factionmanagement`, `managementbuffinfo`, `managementneedssynergyinfo`, `npcfriendlyinfo` and `npcnameinfo`. The three
-`management*` tables are the current gap for editing DLC management data. Modified DLC table loading has not been
-verified in game; `--with-dlc` is a read-only view with an assumed join.
+The 140 table schemas have been refreshed for game 2.06.00, including the DLC-only tables. They read all installed
+base and DLC rows in offline checks. `factionmanagement` still preserves its later management data as raw bytes;
+some member names remain unidentified. Modified DLC table loading has not been verified in game; `--with-dlc` is a
+read-only view with an assumed join.
+
+The game's new table format keeps internal names in the table header. CDKit preserves these names when editing or
+copying rows. `_staticInfoIndex` is maintained automatically and cannot be edited; new-row index allocation,
+especially when a base table also has DLC additions, still needs testing in the game.
 
 With **View > Show differences** a table gets a **Status** column (added, modified, deleted, unchanged) and opens
 with **Changes only** switched on: just the rows your project changes. The **Changes only** button in the toolbar (or
@@ -73,6 +76,9 @@ Work on a table in Excel, LibreOffice or Google Sheets:
 The Items section has its own **Import items CSV…** for the same purpose. On the command line: `cdkit-cli table <name>
 --csv` and `cdkit-cli table-import`. `cdkit-cli table <name> --csv <file> --members` writes each value of a list or
 struct as `<part>=<value>` (`_price=300`), so the cells say what they hold; the import reads both kinds of file.
+
+For game 2.06.00, `_stringKey` is the editable internal name, including when adding a row through CSV.
+`_staticInfoIndex` is left out of exports and cannot be imported. The `name` column remains the displayed in-game name.
 
 Inside a condition, a buff or an item use, the part names start with the object's type as the game calls it
 (`DamageBuffData._minValue`, `ConditionData_CheckHaveItem.iteminfo`), so you can see which kind of buff or condition a
