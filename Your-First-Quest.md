@@ -30,6 +30,8 @@ Knowing this helps to understand the assistant's choices:
   place confirmed in the game.
 - **At a point of its own…** – pick world coordinates on the map and (optional) a patrol loop size. The quest gets a
   stage of its own that places the giver there; no game character's place is taken, so nothing else in the world moves.
+  Standing givers (without a patrol loop) run under the continuous `Gate_Entrance` quest (1000136), ensuring the NPC is
+  present in the world even before the quest is accepted.
 - **Behaves like** – its AI and what it does at its place. **It must be unique**: the game offers quest conversations
   only with unique characters. The assistant offers only those.
 
@@ -102,6 +104,11 @@ description (see [Command line](Command-Line)).
 
 ## Limits found in the game
 
+- **Combat objectives must stay outside safe zones**: Hostile enemies for defeat objectives must be placed well away
+  (at least 60m+) from city/settlement safe zones (such as Hernand North Gate). Fighting and weapons are disabled inside
+  safe areas; enemies chasing the player into a safe zone become unkillable and soft-lock the mission.
+- **Stage header matching**: Every custom NPC stage must have its pivot and bounding boxes mirrored byte-exact in
+  `sequencerstageheader.paseqh`. If missing or pointing to the wrong bounds, the engine's streaming culler will never spawn the stage.
 - **The quest giver must be unique** and must stand somewhere; a giver placed in a daily routine or a scene works
   differently and is only warned about.
 - **Own dialogue lines** need their own string entries (CDKit adds them). A mod's text or voice for an **existing** line

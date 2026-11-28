@@ -246,9 +246,11 @@ cdkit-cli - CDKit command line
         --check: every sector, .road graph and .roadidx index read and written back byte-identical
   cdkit-cli routes --at x,z[,y] [--radius m] | --check [--every N] | --patrols [--list] | --ai-stats | --header-check
         stage routes near a spot, the route editor's read-back check, patrol templates, the stage header rebuilt
-  cdkit-cli routes --new-stage <name> --start x,y,z [--template t] [--route-from f] [--size m] [--open] [--character k]
-        [--name text] --project <dir> | --new-patrol <paseq> --start x,y,z [--route n] [--spline-from f] --out <dir>
-        | --patrols-anywhere [--spline-from f]   an own patrol stage (as the editor's Create NPC patrol), a new patrol
+  cdkit-cli routes --new-stage <name> --start x,y,z [--template t] [--route-from f] [--native path] [--size m] [--open]
+        [--no-patrol] [--no-activate] [--character k] [--yaw deg] [--anim clip] [--ai-type n] [--strip-player]
+        [--name text] --project <dir> | --new-stage --native-list <p1>;<p2> --character-list <k1>;<k2> --start-list <x,y,z>;<x,y,z>
+        --stem-list <s1>;<s2> --no-activate --project <dir> | --new-patrol <paseq> --start x,y,z [--route n] [--spline-from f] --out <dir>
+        | --patrols-anywhere [--spline-from f]   an own patrol or native-cloned NPC stage, batch cloning, or a new patrol
   cdkit-cli routes --point <paseq> <route#> move <n> x,y,z | insert <after> x,y,z | remove <n> --project <dir>
         a stage route's points edited as the world editor's Routes do (the n-th route of the file, points from 0)
   cdkit-cli routes --gaps <paseq> [--project <dir>] | --shape <dx,dz;dx,dz;..> --start x,y,z   legs over unwalkable ground
